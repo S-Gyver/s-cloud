@@ -1,0 +1,2955 @@
+<!DOCTYPE html><html lang="th" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>s-cloud</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#10B981',
+        'on-success': '#002114',
+        'success-container': '#052E16',
+        'on-success-container': '#6EE7B7',
+        'warning': '#F59E0B',
+        'on-warning': '#291800',
+        'warning-container': '#422006',
+        'on-warning-container': '#FCD34D',
+        'light-primary': '#18181B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#27272A',
+        'light-on-primary-container': '#FAFAFA',
+        'light-secondary': '#B45309',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#0284C7',
+        'light-on-tertiary': '#131313',
+        'light-tertiary-container': '#E0F2FE',
+        'light-on-tertiary-container': '#075985',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#09090B',
+        'light-surface': '#FAFAFA',
+        'light-surface-dim': '#E4E4E7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F5',
+        'light-surface-container': '#EFEFF1',
+        'light-surface-container-high': '#E4E4E7',
+        'light-surface-container-highest': '#D4D4D8',
+        'light-on-surface': '#09090B',
+        'light-surface-variant': '#E4E4E7',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAFAFA',
+        'light-inverse-primary': '#FAFAFA',
+        'dark-primary': '#FAFAFA',
+        'dark-on-primary': '#09090B',
+        'dark-primary-container': '#27272A',
+        'dark-on-primary-container': '#FAFAFA',
+        'dark-secondary': '#FBBF24',
+        'dark-on-secondary': '#422006',
+        'dark-secondary-container': '#422006',
+        'dark-on-secondary-container': '#FDE68A',
+        'dark-tertiary': '#38BDF8',
+        'dark-on-tertiary': '#082F49',
+        'dark-tertiary-container': '#0C4A6E',
+        'dark-on-tertiary-container': '#BAE6FD',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FECACA',
+        'dark-background': '#09090B',
+        'dark-on-background': '#FAFAFA',
+        'dark-surface': '#09090B',
+        'dark-surface-dim': '#09090B',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#111113',
+        'dark-surface-container': '#18181B',
+        'dark-surface-container-high': '#222226',
+        'dark-surface-container-highest': '#27272A',
+        'dark-on-surface': '#FAFAFA',
+        'dark-surface-variant': '#27272A',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#FAFAFA',
+        'dark-inverse-on-surface': '#09090B',
+        'dark-inverse-primary': '#18181B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Prompt"', 'sans-serif'],
+        'title': ['"Prompt"', 'sans-serif'],
+        'body': ['"Sarabun"', 'sans-serif'],
+        'label': ['"Prompt"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=Prompt:wght@500;600&amp;family=Sarabun:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary/20 dark:selection:bg-dark-primary/20 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation & Utility Bar -->
+  <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="px-gutter-lg lg:px-gutter-xl h-14 flex items-center justify-between gap-gutter-md">
+      <!-- Brand & Live Service Status -->
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">deployed_code</span>
+        </div>
+        <div class="flex items-baseline gap-gutter-sm min-w-0">
+          <h1 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="title-md">s-cloud</h1>
+          <span class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">/ software-registry</span>
+        </div>
+
+        <!-- Live Connection Pill (clickable to open Cloudinary settings, admin only) -->
+        <button id="quickSetupBtn" data-admin-only type="button" title="สถานะการเชื่อมต่อ Cloudinary (คลิกเพื่อตั้งค่า)" class="hidden items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0">
+          <span id="statusDot" class="w-2 h-2 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+          <span id="statusTitle" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">ยังไม่ได้ตั้งค่า Cloudinary</span>
+        </button>
+      </div>
+
+      <!-- Global Search & Actions -->
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-28 sm:w-56 lg:w-64 relative flex items-center">
+          <span class="sr-only">ค้นหาชื่อไฟล์หรือคำอธิบาย</span>
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-gutter-sm sm:left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+          <input id="searchInput" type="search" placeholder="ค้นหา..." class="w-full h-8 pl-8 sm:pl-9 pr-gutter-sm sm:pr-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </label>
+
+        <!-- Auto-Install Programs Profile Trigger (admin only) -->
+        <button id="openGitProfileBtn" data-admin-only type="button" aria-label="โปรไฟล์ลงโปรแกรมออโต้" title="ตั้งค่าและจำโปรไฟล์ติดตั้งโปรแกรมออโต้" class="hidden h-8 items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">bolt</span>
+          <span class="hidden md:inline font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">ลงโปรแกรมออโต้</span>
+        </button>
+
+        <!-- Primary Upload Trigger (admin only) -->
+        <button id="openUploadModalBtn" data-admin-only data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" aria-label="อัปโหลดไฟล์" class="hidden h-8 items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload</span>
+          <span class="hidden sm:inline font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">อัปโหลดไฟล์</span>
+        </button>
+
+        <!-- QR Code Share Button -->
+        <button id="openQrBtn" type="button" title="QR Code สำหรับสแกนเข้าหน้าดาวน์โหลด" aria-label="QR Code สำหรับสแกนเข้าหน้าดาวน์โหลด" class="w-8 h-8 inline-flex items-center justify-center rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">qr_code_2</span>
+        </button>
+
+        <!-- Sync Button -->
+        <button id="refreshBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="ซิงค์รายการล่าสุด" aria-label="ซิงค์รายการล่าสุด" class="w-8 h-8 inline-flex items-center justify-center rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sync</span>
+        </button>
+
+        <!-- Settings Button (admin only) -->
+        <button id="openSettingsBtn" data-admin-only data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="ตั้งค่า Cloudinary" aria-label="ตั้งค่า Cloudinary" class="hidden w-8 h-8 items-center justify-center rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="สลับโหมดสี" aria-label="สลับโหมดสี" class="w-8 h-8 inline-flex items-center justify-center rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0">
+          <span id="themeIcon" class="material-symbols-outlined text-headline-md" aria-hidden="true">light_mode</span>
+        </button>
+
+        <!-- Login Button (shown when guest) -->
+        <button id="openLoginBtn" type="button" title="เข้าสู่ระบบสำหรับผู้ดูแล" class="h-8 inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+          <span class="hidden sm:inline font-label text-label-sm whitespace-nowrap">เข้าสู่ระบบ</span>
+        </button>
+
+        <!-- Logged-in User Pill (shown when authenticated) -->
+        <div id="userMenuWrap" class="hidden items-center gap-gutter-xs pl-gutter-sm pr-1 py-0.5 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <img id="userAvatarImg" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover shrink-0">
+          <span id="userAvatarFallback" class="w-5 h-5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-[11px] font-semibold inline-flex items-center justify-center shrink-0">A</span>
+          <span id="userDisplayName" class="hidden sm:inline font-label text-label-sm text-light-on-surface dark:text-dark-on-surface max-w-[96px] truncate">admin</span>
+          <span id="userRoleBadge" class="hidden lg:inline px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-[10px] uppercase">admin</span>
+          <button id="logoutBtn" type="button" title="ออกจากระบบ" aria-label="ออกจากระบบ" class="w-6 h-6 inline-flex items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: File Registry (Left) + File Inspector (Right) -->
+  <div class="flex-1 grid grid-cols-1 lg:grid-cols-[1fr_360px]">
+
+    <!-- Left Main Column: Browse & Download Registry -->
+    <main class="flex flex-col justify-between min-w-0">
+      <div>
+        <!-- Registry Intro & Category Tabs -->
+        <div class="px-gutter-lg lg:px-gutter-xl pt-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+            <div class="flex items-baseline gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">ศูนย์รวมไฟล์ติดตั้งและเครื่องมือ</h2>
+              <span id="visibleCountLabel" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">0 รายการ</span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">cloud_done</span>
+              ซิงค์ไฟล์ตรงจาก Cloudinary CDN
+            </span>
+          </div>
+
+          <!-- Underline Category Tabs -->
+          <div id="filterPills" class="flex items-center gap-gutter-xl overflow-x-auto" role="tablist" aria-label="หมวดหมู่ไฟล์">
+            <button type="button" data-category="all" class="tab-btn py-gutter-sm border-b-2 border-light-primary dark:border-dark-primary font-label text-label-lg text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">ทั้งหมด (<span data-cat-count="all">0</span>)</span>
+            </button>
+            <button type="button" data-category="installer" class="tab-btn py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">ตัวติดตั้ง (<span data-cat-count="installer">0</span>)</span>
+            </button>
+            <button type="button" data-category="archive" class="tab-btn py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">ไฟล์บีบอัด (<span data-cat-count="archive">0</span>)</span>
+            </button>
+            <button type="button" data-category="script" class="tab-btn py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">สคริปต์ (<span data-cat-count="script">0</span>)</span>
+            </button>
+            <button type="button" data-category="document" class="tab-btn py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">คู่มือ (<span data-cat-count="document">0</span>)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Visibility Control Bar (shown only when logged in) -->
+        <section id="adminVisibilityBar" class="hidden px-gutter-lg lg:px-gutter-xl py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">visibility</span>
+              <span id="visCountLabel">เปิดให้คนทั่วไปเห็น 0 / 0 ไฟล์</span>
+            </span>
+            <span id="visSyncStatus" class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
+          </div>
+          <div class="flex items-center gap-gutter-xs flex-wrap">
+            <button id="visShowAllBtn" type="button" class="px-gutter-sm py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+              แสดงทั้งหมด
+            </button>
+            <button id="visHideAllBtn" type="button" class="px-gutter-sm py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+              ซ่อนทั้งหมด
+            </button>
+            <button id="restoreTrashBtn" type="button" title="กู้คืนไฟล์ที่ลบทั้งหมดกลับมา" class="hidden items-center gap-1 px-gutter-sm py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-error/40 dark:border-dark-error/40 font-label text-label-sm text-light-error dark:text-dark-error hover:bg-light-error-container/40 dark:hover:bg-dark-error-container/40 transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">restore_from_trash</span>
+              <span id="restoreTrashLabel">ถังขยะ (0)</span>
+            </button>
+            <button id="previewGuestBtn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">person_search</span>
+              <span id="previewGuestLabel">ดูมุมมองคนทั่วไป</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Quick Install Profile Buttons Bar (auto-shown when profiles exist) -->
+        <section id="quickInstallBar" class="hidden px-gutter-lg lg:px-gutter-xl py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/60 dark:bg-dark-surface-container-low/60 flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">ปุ่มติดตั้งด่วน (กดเพื่อโหลดตัวติดตั้งออโต้แล้วคลิกเปิดรันได้เลย)</span>
+            </div>
+            <button id="quickAddProfileBtn" data-admin-only type="button" class="hidden font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface underline underline-offset-4">+ เพิ่มปุ่มใหม่</button>
+          </div>
+          <div id="quickInstallButtons" class="flex flex-wrap items-center gap-gutter-sm"></div>
+        </section>
+
+        <!-- Google Drive-style Multi-Select Action Bar (shown on Ctrl+Click / Shift+Click / Ctrl+A) -->
+        <div id="multiSelectBar" class="hidden mx-gutter-lg lg:mx-gutter-xl mt-gutter-md px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="msClearBtn" type="button" title="ยกเลิกการเลือก (Esc)" aria-label="ยกเลิกการเลือก" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+            <span id="msCountLabel" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums whitespace-nowrap">เลือกไว้ 0 รายการ</span>
+            <span class="hidden sm:inline-block w-px h-5 bg-light-outline-variant dark:bg-dark-outline-variant mx-1" aria-hidden="true"></span>
+            <div class="flex items-center gap-1 flex-wrap">
+              <button id="msDownloadBtn" type="button" title="ดาวน์โหลดไฟล์ที่เลือกทั้งหมด" class="h-8 inline-flex items-center gap-1.5 px-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">download</span>
+                <span class="hidden md:inline font-label text-label-sm">ดาวน์โหลด</span>
+              </button>
+              <button id="msCopyLinksBtn" type="button" title="คัดลอกลิงก์ไฟล์ที่เลือกทั้งหมด" class="h-8 inline-flex items-center gap-1.5 px-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">link</span>
+                <span class="hidden md:inline font-label text-label-sm">คัดลอกลิงก์</span>
+              </button>
+              <button id="msShowBtn" type="button" title="เปิดให้คนทั่วไปที่สแกนเข้ามาเห็นไฟล์ที่เลือก" class="hidden h-8 items-center gap-1.5 px-gutter-sm rounded-full text-success hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">visibility</span>
+                <span class="hidden lg:inline font-label text-label-sm">เปิดแสดง</span>
+              </button>
+              <button id="msHideBtn" type="button" title="ซ่อนไฟล์ที่เลือกจากคนทั่วไป" class="hidden h-8 items-center gap-1.5 px-gutter-sm rounded-full text-warning hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">visibility_off</span>
+                <span class="hidden lg:inline font-label text-label-sm">ซ่อน</span>
+              </button>
+              <button id="msCreateProfileBtn" type="button" title="นำไฟล์ที่เลือกไปสร้างปุ่มติดตั้งด่วน (.bat)" class="hidden h-8 items-center gap-1.5 px-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+                <span class="material-symbols-outlined text-[19px] text-success" aria-hidden="true">bolt</span>
+                <span class="hidden lg:inline font-label text-label-sm">สร้างปุ่มลงออโต้</span>
+              </button>
+              <button id="msDeleteBtn" type="button" title="ลบไฟล์ที่เลือกออกจากคลัง" class="hidden h-8 items-center gap-1.5 px-gutter-sm rounded-full text-light-error dark:text-dark-error hover:bg-light-error-container/60 dark:hover:bg-dark-error-container/50 transition-colors">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">delete</span>
+                <span class="hidden lg:inline font-label text-label-sm">ลบ</span>
+              </button>
+            </div>
+          </div>
+          <button id="msSelectAllBtn" type="button" title="เลือกไฟล์ทั้งหมดในหน้านี้ (Ctrl+A)" class="h-8 inline-flex items-center gap-1 px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">select_all</span>
+            <span class="hidden sm:inline font-label text-label-sm">เลือกทั้งหมด</span>
+          </button>
+        </div>
+
+        <!-- Cloudinary List Warning -->
+        <div id="listWarning" class="hidden mx-gutter-lg lg:mx-gutter-xl mt-gutter-lg p-gutter-md rounded-md bg-warning-container/40 border border-warning/40 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></div>
+
+        <!-- Explorer Large Icons Grid (populated dynamically from Cloudinary) -->
+        <div id="fileList" class="p-gutter-lg lg:p-gutter-xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-gutter-md"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="p-section flex flex-col items-center justify-center text-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">folder_open</span>
+          <p id="emptyTitle" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">ยังไม่มีไฟล์ในคลัง</p>
+          <p id="emptyDesc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">ตั้งค่า Cloudinary แล้วกดปุ่ม "อัปโหลดไฟล์" ด้านบนเพื่อเริ่มต้นเก็บไฟล์</p>
+        </div>
+      </div>
+
+      <!-- Quiet Registry Footer -->
+      <footer class="px-gutter-lg lg:px-gutter-xl py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <div class="flex flex-wrap items-center gap-gutter-md font-body text-body-sm">
+          <span>คลังไฟล์ทั้งหมด: <strong id="statFiles" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">0 ไฟล์ · 0 B</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>Sync Tag: <code id="statTag" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">installer-hub</code></span>
+        </div>
+        <span class="font-body text-body-sm" data-design-text-token="body-sm">ส่งตรงผ่าน Cloudinary CDN</span>
+      </footer>
+    </main>
+
+    <!-- Right Column: Selected File Inspector -->
+    <aside class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-t lg:border-t-0 lg:border-l border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+      <!-- Empty Inspector Placeholder -->
+      <div id="inspEmpty" class="flex-1 flex flex-col items-center justify-center text-center gap-gutter-sm py-section">
+        <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">description</span>
+        <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">ยังไม่ได้เลือกไฟล์</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">คลิกเลือกไฟล์จากรายการด้านซ้ายเพื่อดูรายละเอียดและดาวน์โหลด</p>
+      </div>
+
+      <!-- Active Inspector Content -->
+      <div id="inspContent" class="hidden flex-col gap-gutter-lg">
+        <!-- Inspector Header -->
+        <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="inspExt" class="px-gutter-sm py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm"></span>
+              <span id="inspCategory" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm"></span>
+            </div>
+            <h3 id="inspFilename" class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface break-all" data-design-text-token="title-md"></h3>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">หมายเหตุ / รายละเอียด</span>
+          <p id="inspDesc" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">-</p>
+        </div>
+
+        <!-- Metadata Grid -->
+        <dl class="grid grid-cols-2 gap-gutter-md p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ขนาดไฟล์</dt>
+            <dd id="inspSize" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">-</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">อัปเดตล่าสุด</dt>
+            <dd id="inspDate" class="font-body text-body-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">-</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs col-span-2">
+            <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Public ID (Cloudinary)</dt>
+            <dd id="inspPublicId" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant break-all">-</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Primary Download & Copy Link Actions -->
+      <div id="inspActions" class="hidden flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <button id="inspToggleVisBtn" type="button" class="hidden w-full items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+          <span id="inspVisIcon" class="material-symbols-outlined text-title-md text-success" aria-hidden="true">visibility</span>
+          <span id="inspVisLabel" class="font-label text-label-lg">เปิดให้คนทั่วไปเห็นอยู่</span>
+        </button>
+
+        <a id="inspDownloadBtn" href="#" download target="_blank" rel="noopener" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span id="inspDownloadLabel" class="font-label text-label-lg" data-design-text-token="label-lg">ดาวน์โหลดไฟล์</span>
+        </a>
+
+        <button id="inspCopyLinkBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">link</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">คัดลอกลิงก์ดาวน์โหลดตรง</span>
+        </button>
+
+        <button id="inspCopyPsBtn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">terminal</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">คัดลอกคำสั่งโหลด PowerShell</span>
+        </button>
+
+        <button id="inspDeleteBtn" type="button" class="hidden w-full items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-error dark:text-dark-error border border-light-error/40 dark:border-dark-error/40 hover:bg-light-error-container/50 dark:hover:bg-dark-error-container/40 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+          <span class="font-label text-label-lg">ลบออกจากคลัง</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Upload Modal (modal-standard) -->
+  <dialog id="uploadModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="uploadModalTitle" aria-describedby="uploadModalDesc uploadModalBody" class="w-full max-w-lg rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 backdrop:bg-dark-surface-container-lowest/80">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="uploadModalTitle" class="font-headline text-headline-md" data-design-text-token="headline-md">อัปโหลดไฟล์เข้าสู่คลัง</h2>
+        <p id="uploadModalDesc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          รองรับ Chunked Upload ตรงไปยัง Cloudinary CDN เพื่อให้ผู้ใช้บริการดาวน์โหลดได้ทันที
+        </p>
+      </div>
+      <button id="uploadCloseXBtn" type="button" aria-label="ปิดหน้าต่าง" class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="uploadModalBody" class="p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Dropzone (card-interactive-2) -->
+      <div id="dropzone" role="button" tabindex="0" aria-label="คลิกหรือลากไฟล์มาวางเพื่ออัปโหลด" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="p-gutter-xl rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-dashed border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer flex flex-col items-center text-center gap-gutter-sm">
+        <input id="fileInput" type="file" multiple hidden>
+        <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">upload_file</span>
+        <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-sm">
+          ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์จากเครื่อง
+        </p>
+        <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance" data-design-text-token="mono-sm">
+          .exe · .msi · .zip · .7z · .ps1 · .bat · .md
+        </p>
+      </div>
+
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">คำอธิบายหรือวิธีใช้งาน (ไม่บังคับ)</span>
+        <input id="uploadNote" type="text" placeholder="เช่น Git 64-bit สำหรับ Windows 10/11" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+      </label>
+
+      <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+        <input id="uploadPublicToggle" type="checkbox" checked class="rounded border-light-outline dark:border-dark-outline">
+        <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">แสดงให้คนทั่วไปที่สแกนเข้ามาเห็นทันที</span>
+      </label>
+
+      <!-- Upload Progress -->
+      <div id="uploadProgressWrap" class="hidden flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="uploadProgressLabel" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">กำลังอัปโหลด...</span>
+          <span id="uploadProgressPct" class="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">0%</span>
+        </div>
+        <div class="w-full h-1 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">
+          <div id="uploadProgressBar" class="h-full bg-light-primary dark:bg-dark-primary transition-all duration-state-change" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+        รองรับไฟล์ใหญ่กว่า 10 MB บนแพ็กเกจฟรี Cloudinary — เว็บจะแบ่งชิ้นละ 8 MB ให้อัตโนมัติตอนอัปโหลด และรวมกลับเป็นไฟล์เต็มให้อัตโนมัติตอนกดดาวน์โหลด
+      </p>
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-sm px-gutter-xl py-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+      <button id="uploadCancelBtn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">ปิด</span>
+      </button>
+      <button id="uploadTriggerBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">เลือกไฟล์เพื่ออัปโหลด</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Settings Modal (modal-standard) -->
+  <dialog id="settingsModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="settingsTitle" aria-describedby="settingsDesc settingsBody" class="w-full max-w-lg rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 backdrop:bg-dark-surface-container-lowest/80">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="settingsTitle" class="font-headline text-headline-md" data-design-text-token="headline-md">ตั้งค่าเชื่อมต่อ Cloudinary</h2>
+        <p id="settingsDesc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          กรอกค่าจากหน้า Dashboard ของ Cloudinary หรือใส่ค่าถาวรใน <code class="font-mono text-mono-sm">DEFAULT_CONFIG</code> ในไฟล์ <code class="font-mono text-mono-sm">index.html</code> เพื่อซิงค์ทุกเครื่อง
+        </p>
+      </div>
+      <button id="settingsCloseXBtn" type="button" aria-label="ปิดหน้าต่าง" class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="settingsBody" class="p-gutter-xl flex flex-col gap-gutter-lg">
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Cloud Name *</span>
+        <input id="cloudNameInput" type="text" placeholder="เช่น dxy123abc" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+      </label>
+
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Unsigned Upload Preset *</span>
+        <input id="uploadPresetInput" type="text" placeholder="เช่น my_unsigned_preset" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Folder (ไม่บังคับ)</span>
+          <input id="folderInput" type="text" placeholder="เช่น installers" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </label>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Tag สำหรับดึงรายการไฟล์ *</span>
+          <input id="tagInput" type="text" placeholder="installer-hub" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </label>
+      </div>
+
+      <details class="rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+        <summary class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface cursor-pointer select-none">
+          วิธีตั้งค่าใน Cloudinary (ทำครั้งเดียว 1 นาที)
+        </summary>
+        <ol class="mt-gutter-sm pl-gutter-lg list-decimal flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <li>ไปที่ <strong>Cloudinary Console → Settings → Upload → Upload presets</strong> กด <strong>Add upload preset</strong></li>
+          <li>ตั้ง <strong>Signing Mode</strong> เป็น <code class="font-mono text-mono-sm">Unsigned</code> กด Save แล้วนำชื่อ Preset มาใส่ด้านบน</li>
+          <li>ไปที่ <strong>Settings → Security → Restricted media types</strong> ให้ <strong>เอาติ๊กถูกออก</strong> ที่ช่อง <code class="font-mono text-mono-sm">Resource list</code> เพื่อให้ทุกเครื่องดึงรายการไฟล์ได้</li>
+        </ol>
+      </details>
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-sm px-gutter-xl py-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+      <button id="settingsCancelBtn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">ปิด</span>
+      </button>
+      <button id="settingsSaveBtn" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">บันทึกและเชื่อมต่อ</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Auto-Install Programs Profile Modal -->
+  <dialog id="gitProfileModal" aria-labelledby="gitProfileTitle" class="w-full max-w-2xl rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 backdrop:bg-dark-surface-container-lowest/80">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-success" aria-hidden="true">bolt</span>
+          <h2 id="gitProfileTitle" class="font-headline text-headline-md">จำโปรไฟล์ลงโปรแกรมออโต้</h2>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          ตั้งค่าชุดโปรแกรมที่ต้องการ 1 รอบแล้วกดจำ จากนั้นเปิดเว็บนี้บนเครื่องอื่นเพื่อโหลดไฟล์ <code class="font-mono text-mono-sm">.bat</code> ไปดับเบิลคลิกลงออโต้ได้เลย
+        </p>
+      </div>
+      <button id="gitProfileCloseXBtn" type="button" aria-label="ปิดหน้าต่าง" class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <!-- Modal Tabs -->
+    <div class="px-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-xl bg-light-surface-container dark:bg-dark-surface-container">
+      <button id="gitTabSavedBtn" type="button" class="py-gutter-sm border-b-2 border-light-primary dark:border-dark-primary font-label text-label-lg text-light-on-surface dark:text-dark-on-surface transition-colors">
+        โปรไฟล์ที่จำไว้ (<span id="gitSavedCount">0</span>)
+      </button>
+      <button id="gitTabCreateBtn" type="button" class="py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+        + สร้างโปรไฟล์ติดตั้งใหม่
+      </button>
+    </div>
+
+    <!-- Tab 1: Saved Profiles -->
+    <div id="gitTabSavedPanel" class="p-gutter-xl flex flex-col gap-gutter-md max-h-[62vh] overflow-y-auto">
+      <div id="gitSavedList" class="flex flex-col gap-gutter-md"></div>
+
+      <div id="gitScriptPreviewWrap" class="hidden flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ตัวอย่างคำสั่งในไฟล์ .bat</span>
+          <button id="gitCopyPreviewBtn" type="button" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface underline underline-offset-4 hover:opacity-80">คัดลอกโค้ด</button>
+        </div>
+        <pre id="gitScriptPreview" class="p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant overflow-x-auto max-h-48 whitespace-pre"></pre>
+      </div>
+    </div>
+
+    <!-- Tab 2: Configure & Record New Profile -->
+    <div id="gitTabCreatePanel" class="hidden p-gutter-xl flex-col gap-gutter-md max-h-[62vh] overflow-y-auto">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm">ชื่อโปรไฟล์ *</span>
+        <input id="gpName" type="text" placeholder="เช่น ชุดโปรแกรมห้องคอม 201 (Git + VS Code)" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm focus:outline-none focus:border-light-primary dark:focus:border-dark-primary">
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm">โหมดสิทธิ์การติดตั้ง</span>
+          <select id="gpMode" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm focus:outline-none focus:border-light-primary dark:focus:border-dark-primary">
+            <option value="noadmin">ไม่ใช้สิทธิ์ Admin (เครื่อง รร. — User Scope / Portable)</option>
+            <option value="admin">ติดตั้งปกติ (ใช้สิทธิ์ Admin — Silent Install)</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm">รูปแบบการติดตั้ง</span>
+          <select id="gpSource" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm focus:outline-none focus:border-light-primary dark:focus:border-dark-primary">
+            <option value="online">โหลดและติดตั้งออนไลน์อัตโนมัติ (Winget / GitHub)</option>
+            <option value="local">ติดตั้งจากไฟล์ .exe / .msi ในโฟลเดอร์เดียวกับ .bat</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Select Files from Cloudinary Hub -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm">เลือกไฟล์จากคลัง Cloudinary ของคุณเพื่อลงอัตโนมัติ</span>
+        <div id="gpCloudFilesList" class="flex flex-col gap-gutter-xs p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant max-h-36 overflow-y-auto">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ยังไม่มีไฟล์ในคลัง Cloudinary — อัปโหลดไฟล์ก่อนเพื่อให้เลือกตรงนี้ได้</span>
+        </div>
+      </div>
+
+      <!-- Quick App Checkboxes -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm">หรือเลือกโปรแกรมผ่าน Winget (เลือกได้หลายตัว)</span>
+        <div class="flex flex-wrap gap-gutter-md p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+          <label class="inline-flex items-center gap-gutter-xs cursor-pointer font-body text-body-sm">
+            <input type="checkbox" class="gp-app-cb rounded border-light-outline dark:border-dark-outline" value="Git.Git" data-label="Git">
+            <span>Git</span>
+          </label>
+          <label class="inline-flex items-center gap-gutter-xs cursor-pointer font-body text-body-sm">
+            <input type="checkbox" class="gp-app-cb rounded border-light-outline dark:border-dark-outline" value="Microsoft.VisualStudioCode" data-label="VS Code">
+            <span>VS Code</span>
+          </label>
+          <label class="inline-flex items-center gap-gutter-xs cursor-pointer font-body text-body-sm">
+            <input type="checkbox" class="gp-app-cb rounded border-light-outline dark:border-dark-outline" value="OpenJS.NodeJS.LTS" data-label="Node.js LTS">
+            <span>Node.js LTS</span>
+          </label>
+          <label class="inline-flex items-center gap-gutter-xs cursor-pointer font-body text-body-sm">
+            <input type="checkbox" class="gp-app-cb rounded border-light-outline dark:border-dark-outline" value="Python.Python.3.12" data-label="Python 3.12">
+            <span>Python 3.12</span>
+          </label>
+          <label class="inline-flex items-center gap-gutter-xs cursor-pointer font-body text-body-sm">
+            <input type="checkbox" class="gp-app-cb rounded border-light-outline dark:border-dark-outline" value="7zip.7zip" data-label="7-Zip">
+            <span>7-Zip</span>
+          </label>
+          <label class="inline-flex items-center gap-gutter-xs cursor-pointer font-body text-body-sm">
+            <input type="checkbox" class="gp-app-cb rounded border-light-outline dark:border-dark-outline" value="Notepad++.Notepad++" data-label="Notepad++">
+            <span>Notepad++</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Public Visibility Toggle for Quick Install Profile -->
+      <label class="flex items-start gap-gutter-sm p-gutter-md rounded bg-success-container/20 border border-success/40 cursor-pointer">
+        <input id="gpPublicToggle" type="checkbox" checked class="mt-0.5 rounded border-light-outline dark:border-dark-outline">
+        <span class="flex flex-col">
+          <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">แสดงปุ่มติดตั้งด่วนนี้ให้คนทั่วไปที่สแกนเข้ามาเห็น</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ระบบจะซิงก์โปรไฟล์นี้ผ่าน Supabase เพื่อให้ทุกเครื่องที่สแกนเข้ามากดโหลดไฟล์ .bat ได้ทันที</span>
+        </span>
+      </label>
+
+      <!-- Dry-Run Simulation Mode Toggle -->
+      <label class="flex items-start gap-gutter-sm p-gutter-md rounded bg-warning-container/30 border border-warning/40 cursor-pointer">
+        <input id="gpDryRun" type="checkbox" class="mt-0.5 rounded border-light-outline dark:border-dark-outline">
+        <span class="flex flex-col">
+          <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">โหมดซ้อม (Dry-Run) — ทดสอบรันโดยไม่ติดตั้งจริงบนเครื่อง</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">เมื่อเปิดไว้ ไฟล์ .bat จะแสดงขั้นตอนและคำสั่งทั้งหมดที่จะทำงานให้ดูโดยไม่โหลดหรือแก้ไขอะไรในเครื่อง</span>
+        </span>
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm">เพิ่ม Winget ID อื่นๆ (คั่นด้วยจุลภาค)</span>
+          <input id="gpCustomIds" type="text" placeholder="เช่น Google.Chrome, VideoLAN.VLC" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary dark:focus:border-dark-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm">คำสั่งเงียบสำหรับไฟล์ .exe/.msi ในเครื่อง</span>
+          <select id="gpSilentFlags" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary dark:focus:border-dark-primary">
+            <option value="/VERYSILENT /NORESTART">/VERYSILENT /NORESTART (Inno Setup เช่น Git, VS Code)</option>
+            <option value="/S">/S (NSIS เช่น 7-Zip, Notepad++)</option>
+            <option value="/quiet /norestart">/quiet /norestart (MSI / Microsoft)</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm">คำสั่งตั้งค่าเพิ่มเติมหลังลงเสร็จ (ไม่บังคับ — 1 บรรทัดต่อ 1 คำสั่ง)</span>
+        <textarea id="gpPostCmds" rows="2" placeholder="เช่น&#10;git config --global init.defaultBranch main" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"></textarea>
+      </label>
+
+      <details class="rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+        <summary class="font-label text-label-sm cursor-pointer select-none">
+          ขั้นสูง: วางเนื้อหาไฟล์ config.inf (กรณีซ้อมลงโปรแกรมด้วย /SAVEINF มาแล้ว)
+        </summary>
+        <textarea id="gpCustomInf" rows="4" placeholder="[Setup]&#10;Lang=default&#10;..." class="mt-gutter-sm w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"></textarea>
+      </details>
+    </div>
+
+    <footer class="flex items-center justify-between gap-gutter-sm px-gutter-xl py-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        แชร์โปรไฟล์ไปเครื่องอื่นได้ผ่านปุ่ม "คัดลอกลิงก์แชร์"
+      </span>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="gitProfileCancelBtn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+          <span class="font-label text-label-lg">ปิด</span>
+        </button>
+        <button id="gitProfileSaveBtn" type="button" class="hidden inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_added</span>
+          <span class="font-label text-label-lg">จำโปรไฟล์นี้</span>
+        </button>
+      </div>
+    </footer>
+  </dialog>
+
+  <!-- Supabase Login Modal -->
+  <dialog id="loginModal" aria-labelledby="loginModalTitle" class="w-full max-w-md rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 backdrop:bg-dark-surface-container-lowest/80">
+    <form id="loginForm" method="dialog">
+      <header class="flex items-start justify-between gap-gutter-md p-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-success" aria-hidden="true">shield_person</span>
+            <h2 id="loginModalTitle" class="font-headline text-headline-md">เข้าสู่ระบบ s-cloud</h2>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            ใช้บัญชี Supabase เพื่ออัปโหลดไฟล์และเลือกโปรแกรมที่จะเปิดให้คนทั่วไปเห็น
+          </p>
+        </div>
+        <button id="loginCloseXBtn" type="button" aria-label="ปิดหน้าต่าง" class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-gutter-xl flex flex-col gap-gutter-md">
+        <div id="loginErrorBox" class="hidden p-gutter-md rounded bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-body text-body-sm"></div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm">อีเมล หรือ ชื่อผู้ใช้</span>
+          <input id="loginIdentifier" type="text" required autocomplete="username" placeholder="เช่น admin หรือ admin@gmail.com" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm">รหัสผ่าน</span>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </label>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm px-gutter-xl py-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+        <button id="loginCancelBtn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+          <span class="font-label text-label-lg">ยกเลิก</span>
+        </button>
+        <button id="loginSubmitBtn" type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+          <span id="loginSubmitText" class="font-label text-label-lg">เข้าสู่ระบบ</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- QR Code Share Modal -->
+  <dialog id="qrModal" aria-labelledby="qrModalTitle" class="w-full max-w-md rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 backdrop:bg-dark-surface-container-lowest/80">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-success" aria-hidden="true">qr_code_2</span>
+          <h2 id="qrModalTitle" class="font-headline text-headline-md">สแกนเข้าดาวน์โหลด s-cloud</h2>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          ผู้ที่สแกนเข้ามาจะเห็นเฉพาะไฟล์และปุ่มติดตั้งด่วนที่คุณเปิดการมองเห็นไว้
+        </p>
+      </div>
+      <button id="qrCloseXBtn" type="button" aria-label="ปิดหน้าต่าง" class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="p-gutter-xl flex flex-col items-center gap-gutter-md">
+      <div class="p-4 rounded-lg bg-white border border-light-outline-variant">
+        <img id="qrCodeImg" src="" alt="QR Code สำหรับเข้าหน้าดาวน์โหลด s-cloud" class="w-52 h-52 block">
+      </div>
+      <label class="w-full flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ลิงก์สำหรับสแกน / แชร์</span>
+        <input id="qrUrlInput" type="url" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary">
+      </label>
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-sm px-gutter-xl py-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+      <button id="qrCloseBtn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+        <span class="font-label text-label-lg">ปิด</span>
+      </button>
+      <button id="qrCopyLinkBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+        <span class="font-label text-label-lg">คัดลอกลิงก์</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Right-Click File Context Menu -->
+  <div id="fileContextMenu" role="menu" class="hidden fixed z-50 min-w-[210px] py-1.5 rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-xl">
+    <div id="ctxHeaderLabel" class="px-gutter-md py-1 font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate max-w-[240px] border-b border-light-outline-variant dark:border-dark-outline-variant mb-1"></div>
+    <button id="ctxDownloadBtn" type="button" role="menuitem" class="w-full px-gutter-md py-2 flex items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+      <span id="ctxDownloadText">ดาวน์โหลด</span>
+    </button>
+    <button id="ctxSelectBtn" type="button" role="menuitem" class="w-full px-gutter-md py-2 flex items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+      <span id="ctxSelectIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">check_box</span>
+      <span id="ctxSelectText">เลือกไฟล์นี้</span>
+    </button>
+    <button id="ctxCopyLinkBtn" type="button" role="menuitem" class="w-full px-gutter-md py-2 flex items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+      <span>คัดลอกลิงก์</span>
+    </button>
+    <div id="ctxAdminDivider" class="hidden my-1 border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+    <button id="ctxToggleVisBtn" type="button" role="menuitem" class="hidden w-full px-gutter-md py-2 items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+      <span id="ctxVisIcon" class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">visibility</span>
+      <span id="ctxVisText">ซ่อนจากคนทั่วไป</span>
+    </button>
+    <button id="ctxDeleteBtn" type="button" role="menuitem" class="hidden w-full px-gutter-md py-2 items-center gap-gutter-sm text-left font-body text-body-sm text-light-error dark:text-dark-error hover:bg-light-error-container/60 dark:hover:bg-dark-error-container/50 transition-colors">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+      <span id="ctxDeleteText">ลบออกจากคลัง</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-xl right-gutter-xl z-50 px-gutter-lg py-gutter-md rounded-md bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+    <span id="toastText" class="font-body text-body-sm" data-design-text-token="body-sm">คัดลอกลิงก์ดาวน์โหลดแล้ว</span>
+  </div>
+
+  <script>
+    (function () {
+      // =====================================================================
+      // ตั้งค่า Cloudinary ถาวรที่นี่ (เว้นว่างไว้เพื่อกรอกผ่านหน้าเว็บ)
+      // =====================================================================
+      const DEFAULT_CONFIG = {
+        cloudName: 'xn7rvu6g',
+        uploadPreset: 'gyver_live',
+        folder: 'installers',
+        tag: 'installer-hub',
+      };
+
+      const STORAGE_KEY_CFG = 'cloudinary-file-hub-config-v1';
+      const STORAGE_KEY_LOCAL_FILES = 'cloudinary-file-hub-local-v1';
+      const STORAGE_KEY_AUTH = 's-cloud-auth-session-v1';
+      const STORAGE_KEY_VIS = 's-cloud-visibility-v1';
+      const STORAGE_KEY_DELETED = 's-cloud-deleted-v1';
+      const MAX_SINGLE_SIZE = 9 * 1024 * 1024;  // 9 MB (under Cloudinary Free 10 MB limit)
+      const SPLIT_PART_SIZE = 8 * 1024 * 1024;  // 8 MB per part for auto-split
+
+      // =====================================================================
+      // ตั้งค่า Supabase (Auth ตาราง profiles + ซิงก์การมองเห็นใน system_settings)
+      // =====================================================================
+      const SUPABASE_URL = 'https://pvamvqzpyeimrypwiepn.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_dTe9IXfud8n_um0KrMHgjA_Ni-rnkKd';
+      const VISIBILITY_SETTING_KEY = 's_cloud_visibility';
+
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const statusDot = document.getElementById('statusDot');
+      const statusTitle = document.getElementById('statusTitle');
+      const statFiles = document.getElementById('statFiles');
+      const statTag = document.getElementById('statTag');
+      const listWarning = document.getElementById('listWarning');
+
+      const settingsModal = document.getElementById('settingsModal');
+      const openSettingsBtn = document.getElementById('openSettingsBtn');
+      const quickSetupBtn = document.getElementById('quickSetupBtn');
+      const settingsCancelBtn = document.getElementById('settingsCancelBtn');
+      const settingsCloseXBtn = document.getElementById('settingsCloseXBtn');
+      const settingsSaveBtn = document.getElementById('settingsSaveBtn');
+      const cloudNameInput = document.getElementById('cloudNameInput');
+      const uploadPresetInput = document.getElementById('uploadPresetInput');
+      const folderInput = document.getElementById('folderInput');
+      const tagInput = document.getElementById('tagInput');
+
+      const uploadModal = document.getElementById('uploadModal');
+      const openUploadModalBtn = document.getElementById('openUploadModalBtn');
+      const uploadCancelBtn = document.getElementById('uploadCancelBtn');
+      const uploadCloseXBtn = document.getElementById('uploadCloseXBtn');
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('fileInput');
+      const uploadNote = document.getElementById('uploadNote');
+      const uploadTriggerBtn = document.getElementById('uploadTriggerBtn');
+      const uploadProgressWrap = document.getElementById('uploadProgressWrap');
+      const uploadProgressLabel = document.getElementById('uploadProgressLabel');
+      const uploadProgressPct = document.getElementById('uploadProgressPct');
+      const uploadProgressBar = document.getElementById('uploadProgressBar');
+
+      const searchInput = document.getElementById('searchInput');
+      const filterPills = document.getElementById('filterPills');
+      const fileListEl = document.getElementById('fileList');
+      const emptyState = document.getElementById('emptyState');
+      const emptyTitle = document.getElementById('emptyTitle');
+      const emptyDesc = document.getElementById('emptyDesc');
+      const visibleCountLabel = document.getElementById('visibleCountLabel');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      const refreshBtn = document.getElementById('refreshBtn');
+
+      // Inspector elements
+      const inspEmpty = document.getElementById('inspEmpty');
+      const inspContent = document.getElementById('inspContent');
+      const inspActions = document.getElementById('inspActions');
+      const inspExt = document.getElementById('inspExt');
+      const inspCategory = document.getElementById('inspCategory');
+      const inspFilename = document.getElementById('inspFilename');
+      const inspDesc = document.getElementById('inspDesc');
+      const inspSize = document.getElementById('inspSize');
+      const inspDate = document.getElementById('inspDate');
+      const inspPublicId = document.getElementById('inspPublicId');
+      const inspDownloadLabel = document.getElementById('inspDownloadLabel');
+      const inspDownloadBtn = document.getElementById('inspDownloadBtn');
+      const inspCopyLinkBtn = document.getElementById('inspCopyLinkBtn');
+      const inspCopyPsBtn = document.getElementById('inspCopyPsBtn');
+      const inspToggleVisBtn = document.getElementById('inspToggleVisBtn');
+      const inspVisIcon = document.getElementById('inspVisIcon');
+      const inspVisLabel = document.getElementById('inspVisLabel');
+      const inspDeleteBtn = document.getElementById('inspDeleteBtn');
+      const uploadPublicToggle = document.getElementById('uploadPublicToggle');
+
+      // Auth, Visibility & QR elements
+      const openLoginBtn = document.getElementById('openLoginBtn');
+      const userMenuWrap = document.getElementById('userMenuWrap');
+      const userAvatarImg = document.getElementById('userAvatarImg');
+      const userAvatarFallback = document.getElementById('userAvatarFallback');
+      const userDisplayName = document.getElementById('userDisplayName');
+      const userRoleBadge = document.getElementById('userRoleBadge');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const loginModal = document.getElementById('loginModal');
+      const loginForm = document.getElementById('loginForm');
+      const loginIdentifier = document.getElementById('loginIdentifier');
+      const loginPassword = document.getElementById('loginPassword');
+      const loginErrorBox = document.getElementById('loginErrorBox');
+      const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+      const loginSubmitText = document.getElementById('loginSubmitText');
+      const loginCloseXBtn = document.getElementById('loginCloseXBtn');
+      const loginCancelBtn = document.getElementById('loginCancelBtn');
+
+      const adminVisibilityBar = document.getElementById('adminVisibilityBar');
+      const visCountLabel = document.getElementById('visCountLabel');
+      const visSyncStatus = document.getElementById('visSyncStatus');
+      const visShowAllBtn = document.getElementById('visShowAllBtn');
+      const visHideAllBtn = document.getElementById('visHideAllBtn');
+      const restoreTrashBtn = document.getElementById('restoreTrashBtn');
+      const restoreTrashLabel = document.getElementById('restoreTrashLabel');
+      const previewGuestBtn = document.getElementById('previewGuestBtn');
+      const previewGuestLabel = document.getElementById('previewGuestLabel');
+
+      const openQrBtn = document.getElementById('openQrBtn');
+      const qrModal = document.getElementById('qrModal');
+      const qrCloseXBtn = document.getElementById('qrCloseXBtn');
+      const qrCloseBtn = document.getElementById('qrCloseBtn');
+      const qrCodeImg = document.getElementById('qrCodeImg');
+      const qrUrlInput = document.getElementById('qrUrlInput');
+      const qrCopyLinkBtn = document.getElementById('qrCopyLinkBtn');
+
+      // Multi-Select Action Bar elements
+      const multiSelectBar = document.getElementById('multiSelectBar');
+      const msClearBtn = document.getElementById('msClearBtn');
+      const msCountLabel = document.getElementById('msCountLabel');
+      const msDownloadBtn = document.getElementById('msDownloadBtn');
+      const msCopyLinksBtn = document.getElementById('msCopyLinksBtn');
+      const msShowBtn = document.getElementById('msShowBtn');
+      const msHideBtn = document.getElementById('msHideBtn');
+      const msCreateProfileBtn = document.getElementById('msCreateProfileBtn');
+      const msDeleteBtn = document.getElementById('msDeleteBtn');
+      const msSelectAllBtn = document.getElementById('msSelectAllBtn');
+
+      // Right-Click Context Menu elements
+      const fileContextMenu = document.getElementById('fileContextMenu');
+      const ctxHeaderLabel = document.getElementById('ctxHeaderLabel');
+      const ctxDownloadBtn = document.getElementById('ctxDownloadBtn');
+      const ctxDownloadText = document.getElementById('ctxDownloadText');
+      const ctxSelectBtn = document.getElementById('ctxSelectBtn');
+      const ctxSelectIcon = document.getElementById('ctxSelectIcon');
+      const ctxSelectText = document.getElementById('ctxSelectText');
+      const ctxCopyLinkBtn = document.getElementById('ctxCopyLinkBtn');
+      const ctxAdminDivider = document.getElementById('ctxAdminDivider');
+      const ctxToggleVisBtn = document.getElementById('ctxToggleVisBtn');
+      const ctxVisIcon = document.getElementById('ctxVisIcon');
+      const ctxVisText = document.getElementById('ctxVisText');
+      const ctxDeleteBtn = document.getElementById('ctxDeleteBtn');
+      const ctxDeleteText = document.getElementById('ctxDeleteText');
+
+      let activeCategory = 'all';
+      let toastTimer = null;
+      let files = [];
+      let selectedFile = null;
+      let selectedIds = new Set();
+      let multiSelectActive = false;
+      let lastClickedIndex = -1;
+      let lastFilteredFiles = [];
+      let ctxTargetFile = null;
+      let ctxTargetIndex = -1;
+      let currentUser = null;
+      let previewAsGuest = false;
+      let hiddenPublicIds = new Set();
+      let deletedPublicIds = new Set();
+
+      // Load cached auth, visibility & deleted list immediately for snappy first paint
+      try {
+        const cachedUser = JSON.parse(localStorage.getItem(STORAGE_KEY_AUTH) || 'null');
+        if (cachedUser && cachedUser.id) currentUser = cachedUser;
+      } catch {}
+      try {
+        const cachedVis = JSON.parse(localStorage.getItem(STORAGE_KEY_VIS) || '[]');
+        if (Array.isArray(cachedVis)) hiddenPublicIds = new Set(cachedVis);
+      } catch {}
+      try {
+        const cachedDel = JSON.parse(localStorage.getItem(STORAGE_KEY_DELETED) || '[]');
+        if (Array.isArray(cachedDel)) deletedPublicIds = new Set(cachedDel);
+      } catch {}
+
+      function isManagingView() {
+        return Boolean(currentUser) && !previewAsGuest;
+      }
+
+      function isFileVisibleToPublic(publicId) {
+        return !hiddenPublicIds.has(publicId);
+      }
+
+      function supabaseHeaders(extra) {
+        return Object.assign({
+          apikey: SUPABASE_KEY,
+          Authorization: 'Bearer ' + SUPABASE_KEY,
+        }, extra || {});
+      }
+
+      // Pure-JS SHA-256 fallback so login works on file:// and HTTP LAN as well as HTTPS
+      function sha256Fallback(ascii) {
+        function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+        const maxWord = Math.pow(2, 32);
+        let result = '';
+        const words = [];
+        const asciiBitLength = ascii.length * 8;
+        const hash = [];
+        const k = [];
+        let primeCounter = 0;
+        const isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+        ascii += '\x80';
+        while ((ascii.length % 64) - 56) ascii += '\x00';
+        for (let i = 0; i < ascii.length; i++) {
+          const j = ascii.charCodeAt(i);
+          words[i >> 2] |= j << (((3 - i) % 4) * 8);
+        }
+        words[words.length] = (asciiBitLength / maxWord) | 0;
+        words[words.length] = asciiBitLength;
+        for (let j = 0; j < words.length;) {
+          const w = words.slice(j, (j += 16));
+          const oldHash = hash.slice(0);
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            const a = hash[0], e = hash[4];
+            const temp1 = hash[7]
+              + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+              + ((e & hash[5]) ^ ((~e) & hash[6]))
+              + k[i]
+              + (w[i] = i < 16 ? w[i] : (
+                w[i - 16]
+                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                + w[i - 7]
+                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+              ) | 0);
+            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash.unshift((temp1 + temp2) | 0);
+            hash[4] = (hash[4] + temp1) | 0;
+            hash.pop();
+          }
+          for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+        for (let i = 0; i < 8; i++) {
+          for (let j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += (b < 16 ? '0' : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      async function sha256Hex(text) {
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const bytes = new TextEncoder().encode(text);
+            const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+            return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch {}
+        const utf8 = unescape(encodeURIComponent(text));
+        return sha256Fallback(utf8);
+      }
+
+      async function loginWithSupabase(identifier, password) {
+        const cleanId = identifier.trim();
+        const encoded = encodeURIComponent(cleanId);
+        const query = SUPABASE_URL + '/rest/v1/profiles?select=id,email,display_name,avatar_url,role,status,password_hash&or=(email.ilike.' + encoded + ',display_name.ilike.' + encoded + ')&limit=1';
+        const res = await fetch(query, { headers: supabaseHeaders() });
+        if (!res.ok) throw new Error('เชื่อมต่อ Supabase ไม่สำเร็จ (HTTP ' + res.status + ')');
+        const rows = await res.json();
+        const profile = Array.isArray(rows) ? rows[0] : null;
+        if (!profile) throw new Error('ไม่พบบัญชีผู้ใช้ "' + cleanId + '" ในระบบ');
+        if (profile.status && String(profile.status).toLowerCase() !== 'active') {
+          throw new Error('บัญชีนี้ถูกระงับการใช้งานชั่วคราว');
+        }
+
+        const storedHash = String(profile.password_hash || '').trim();
+        const computedHash = await sha256Hex(password);
+        let verified = false;
+        if (storedHash && computedHash.toLowerCase() === storedHash.toLowerCase()) {
+          verified = true;
+        } else if (storedHash && password === storedHash) {
+          verified = true;
+        } else if (profile.email) {
+          // Fallback to Supabase Auth if password is managed by auth.users
+          try {
+            const authRes = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+              method: 'POST',
+              headers: supabaseHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ email: profile.email, password }),
+            });
+            if (authRes.ok) verified = true;
+          } catch {}
+        }
+
+        if (!verified) throw new Error('รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง');
+
+        const sessionUser = {
+          id: profile.id,
+          email: profile.email || '',
+          display_name: profile.display_name || (profile.email ? profile.email.split('@')[0] : 'User'),
+          avatar_url: profile.avatar_url || '',
+          role: profile.role || 'member',
+          status: profile.status || 'active',
+        };
+        currentUser = sessionUser;
+        previewAsGuest = false;
+        localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(sessionUser));
+        updateAuthUI();
+        return sessionUser;
+      }
+
+      async function refreshAuthSession() {
+        if (!currentUser || !currentUser.id) return;
+        try {
+          const url = SUPABASE_URL + '/rest/v1/profiles?select=id,email,display_name,avatar_url,role,status&id=eq.' + encodeURIComponent(currentUser.id) + '&limit=1';
+          const res = await fetch(url, { headers: supabaseHeaders() });
+          if (!res.ok) return;
+          const rows = await res.json();
+          const profile = Array.isArray(rows) ? rows[0] : null;
+          if (!profile || (profile.status && String(profile.status).toLowerCase() !== 'active')) {
+            logoutUser(true);
+            return;
+          }
+          currentUser = {
+            id: profile.id,
+            email: profile.email || '',
+            display_name: profile.display_name || currentUser.display_name,
+            avatar_url: profile.avatar_url || '',
+            role: profile.role || 'member',
+            status: profile.status || 'active',
+          };
+          localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
+          updateAuthUI();
+        } catch {}
+      }
+
+      function logoutUser(silent) {
+        currentUser = null;
+        previewAsGuest = false;
+        localStorage.removeItem(STORAGE_KEY_AUTH);
+        updateAuthUI();
+        if (!silent) showToast('ออกจากระบบแล้ว — แสดงมุมมองสำหรับคนทั่วไป');
+      }
+
+      function updateAuthUI() {
+        const isLoggedIn = Boolean(currentUser);
+        document.querySelectorAll('[data-admin-only]').forEach((el) => {
+          const isQuickPill = el.id === 'quickSetupBtn';
+          if (isLoggedIn) {
+            el.classList.remove('hidden');
+            if (isQuickPill) el.classList.add('hidden', 'md:inline-flex');
+            else el.classList.add('inline-flex');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('inline-flex', 'md:inline-flex');
+          }
+        });
+
+        openLoginBtn.classList.toggle('hidden', isLoggedIn);
+        openLoginBtn.classList.toggle('inline-flex', !isLoggedIn);
+        userMenuWrap.classList.toggle('hidden', !isLoggedIn);
+        userMenuWrap.classList.toggle('inline-flex', isLoggedIn);
+        adminVisibilityBar.classList.toggle('hidden', !isLoggedIn);
+        adminVisibilityBar.classList.toggle('flex', isLoggedIn);
+
+        if (isLoggedIn) {
+          const name = currentUser.display_name || currentUser.email || 'User';
+          userDisplayName.textContent = name;
+          userRoleBadge.textContent = currentUser.role || 'user';
+          if (currentUser.avatar_url) {
+            userAvatarImg.src = currentUser.avatar_url;
+            userAvatarImg.classList.remove('hidden');
+            userAvatarFallback.classList.add('hidden');
+          } else {
+            userAvatarImg.classList.add('hidden');
+            userAvatarFallback.classList.remove('hidden');
+            userAvatarFallback.textContent = name.charAt(0).toUpperCase();
+          }
+        }
+
+        previewGuestLabel.textContent = previewAsGuest ? 'กลับสู่โหมดผู้ดูแล' : 'ดูมุมมองคนทั่วไป';
+        previewGuestBtn.classList.toggle('border-warning', previewAsGuest);
+        previewGuestBtn.classList.toggle('bg-warning-container/40', previewAsGuest);
+
+        renderFileGrid();
+        if (typeof renderQuickInstallBar === 'function') renderQuickInstallBar();
+      }
+
+      async function loadRemoteVisibility() {
+        try {
+          const url = SUPABASE_URL + '/rest/v1/system_settings?key=eq.' + encodeURIComponent(VISIBILITY_SETTING_KEY) + '&select=value&limit=1';
+          const res = await fetch(url, { headers: supabaseHeaders() });
+          if (!res.ok) return;
+          const rows = await res.json();
+          const val = Array.isArray(rows) && rows[0] ? rows[0].value : null;
+          if (val && typeof val === 'object') {
+            if (Array.isArray(val.hiddenPublicIds)) {
+              hiddenPublicIds = new Set(val.hiddenPublicIds);
+              localStorage.setItem(STORAGE_KEY_VIS, JSON.stringify(val.hiddenPublicIds));
+            }
+            if (Array.isArray(val.deletedPublicIds)) {
+              deletedPublicIds = new Set(val.deletedPublicIds);
+              localStorage.setItem(STORAGE_KEY_DELETED, JSON.stringify(val.deletedPublicIds));
+            }
+            if (Array.isArray(val.autoProfiles) && typeof applyRemoteGitProfiles === 'function') {
+              applyRemoteGitProfiles(val.autoProfiles);
+            }
+          }
+          if (visSyncStatus) visSyncStatus.textContent = 'ซิงก์ Supabase แล้ว';
+        } catch {
+          if (visSyncStatus) visSyncStatus.textContent = 'ใช้แคชในเครื่อง';
+        }
+      }
+
+      async function saveRemoteVisibility() {
+        const arr = Array.from(hiddenPublicIds);
+        const delArr = Array.from(deletedPublicIds);
+        localStorage.setItem(STORAGE_KEY_VIS, JSON.stringify(arr));
+        localStorage.setItem(STORAGE_KEY_DELETED, JSON.stringify(delArr));
+        if (!currentUser) return;
+        if (visSyncStatus) visSyncStatus.textContent = 'กำลังบันทึก...';
+        try {
+          const payload = {
+            key: VISIBILITY_SETTING_KEY,
+            value: {
+              hiddenPublicIds: arr,
+              deletedPublicIds: delArr,
+              autoProfiles: typeof getCurrentGitProfiles === 'function' ? getCurrentGitProfiles() : [],
+            },
+            updated_at: new Date().toISOString(),
+          };
+          const res = await fetch(SUPABASE_URL + '/rest/v1/system_settings?on_conflict=key', {
+            method: 'POST',
+            headers: supabaseHeaders({
+              'Content-Type': 'application/json',
+              Prefer: 'resolution=merge-duplicates,return=minimal',
+            }),
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (visSyncStatus) visSyncStatus.textContent = 'บันทึกขึ้น Supabase แล้ว';
+        } catch (err) {
+          if (visSyncStatus) visSyncStatus.textContent = 'บันทึกไม่สำเร็จ';
+          showToast('บันทึกการมองเห็นขึ้น Supabase ไม่สำเร็จ: ' + err.message);
+        }
+      }
+
+      async function toggleFileVisibility(publicId) {
+        if (!currentUser) return;
+        const willBeVisible = hiddenPublicIds.has(publicId);
+        if (willBeVisible) hiddenPublicIds.delete(publicId);
+        else hiddenPublicIds.add(publicId);
+        renderFileGrid();
+        updateInspector(selectedFile);
+        await saveRemoteVisibility();
+        showToast(willBeVisible ? 'เปิดให้คนทั่วไปเห็นไฟล์นี้แล้ว' : 'ซ่อนไฟล์นี้จากคนทั่วไปแล้ว');
+      }
+
+      function loadConfig() {
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY_CFG) || '{}'); } catch {}
+        return {
+          cloudName: (saved.cloudName || DEFAULT_CONFIG.cloudName || '').trim(),
+          uploadPreset: (saved.uploadPreset || DEFAULT_CONFIG.uploadPreset || '').trim(),
+          folder: (saved.folder ?? DEFAULT_CONFIG.folder ?? 'installers').trim(),
+          tag: (saved.tag || DEFAULT_CONFIG.tag || 'installer-hub').trim(),
+        };
+      }
+
+      let config = loadConfig();
+
+      function isConfigured() {
+        return Boolean(config.cloudName && config.uploadPreset && config.tag);
+      }
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return '0 B';
+        const units = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(1024));
+        const val = bytes / Math.pow(1024, i);
+        return val.toFixed(i === 0 ? 0 : val >= 100 ? 0 : 1) + ' ' + units[i];
+      }
+
+      function formatDate(iso) {
+        if (!iso) return '-';
+        try {
+          return new Date(iso).toLocaleDateString('th-TH', { day: '2-digit', month: 'short', year: 'numeric' });
+        } catch {
+          return iso;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getExtension(name) {
+        const idx = name.lastIndexOf('.');
+        return idx > 0 ? name.slice(idx).toLowerCase() : '';
+      }
+
+      function detectCategory(filename) {
+        const ext = getExtension(filename);
+        if (['.exe', '.msi', '.msix', '.dmg', '.pkg', '.deb', '.rpm'].includes(ext)) return 'installer';
+        if (['.zip', '.rar', '.7z', '.tar', '.gz', '.iso', '.001', '.002'].includes(ext)) return 'archive';
+        if (['.ps1', '.bat', '.cmd', '.sh', '.reg', '.vbs'].includes(ext)) return 'script';
+        if (['.pdf', '.txt', '.md', '.doc', '.docx', '.xls', '.xlsx', '.json'].includes(ext)) return 'document';
+        return 'other';
+      }
+
+      function buildRawUrl(cloudName, publicId, version) {
+        const encodedId = publicId.split('/').map((part) => encodeURIComponent(part)).join('/');
+        const verPart = version ? 'v' + version + '/' : '';
+        return 'https://res.cloudinary.com/' + encodeURIComponent(cloudName) + '/raw/upload/' + verPart + encodedId;
+      }
+
+      async function downloadHubFile(file) {
+        if (!file) return;
+        if (!file.isMultipart) {
+          const a = document.createElement('a');
+          a.href = file.downloadUrl;
+          a.download = file.name;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          return;
+        }
+        try {
+          showToast('กำลังเตรียมดาวน์โหลด ' + file.name + '...');
+          let parts = Array.isArray(file.parts) ? file.parts : null;
+          if (!parts || parts.length === 0) {
+            const manifestRes = await fetch(file.manifestUrl || file.downloadUrl);
+            if (!manifestRes.ok) throw new Error('โหลดไฟล์ Manifest ไม่สำเร็จ (HTTP ' + manifestRes.status + ')');
+            const manifest = await manifestRes.json();
+            parts = manifest.parts || [];
+          }
+          if (!parts.length) throw new Error('ไม่พบชิ้นส่วนไฟล์');
+
+          const buffers = [];
+          for (let i = 0; i < parts.length; i++) {
+            showToast('กำลังโหลดและรวมไฟล์ ' + file.name + ' (' + (i + 1) + '/' + parts.length + ')...');
+            const partRes = await fetch(parts[i]);
+            if (!partRes.ok) throw new Error('โหลดชิ้นส่วนที่ ' + (i + 1) + ' ไม่สำเร็จ');
+            buffers.push(await partRes.arrayBuffer());
+          }
+          const blob = new Blob(buffers, { type: 'application/octet-stream' });
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = file.name;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+          showToast('รวมไฟล์และเริ่มดาวน์โหลด ' + file.name + ' แล้ว!');
+        } catch (err) {
+          showToast('ดาวน์โหลดไม่สำเร็จ: ' + err.message);
+        }
+      }
+
+      function buildDownloadUrl(cloudName, publicId, version) {
+        const encodedId = publicId.split('/').map((part) => encodeURIComponent(part)).join('/');
+        const verPart = version ? 'v' + version + '/' : '';
+        return 'https://res.cloudinary.com/' + encodeURIComponent(cloudName) + '/raw/upload/fl_attachment/' + verPart + encodedId;
+      }
+
+      function buildExplorerIconSvg(filename) {
+        const ext = getExtension(filename);
+        if (ext === '.exe' || ext === '.msi') {
+          return '<svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">' +
+            '<rect x="8" y="16" width="64" height="48" rx="4" fill="#f8fafc" stroke="#71717a" stroke-width="2"/>' +
+            '<path d="M8 20a4 4 0 0 1 4-4h56a4 4 0 0 1 4 4v5H8v-5z" fill="#71717a"/>' +
+            '<circle cx="62" cy="20.5" r="1.4" fill="#e4e4e7"/><circle cx="66.5" cy="20.5" r="1.4" fill="#e4e4e7"/>' +
+            '<rect x="27" y="29" width="26" height="30" rx="1.5" fill="#0284c7"/>' +
+            '<g stroke="#a1a1aa" stroke-width="2" stroke-linecap="round">' +
+              '<line x1="13" y1="32" x2="22" y2="32"/><line x1="13" y1="38" x2="22" y2="38"/><line x1="13" y1="44" x2="22" y2="44"/><line x1="13" y1="50" x2="22" y2="50"/><line x1="13" y1="56" x2="22" y2="56"/>' +
+              '<line x1="58" y1="32" x2="67" y2="32"/><line x1="58" y1="38" x2="67" y2="38"/><line x1="58" y1="44" x2="67" y2="44"/><line x1="58" y1="50" x2="67" y2="50"/><line x1="58" y1="56" x2="67" y2="56"/>' +
+            '</g></svg>';
+        }
+        if (ext === '.bat' || ext === '.cmd') {
+          return '<svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">' +
+            '<rect x="8" y="16" width="64" height="48" rx="4" fill="#f8fafc" stroke="#71717a" stroke-width="2"/>' +
+            '<path d="M8 20a4 4 0 0 1 4-4h56a4 4 0 0 1 4 4v5H8v-5z" fill="#71717a"/>' +
+            '<g transform="translate(33 41)" fill="#94a3b8"><circle r="8.5"/><rect x="-2.2" y="-12" width="4.4" height="24" rx="1"/><rect x="-12" y="-2.2" width="24" height="4.4" rx="1"/><rect x="-2.2" y="-12" width="4.4" height="24" rx="1" transform="rotate(45)"/><rect x="-2.2" y="-12" width="4.4" height="24" rx="1" transform="rotate(-45)"/><circle r="3.8" fill="#f8fafc"/></g>' +
+            '<g transform="translate(49 52)" fill="#52525b"><circle r="6"/><rect x="-1.7" y="-8.8" width="3.4" height="17.6" rx="0.8"/><rect x="-8.8" y="-1.7" width="17.6" height="3.4" rx="0.8"/><rect x="-1.7" y="-8.8" width="3.4" height="17.6" rx="0.8" transform="rotate(45)"/><rect x="-1.7" y="-8.8" width="3.4" height="17.6" rx="0.8" transform="rotate(-45)"/><circle r="2.6" fill="#f8fafc"/></g></svg>';
+        }
+        if (ext === '.ps1' || ext === '.sh') {
+          return '<svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">' +
+            '<rect x="8" y="16" width="64" height="48" rx="4" fill="#1e3a8a" stroke="#71717a" stroke-width="2"/>' +
+            '<path d="M8 20a4 4 0 0 1 4-4h56a4 4 0 0 1 4 4v5H8v-5z" fill="#71717a"/>' +
+            '<path d="M22 36l11 8-11 8" fill="none" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<line x1="38" y1="52" x2="52" y2="52" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/></svg>';
+        }
+        if (['.zip', '.7z', '.rar', '.tar', '.gz', '.001', '.002'].includes(ext)) {
+          const label = escapeHtml(ext.toUpperCase());
+          return '<svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">' +
+            '<path d="M18 10h30l14 14v46H18z" fill="#f8fafc" stroke="#71717a" stroke-width="2" stroke-linejoin="round"/>' +
+            '<path d="M48 10v14h14" fill="#e4e4e7" stroke="#71717a" stroke-width="2" stroke-linejoin="round"/>' +
+            '<rect x="36" y="12" width="6" height="4" fill="#a1a1aa"/><rect x="38" y="18" width="6" height="4" fill="#71717a"/>' +
+            '<rect x="36" y="24" width="6" height="4" fill="#a1a1aa"/><rect x="38" y="30" width="6" height="4" fill="#71717a"/>' +
+            '<rect x="34" y="36" width="12" height="10" rx="2" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>' +
+            '<text x="40" y="61" text-anchor="middle" font-family="Fira Code, monospace" font-size="11" font-weight="600" fill="#b45309">' + label + '</text></svg>';
+        }
+        return '<svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">' +
+          '<path d="M18 10h30l14 14v46H18z" fill="#f8fafc" stroke="#71717a" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M48 10v14h14" fill="#e4e4e7" stroke="#71717a" stroke-width="2" stroke-linejoin="round"/></svg>';
+      }
+
+      function updateConnectionUI() {
+        statTag.textContent = config.tag || 'installer-hub';
+        if (isConfigured()) {
+          statusDot.classList.remove('bg-warning');
+          statusDot.classList.add('bg-success');
+          statusTitle.textContent = 'CDN พร้อมใช้งาน · ' + config.cloudName;
+        } else {
+          statusDot.classList.remove('bg-success');
+          statusDot.classList.add('bg-warning');
+          statusTitle.textContent = 'ยังไม่ได้ตั้งค่า Cloudinary';
+        }
+      }
+
+      function getLocalCache() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_FILES) || '[]'); } catch { return []; }
+      }
+
+      function addToLocalCache(item) {
+        const list = getLocalCache().filter((x) => x.publicId !== item.publicId);
+        list.unshift(item);
+        localStorage.setItem(STORAGE_KEY_LOCAL_FILES, JSON.stringify(list.slice(0, 100)));
+      }
+
+      function updateInspector(file) {
+        selectedFile = file || null;
+        if (!selectedFile) {
+          inspEmpty.classList.remove('hidden');
+          inspContent.classList.add('hidden');
+          inspContent.classList.remove('flex');
+          inspActions.classList.add('hidden');
+          inspActions.classList.remove('flex');
+          return;
+        }
+        inspEmpty.classList.add('hidden');
+        inspContent.classList.remove('hidden');
+        inspContent.classList.add('flex');
+        inspActions.classList.remove('hidden');
+        inspActions.classList.add('flex');
+
+        const ext = (getExtension(selectedFile.name) || 'FILE').toUpperCase();
+        inspExt.textContent = ext;
+        inspCategory.textContent = selectedFile.category || 'other';
+        inspFilename.textContent = selectedFile.name;
+        inspDesc.textContent = selectedFile.note || 'ไม่มีหมายเหตุเพิ่มเติม';
+        inspSize.textContent = formatBytes(selectedFile.size);
+        inspDate.textContent = formatDate(selectedFile.createdAt);
+        inspPublicId.textContent = selectedFile.publicId || '-';
+        inspDownloadBtn.href = selectedFile.downloadUrl;
+        inspDownloadBtn.setAttribute('download', selectedFile.name);
+        inspDownloadLabel.textContent = 'ดาวน์โหลดไฟล์ (' + formatBytes(selectedFile.size) + ')';
+
+        if (inspToggleVisBtn) {
+          const managing = isManagingView();
+          inspToggleVisBtn.classList.toggle('hidden', !managing);
+          inspToggleVisBtn.classList.toggle('inline-flex', managing);
+          if (managing) {
+            const visible = isFileVisibleToPublic(selectedFile.publicId);
+            inspVisIcon.textContent = visible ? 'visibility' : 'visibility_off';
+            inspVisIcon.classList.toggle('text-success', visible);
+            inspVisIcon.classList.toggle('text-warning', !visible);
+            inspVisLabel.textContent = visible ? 'เปิดให้คนทั่วไปเห็นอยู่ (คลิกเพื่อซ่อน)' : 'ซ่อนจากคนทั่วไปอยู่ (คลิกเพื่อเปิดแสดง)';
+          }
+        }
+        if (inspDeleteBtn) {
+          const managing = isManagingView();
+          inspDeleteBtn.classList.toggle('hidden', !managing);
+          inspDeleteBtn.classList.toggle('inline-flex', managing);
+        }
+      }
+
+      function updateMultiSelectBar() {
+        if (!multiSelectBar) return;
+        const validSet = new Set(lastFilteredFiles.map((f) => f.publicId));
+        Array.from(selectedIds).forEach((id) => {
+          if (!validSet.has(id)) selectedIds.delete(id);
+        });
+        const count = selectedIds.size;
+        const shouldShow = count >= 2 || (multiSelectActive && count >= 1);
+        multiSelectBar.classList.toggle('hidden', !shouldShow);
+        multiSelectBar.classList.toggle('flex', shouldShow);
+        if (!shouldShow) return;
+
+        msCountLabel.textContent = 'เลือกไว้ ' + count + ' รายการ';
+        const managing = isManagingView();
+        [msShowBtn, msHideBtn, msCreateProfileBtn, msDeleteBtn].forEach((btn) => {
+          if (!btn) return;
+          btn.classList.toggle('hidden', !managing);
+          btn.classList.toggle('inline-flex', managing);
+        });
+      }
+
+      function removeFromLocalCache(publicIds) {
+        const removeSet = new Set(publicIds);
+        const list = getLocalCache().filter((x) => !removeSet.has(x.publicId));
+        localStorage.setItem(STORAGE_KEY_LOCAL_FILES, JSON.stringify(list));
+      }
+
+      async function deleteHubFiles(targetFiles) {
+        if (!currentUser) return;
+        const list = Array.isArray(targetFiles) ? targetFiles.filter(Boolean) : [];
+        if (list.length === 0) return;
+        const msg = list.length === 1
+          ? 'ต้องการลบ "' + list[0].name + '" ออกจากคลัง s-cloud ใช่หรือไม่?'
+          : 'ต้องการลบไฟล์ที่เลือกทั้ง ' + list.length + ' รายการออกจากคลัง s-cloud ใช่หรือไม่?';
+        if (!window.confirm(msg)) return;
+
+        const ids = list.map((f) => f.publicId);
+        ids.forEach((id) => {
+          deletedPublicIds.add(id);
+          hiddenPublicIds.delete(id);
+          selectedIds.delete(id);
+        });
+        removeFromLocalCache(ids);
+        files = files.filter((f) => !deletedPublicIds.has(f.publicId));
+        if (selectedFile && deletedPublicIds.has(selectedFile.publicId)) {
+          selectedFile = null;
+        }
+        if (selectedIds.size === 0) multiSelectActive = false;
+        renderFileGrid();
+        await saveRemoteVisibility();
+        showToast(list.length === 1 ? 'ลบ "' + list[0].name + '" ออกจากคลังแล้ว' : 'ลบ ' + list.length + ' ไฟล์ออกจากคลังแล้ว');
+      }
+
+      function closeFileContextMenu() {
+        if (!fileContextMenu) return;
+        fileContextMenu.classList.add('hidden');
+        ctxTargetFile = null;
+        ctxTargetIndex = -1;
+      }
+
+      function openFileContextMenu(e, file, idx) {
+        e.preventDefault();
+        e.stopPropagation();
+        ctxTargetFile = file;
+        ctxTargetIndex = idx;
+
+        const managing = isManagingView();
+        const isGroupTarget = (multiSelectActive || selectedIds.size >= 2) && selectedIds.has(file.publicId);
+        const groupCount = isGroupTarget ? selectedIds.size : 1;
+        const isCurrentlySelected = (multiSelectActive || selectedIds.size >= 2) && selectedIds.has(file.publicId);
+
+        ctxHeaderLabel.textContent = groupCount > 1 ? ('เลือกไว้ ' + groupCount + ' รายการ') : file.name;
+        ctxDownloadText.textContent = groupCount > 1 ? ('ดาวน์โหลด (' + groupCount + ' ไฟล์)') : 'ดาวน์โหลด';
+        ctxSelectIcon.textContent = isCurrentlySelected ? 'check_box_outline_blank' : 'check_box';
+        ctxSelectText.textContent = isCurrentlySelected ? 'ยกเลิกการเลือกไฟล์นี้' : 'เลือกไฟล์นี้';
+
+        ctxAdminDivider.classList.toggle('hidden', !managing);
+        ctxToggleVisBtn.classList.toggle('hidden', !managing);
+        ctxToggleVisBtn.classList.toggle('flex', managing);
+        ctxDeleteBtn.classList.toggle('hidden', !managing);
+        ctxDeleteBtn.classList.toggle('flex', managing);
+
+        if (managing) {
+          const isPublic = isFileVisibleToPublic(file.publicId);
+          ctxVisIcon.textContent = isPublic ? 'visibility_off' : 'visibility';
+          ctxVisIcon.classList.toggle('text-warning', isPublic);
+          ctxVisIcon.classList.toggle('text-success', !isPublic);
+          ctxVisText.textContent = isPublic ? 'ซ่อนจากคนทั่วไป' : 'เปิดให้คนทั่วไปเห็น';
+          ctxDeleteText.textContent = groupCount > 1 ? ('ลบออกจากคลัง (' + groupCount + ' ไฟล์)') : 'ลบออกจากคลัง';
+        }
+
+        fileContextMenu.classList.remove('hidden');
+        const menuW = fileContextMenu.offsetWidth || 220;
+        const menuH = fileContextMenu.offsetHeight || 200;
+        const left = Math.min(e.clientX, window.innerWidth - menuW - 8);
+        const top = Math.min(e.clientY, window.innerHeight - menuH - 8);
+        fileContextMenu.style.left = Math.max(8, left) + 'px';
+        fileContextMenu.style.top = Math.max(8, top) + 'px';
+      }
+
+      function clearMultiSelection() {
+        selectedIds.clear();
+        multiSelectActive = false;
+        lastClickedIndex = -1;
+        updateMultiSelectBar();
+        renderFileGrid();
+      }
+
+      function getSelectedFilesList() {
+        return lastFilteredFiles.filter((f) => selectedIds.has(f.publicId));
+      }
+
+      function renderFileGrid() {
+        const managing = isManagingView();
+        const visibleCount = files.filter((f) => isFileVisibleToPublic(f.publicId)).length;
+        if (visCountLabel) {
+          visCountLabel.textContent = 'เปิดให้คนทั่วไปเห็น ' + visibleCount + ' / ' + files.length + ' ไฟล์';
+        }
+        if (restoreTrashBtn && restoreTrashLabel) {
+          const delCount = deletedPublicIds.size;
+          const showTrash = managing && delCount > 0;
+          restoreTrashBtn.classList.toggle('hidden', !showTrash);
+          restoreTrashBtn.classList.toggle('inline-flex', showTrash);
+          restoreTrashLabel.textContent = 'ถังขยะ (' + delCount + ')';
+        }
+
+        const displayFiles = managing ? files : files.filter((f) => isFileVisibleToPublic(f.publicId));
+        const counts = { all: displayFiles.length, installer: 0, archive: 0, script: 0, document: 0 };
+        let totalBytes = 0;
+        displayFiles.forEach((f) => {
+          totalBytes += Number(f.size) || 0;
+          if (counts[f.category] !== undefined) counts[f.category]++;
+        });
+        Object.keys(counts).forEach((k) => {
+          const el = document.querySelector('[data-cat-count="' + k + '"]');
+          if (el) el.textContent = String(counts[k]);
+        });
+        statFiles.textContent = displayFiles.length + ' ไฟล์ · ' + formatBytes(totalBytes);
+
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = displayFiles.filter((f) => {
+          const matchCat = activeCategory === 'all' || f.category === activeCategory;
+          const matchSearch = !q || f.name.toLowerCase().includes(q) || (f.note || '').toLowerCase().includes(q);
+          return matchCat && matchSearch;
+        });
+
+        lastFilteredFiles = filtered;
+        visibleCountLabel.textContent = filtered.length + ' รายการ';
+        fileListEl.innerHTML = '';
+
+        if (filtered.length === 0) {
+          fileListEl.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+          emptyTitle.textContent = displayFiles.length === 0
+            ? (files.length > 0 && !managing ? 'ยังไม่มีโปรแกรมที่เปิดให้ดาวน์โหลด' : 'ยังไม่มีไฟล์ในคลัง')
+            : 'ไม่พบไฟล์ที่ตรงกับเงื่อนไข';
+          emptyDesc.textContent = displayFiles.length === 0
+            ? (files.length > 0 && !managing
+              ? 'ผู้ดูแลยังไม่ได้เปิดการมองเห็นไฟล์ใดๆ ในขณะนี้'
+              : (currentUser
+                ? (isConfigured() ? 'กดปุ่ม "อัปโหลดไฟล์" ด้านบนเพื่อเพิ่มไฟล์เข้าคลังได้เลย' : 'ตั้งค่า Cloudinary แล้วกดปุ่ม "อัปโหลดไฟล์" ด้านบนเพื่อเริ่มต้นเก็บไฟล์')
+                : 'ยังไม่มีไฟล์ที่พร้อมให้ดาวน์โหลดในขณะนี้'))
+            : 'ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่ "ทั้งหมด"';
+          updateInspector(null);
+          updateMultiSelectBar();
+          return;
+        }
+
+        fileListEl.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+
+        if (!selectedFile || !filtered.some((f) => f.publicId === selectedFile.publicId)) {
+          updateInspector(filtered[0]);
+        }
+
+        const isMultiVisual = selectedIds.size >= 2 || (multiSelectActive && selectedIds.size >= 1);
+
+        filtered.forEach((file, idx) => {
+          const isSingleSelected = !isMultiVisual && selectedFile && selectedFile.publicId === file.publicId;
+          const isMultiSelected = isMultiVisual && selectedIds.has(file.publicId);
+          const isPublic = isFileVisibleToPublic(file.publicId);
+          const article = document.createElement('article');
+          article.className = 'file-row group relative cursor-pointer select-none flex flex-col items-center justify-start gap-gutter-sm p-gutter-md rounded-md border transition-all duration-state-change ' +
+            (isMultiSelected
+              ? 'border-light-tertiary dark:border-dark-tertiary bg-light-tertiary-container/60 dark:bg-dark-tertiary-container/45 ring-1 ring-light-tertiary/40 dark:ring-dark-tertiary/40'
+              : isSingleSelected
+                ? 'border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container'
+                : (!isPublic && managing
+                  ? 'border-dashed border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low'
+                  : 'border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low')) +
+            (!isPublic && managing && !isMultiSelected ? ' opacity-55' : '');
+
+          const visBtnHtml = managing
+            ? '<button type="button" class="vis-toggle-btn absolute top-gutter-xs left-gutter-xs w-7 h-7 inline-flex items-center justify-center rounded border transition-all duration-state-change ' +
+                (isPublic
+                  ? 'bg-success-container/80 text-on-success-container border-success/40 hover:bg-success-container'
+                  : 'bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface-variant dark:text-dark-on-surface-variant border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface') +
+                '" title="' + (isPublic ? 'เปิดให้คนทั่วไปเห็นอยู่ (คลิกเพื่อซ่อน)' : 'ซ่อนจากคนทั่วไปอยู่ (คลิกเพื่อเปิดแสดง)') + '">' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">' + (isPublic ? 'visibility' : 'visibility_off') + '</span>' +
+              '</button>'
+            : '';
+
+          const multiCheckBadgeHtml = isMultiSelected
+            ? '<span class="absolute bottom-gutter-xs right-gutter-xs w-5 h-5 rounded-full bg-light-tertiary dark:bg-dark-tertiary text-white dark:text-dark-on-tertiary inline-flex items-center justify-center shadow-sm" aria-hidden="true">' +
+                '<span class="material-symbols-outlined text-[14px]">check</span>' +
+              '</span>'
+            : '';
+
+          const hiddenBadgeHtml = managing && !isPublic
+            ? '<span class="px-1.5 py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">ซ่อนอยู่</span>'
+            : '';
+
+          article.innerHTML =
+            visBtnHtml +
+            '<a href="' + escapeHtml(file.downloadUrl) + '" download="' + escapeHtml(file.name) + '" target="_blank" rel="noopener" class="download-btn opacity-0 group-hover:opacity-100 absolute top-gutter-xs right-gutter-xs w-7 h-7 inline-flex items-center justify-center rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-primary hover:text-light-on-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary transition-all duration-state-change" title="ดาวน์โหลด ' + escapeHtml(file.name) + '">' +
+              '<span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>' +
+            '</a>' +
+            '<div class="w-20 h-20 flex items-center justify-center shrink-0" aria-hidden="true">' + buildExplorerIconSvg(file.name) + '</div>' +
+            '<span class="font-body text-body-sm text-center text-light-on-surface dark:text-dark-on-surface leading-snug break-all line-clamp-2 w-full" title="' + escapeHtml(file.name) + '">' + escapeHtml(file.name) + '</span>' +
+            hiddenBadgeHtml +
+            multiCheckBadgeHtml;
+
+          const visBtn = article.querySelector('.vis-toggle-btn');
+          if (visBtn) {
+            visBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleFileVisibility(file.publicId);
+            });
+          }
+          article.querySelector('.download-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            downloadHubFile(file);
+          });
+          article.addEventListener('click', (e) => {
+            const isCtrl = e.ctrlKey || e.metaKey;
+            const isShift = e.shiftKey;
+
+            if (isShift && lastClickedIndex >= 0) {
+              const start = Math.min(lastClickedIndex, idx);
+              const end = Math.max(lastClickedIndex, idx);
+              if (!isCtrl) selectedIds.clear();
+              for (let i = start; i <= end; i++) {
+                if (filtered[i]) selectedIds.add(filtered[i].publicId);
+              }
+              multiSelectActive = true;
+            } else if (isCtrl) {
+              // If user previously had a single file selected before pressing Ctrl, include it too
+              if (!multiSelectActive && selectedIds.size === 0 && selectedFile && selectedFile.publicId !== file.publicId) {
+                selectedIds.add(selectedFile.publicId);
+              }
+              if (selectedIds.has(file.publicId)) {
+                selectedIds.delete(file.publicId);
+              } else {
+                selectedIds.add(file.publicId);
+              }
+              multiSelectActive = selectedIds.size > 0;
+              lastClickedIndex = idx;
+            } else {
+              selectedIds.clear();
+              selectedIds.add(file.publicId);
+              multiSelectActive = false;
+              lastClickedIndex = idx;
+            }
+
+            updateInspector(file);
+            updateMultiSelectBar();
+            renderFileGrid();
+          });
+          article.addEventListener('dblclick', () => {
+            updateInspector(file);
+            downloadHubFile(file);
+          });
+          article.addEventListener('contextmenu', (e) => {
+            openFileContextMenu(e, file, idx);
+          });
+          fileListEl.appendChild(article);
+        });
+        updateMultiSelectBar();
+      }
+
+      async function syncFiles() {
+        listWarning.classList.add('hidden');
+        await loadRemoteVisibility();
+        if (!config.cloudName || !config.tag) {
+          files = [];
+          renderFileGrid();
+          return;
+        }
+        const listUrl = 'https://res.cloudinary.com/' + encodeURIComponent(config.cloudName) + '/raw/list/' + encodeURIComponent(config.tag) + '.json?t=' + Date.now();
+        const merged = new Map();
+        for (const item of getLocalCache()) {
+          if (item.cloudName === config.cloudName) merged.set(item.publicId, item);
+        }
+        try {
+          const res = await fetch(listUrl);
+          if (res.ok) {
+            const data = await res.json();
+            for (const r of (data.resources || [])) {
+              const ctx = r.context?.custom || {};
+              const isMultipart = ctx.multipart === '1' || r.public_id.endsWith('.cfh.json');
+              const name = ctx.original_name || r.public_id.split('/').pop().replace(/\.cfh\.json$/, '');
+              merged.set(r.public_id, {
+                cloudName: config.cloudName,
+                publicId: r.public_id,
+                version: r.version,
+                name,
+                size: Number(ctx.size) || Number(r.bytes) || 0,
+                note: ctx.note || '',
+                createdAt: r.created_at,
+                category: detectCategory(name),
+                isMultipart,
+                manifestUrl: isMultipart ? buildRawUrl(config.cloudName, r.public_id, r.version) : '',
+                downloadUrl: isMultipart ? buildRawUrl(config.cloudName, r.public_id, r.version) : buildDownloadUrl(config.cloudName, r.public_id, r.version),
+              });
+            }
+          } else if (res.status === 401 || res.status === 403) {
+            listWarning.innerHTML = 'ดึงรายการไฟล์จาก Cloudinary ไม่ได้ (HTTP ' + res.status + ') — ไปที่ <strong>Cloudinary Settings → Security → Restricted media types</strong> แล้วเอาติ๊กถูกที่ช่อง <code>Resource list</code> ออกครับ';
+            listWarning.classList.remove('hidden');
+          }
+        } catch {
+          listWarning.textContent = 'เชื่อมต่อรายการไฟล์ Cloudinary ไม่สำเร็จ กรุณาตรวจสอบ Cloud Name หรืออินเทอร์เน็ต';
+          listWarning.classList.remove('hidden');
+        }
+        files = Array.from(merged.values())
+          .filter((f) => !deletedPublicIds.has(f.publicId))
+          .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        renderFileGrid();
+      }
+
+      function uploadChunk(url, formData, headers, onProgress) {
+        return new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open('POST', url);
+          Object.entries(headers || {}).forEach(([k, v]) => xhr.setRequestHeader(k, v));
+          xhr.upload.addEventListener('progress', (e) => {
+            if (e.lengthComputable && onProgress) onProgress(e.loaded, e.total);
+          });
+          xhr.addEventListener('load', () => {
+            try {
+              const json = JSON.parse(xhr.responseText || '{}');
+              if (xhr.status >= 200 && xhr.status < 300) resolve(json);
+              else reject(new Error(json.error?.message || ('HTTP ' + xhr.status)));
+            } catch {
+              reject(new Error('HTTP ' + xhr.status));
+            }
+          });
+          xhr.addEventListener('error', () => reject(new Error('เชื่อมต่อ Cloudinary ไม่สำเร็จ')));
+          xhr.send(formData);
+        });
+      }
+
+      async function uploadFileToCloudinary(file, note, onProgress) {
+        const url = 'https://api.cloudinary.com/v1_1/' + encodeURIComponent(config.cloudName) + '/raw/upload';
+        const cleanVal = (s) => String(s || '').replace(/[|=]/g, ' ').trim();
+        const ctxParts = ['original_name=' + cleanVal(file.name), 'size=' + file.size];
+        if (note) ctxParts.push('note=' + cleanVal(note));
+
+        // Normal single-file upload (<= 9 MB)
+        if (file.size <= MAX_SINGLE_SIZE) {
+          const fd = new FormData();
+          fd.append('file', file);
+          fd.append('upload_preset', config.uploadPreset);
+          fd.append('tags', config.tag);
+          fd.append('context', ctxParts.join('|'));
+          if (config.folder) fd.append('folder', config.folder);
+          const res = await uploadChunk(url, fd, {}, (loaded) => onProgress(loaded, file.size, ''));
+          return { res, isMultipart: false, parts: [] };
+        }
+
+        // Auto-split upload (> 9 MB) into 8 MB parts so Cloudinary Free (10 MB max) accepts large .exe files
+        const totalParts = Math.ceil(file.size / SPLIT_PART_SIZE);
+        const partUrls = [];
+        const partsFolder = (config.folder || 'installers') + '/parts';
+        const safeBase = file.name.replace(/[^a-zA-Z0-9._-]+/g, '_');
+
+        for (let idx = 0; idx < totalParts; idx++) {
+          const start = idx * SPLIT_PART_SIZE;
+          const end = Math.min(start + SPLIT_PART_SIZE, file.size);
+          const partBlob = file.slice(start, end);
+          const partName = safeBase + '.part' + String(idx + 1).padStart(2, '0');
+
+          const fd = new FormData();
+          fd.append('file', partBlob, partName);
+          fd.append('upload_preset', config.uploadPreset);
+          fd.append('folder', partsFolder);
+
+          const partRes = await uploadChunk(url, fd, {}, (loaded) => {
+            onProgress(Math.min(start + loaded, file.size), file.size, 'ชิ้นที่ ' + (idx + 1) + '/' + totalParts);
+          });
+          partUrls.push(partRes.secure_url || buildRawUrl(config.cloudName, partRes.public_id, partRes.version));
+        }
+
+        // Upload tiny manifest JSON with the sync tag
+        const manifestObj = {
+          name: file.name,
+          size: file.size,
+          note: note || '',
+          createdAt: new Date().toISOString(),
+          parts: partUrls,
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+        const mfd = new FormData();
+        mfd.append('file', manifestBlob, safeBase + '.cfh.json');
+        mfd.append('upload_preset', config.uploadPreset);
+        mfd.append('tags', config.tag);
+        mfd.append('context', [...ctxParts, 'multipart=1'].join('|'));
+        if (config.folder) mfd.append('folder', config.folder);
+
+        const manifestRes = await uploadChunk(url, mfd, {}, () => onProgress(file.size, file.size, 'กำลังบันทึกดัชนีไฟล์...'));
+        return { res: manifestRes, isMultipart: true, parts: partUrls };
+      }
+
+      async function handleUploadFiles(fileListObj) {
+        if (!isConfigured()) {
+          showToast('กรุณาตั้งค่า Cloudinary ก่อนอัปโหลด');
+          closeUploadModal();
+          openSettingsModal();
+          return;
+        }
+        const list = Array.from(fileListObj || []);
+        if (list.length === 0) return;
+
+        const note = uploadNote.value.trim();
+        const isPublicOnUpload = !uploadPublicToggle || uploadPublicToggle.checked;
+        uploadProgressWrap.classList.remove('hidden');
+        uploadProgressWrap.classList.add('flex');
+
+        let okCount = 0;
+        const newlyHiddenIds = [];
+        for (let i = 0; i < list.length; i++) {
+          const f = list[i];
+          uploadProgressBar.style.width = '0%';
+          uploadProgressPct.textContent = '0%';
+          uploadProgressLabel.textContent = 'กำลังอัปโหลด (' + (i + 1) + '/' + list.length + '): ' + f.name;
+          try {
+            const { res, isMultipart, parts } = await uploadFileToCloudinary(f, note, (loaded, total, extra) => {
+              const pct = Math.round((loaded / Math.max(total, 1)) * 100);
+              uploadProgressBar.style.width = pct + '%';
+              uploadProgressPct.textContent = pct + '%';
+              uploadProgressLabel.textContent = 'กำลังอัปโหลด ' + f.name + (extra ? ' (' + extra + ')' : '') + ' · ' + formatBytes(loaded) + ' / ' + formatBytes(total);
+            });
+            if (res && res.public_id) {
+              const rawUrl = res.secure_url || buildRawUrl(config.cloudName, res.public_id, res.version);
+              addToLocalCache({
+                cloudName: config.cloudName,
+                publicId: res.public_id,
+                version: res.version,
+                name: f.name,
+                size: f.size,
+                note,
+                createdAt: res.created_at || new Date().toISOString(),
+                category: detectCategory(f.name),
+                isMultipart,
+                parts,
+                manifestUrl: isMultipart ? rawUrl : '',
+                downloadUrl: isMultipart ? rawUrl : buildDownloadUrl(config.cloudName, res.public_id, res.version),
+              });
+              if (!isPublicOnUpload) newlyHiddenIds.push(res.public_id);
+              okCount++;
+            }
+          } catch (err) {
+            showToast('อัปโหลด ' + f.name + ' ไม่สำเร็จ: ' + err.message);
+          }
+        }
+
+        fileInput.value = '';
+        setTimeout(() => {
+          uploadProgressWrap.classList.add('hidden');
+          uploadProgressWrap.classList.remove('flex');
+        }, 700);
+
+        if (okCount > 0) {
+          uploadNote.value = '';
+          if (newlyHiddenIds.length > 0) {
+            newlyHiddenIds.forEach((id) => hiddenPublicIds.add(id));
+            await saveRemoteVisibility();
+          }
+          closeUploadModal();
+          showToast('อัปโหลดขึ้น Cloudinary สำเร็จ ' + okCount + ' ไฟล์' + (newlyHiddenIds.length > 0 ? ' (ตั้งค่าซ่อนจากคนทั่วไปไว้)' : ''));
+          await syncFiles();
+        }
+      }
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      uploadTriggerBtn.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files.length > 0) handleUploadFiles(fileInput.files);
+      });
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.add('border-light-primary', 'dark:border-dark-primary'); });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove('border-light-primary', 'dark:border-dark-primary'); });
+      });
+      dropzone.addEventListener('drop', (e) => {
+        if (e.dataTransfer?.files?.length) handleUploadFiles(e.dataTransfer.files);
+      });
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = htmlEl.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      function openSettingsModal() {
+        cloudNameInput.value = config.cloudName;
+        uploadPresetInput.value = config.uploadPreset;
+        folderInput.value = config.folder;
+        tagInput.value = config.tag || 'installer-hub';
+        if (typeof settingsModal.showModal === 'function') settingsModal.showModal();
+      }
+      function closeSettingsModal() {
+        if (typeof settingsModal.close === 'function') settingsModal.close();
+      }
+      openSettingsBtn.addEventListener('click', openSettingsModal);
+      quickSetupBtn.addEventListener('click', openSettingsModal);
+      settingsCancelBtn.addEventListener('click', closeSettingsModal);
+      settingsCloseXBtn.addEventListener('click', closeSettingsModal);
+
+      function openUploadModal() {
+        if (typeof uploadModal.showModal === 'function') uploadModal.showModal();
+      }
+      function closeUploadModal() {
+        if (typeof uploadModal.close === 'function') uploadModal.close();
+      }
+      openUploadModalBtn.addEventListener('click', openUploadModal);
+      uploadCancelBtn.addEventListener('click', closeUploadModal);
+      uploadCloseXBtn.addEventListener('click', closeUploadModal);
+
+      settingsSaveBtn.addEventListener('click', () => {
+        const cloudName = cloudNameInput.value.trim();
+        const uploadPreset = uploadPresetInput.value.trim();
+        const folder = folderInput.value.trim();
+        const tag = tagInput.value.trim() || 'installer-hub';
+        if (!cloudName || !uploadPreset) {
+          showToast('กรุณากรอก Cloud Name และ Unsigned Upload Preset');
+          return;
+        }
+        config = { cloudName, uploadPreset, folder, tag };
+        localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(config));
+        updateConnectionUI();
+        closeSettingsModal();
+        showToast('บันทึกการตั้งค่า Cloudinary แล้ว');
+        syncFiles();
+      });
+
+      searchInput.addEventListener('input', renderFileGrid);
+
+      filterPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-category]');
+        if (!btn) return;
+        activeCategory = btn.getAttribute('data-category');
+        filterPills.querySelectorAll('.tab-btn').forEach((p) => {
+          const isActive = p === btn;
+          p.classList.toggle('border-light-primary', isActive);
+          p.classList.toggle('dark:border-dark-primary', isActive);
+          p.classList.toggle('text-light-on-surface', isActive);
+          p.classList.toggle('dark:text-dark-on-surface', isActive);
+          p.classList.toggle('border-transparent', !isActive);
+          p.classList.toggle('text-light-on-surface-variant', !isActive);
+          p.classList.toggle('dark:text-dark-on-surface-variant', !isActive);
+        });
+        renderFileGrid();
+      });
+
+      inspDownloadBtn.addEventListener('click', (e) => {
+        if (!selectedFile) return;
+        e.preventDefault();
+        downloadHubFile(selectedFile);
+      });
+      inspCopyLinkBtn.addEventListener('click', () => {
+        if (!selectedFile) return;
+        if (navigator.clipboard) navigator.clipboard.writeText(selectedFile.downloadUrl).catch(() => {});
+        showToast('คัดลอกลิงก์ ' + selectedFile.name + ' แล้ว');
+      });
+      inspCopyPsBtn.addEventListener('click', () => {
+        if (!selectedFile) return;
+        const cmd = 'Invoke-WebRequest -Uri "' + selectedFile.downloadUrl + '" -OutFile "$HOME\\Downloads\\' + selectedFile.name + '"';
+        if (navigator.clipboard) navigator.clipboard.writeText(cmd).catch(() => {});
+        showToast('คัดลอกคำสั่ง PowerShell แล้ว');
+      });
+      refreshBtn.addEventListener('click', async () => {
+        await syncFiles();
+        showToast('ซิงค์รายการไฟล์และสถานะการมองเห็นแล้ว');
+      });
+
+      if (inspToggleVisBtn) {
+        inspToggleVisBtn.addEventListener('click', () => {
+          if (!selectedFile || !currentUser) return;
+          toggleFileVisibility(selectedFile.publicId);
+        });
+      }
+      if (inspDeleteBtn) {
+        inspDeleteBtn.addEventListener('click', () => {
+          if (!selectedFile || !currentUser) return;
+          deleteHubFiles([selectedFile]);
+        });
+      }
+      if (restoreTrashBtn) {
+        restoreTrashBtn.addEventListener('click', async () => {
+          if (!currentUser || deletedPublicIds.size === 0) return;
+          if (!window.confirm('ต้องการกู้คืนไฟล์ที่ลบทั้งหมด (' + deletedPublicIds.size + ' รายการ) กลับมาในคลังใช่หรือไม่?')) return;
+          deletedPublicIds.clear();
+          await saveRemoteVisibility();
+          await syncFiles();
+          showToast('กู้คืนไฟล์ทั้งหมดกลับมาในคลังแล้ว');
+        });
+      }
+
+      // Login & Logout Handlers
+      function openLoginModal() {
+        loginErrorBox.classList.add('hidden');
+        loginErrorBox.textContent = '';
+        loginPassword.value = '';
+        if (typeof loginModal.showModal === 'function') loginModal.showModal();
+        setTimeout(() => loginIdentifier.focus(), 50);
+      }
+      function closeLoginModal() {
+        if (typeof loginModal.close === 'function') loginModal.close();
+      }
+      openLoginBtn.addEventListener('click', openLoginModal);
+      loginCloseXBtn.addEventListener('click', closeLoginModal);
+      loginCancelBtn.addEventListener('click', closeLoginModal);
+      logoutBtn.addEventListener('click', () => logoutUser(false));
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const idVal = loginIdentifier.value.trim();
+        const passVal = loginPassword.value;
+        if (!idVal || !passVal) return;
+
+        loginErrorBox.classList.add('hidden');
+        loginSubmitBtn.disabled = true;
+        loginSubmitText.textContent = 'กำลังตรวจสอบ...';
+        try {
+          const user = await loginWithSupabase(idVal, passVal);
+          closeLoginModal();
+          showToast('ยินดีต้อนรับ ' + user.display_name + ' (' + user.role + ')');
+        } catch (err) {
+          loginErrorBox.textContent = err.message || 'เข้าสู่ระบบไม่สำเร็จ';
+          loginErrorBox.classList.remove('hidden');
+        } finally {
+          loginSubmitBtn.disabled = false;
+          loginSubmitText.textContent = 'เข้าสู่ระบบ';
+        }
+      });
+
+      // Bulk Visibility & Guest Preview Controls
+      visShowAllBtn.addEventListener('click', async () => {
+        if (!currentUser) return;
+        hiddenPublicIds.clear();
+        renderFileGrid();
+        updateInspector(selectedFile);
+        await saveRemoteVisibility();
+        showToast('เปิดให้คนทั่วไปเห็นไฟล์ทั้งหมดแล้ว');
+      });
+
+      visHideAllBtn.addEventListener('click', async () => {
+        if (!currentUser) return;
+        files.forEach((f) => hiddenPublicIds.add(f.publicId));
+        renderFileGrid();
+        updateInspector(selectedFile);
+        await saveRemoteVisibility();
+        showToast('ซ่อนไฟล์ทั้งหมดแล้ว — คลิกไอคอนรูปตาบนไฟล์ที่ต้องการให้แสดงได้เลย');
+      });
+
+      previewGuestBtn.addEventListener('click', () => {
+        if (!currentUser) return;
+        previewAsGuest = !previewAsGuest;
+        updateAuthUI();
+        showToast(previewAsGuest ? 'กำลังดูตัวอย่างมุมมองคนทั่วไปที่สแกนเข้ามา' : 'กลับสู่โหมดผู้ดูแลแล้ว');
+      });
+
+      // QR Code Share Modal
+      function updateQrPreview(urlText) {
+        const clean = (urlText || '').trim() || window.location.href.split('#')[0];
+        qrCodeImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=' + encodeURIComponent(clean);
+      }
+      openQrBtn.addEventListener('click', () => {
+        const baseUrl = window.location.href.split('#')[0];
+        qrUrlInput.value = baseUrl;
+        updateQrPreview(baseUrl);
+        if (typeof qrModal.showModal === 'function') qrModal.showModal();
+      });
+      qrUrlInput.addEventListener('input', () => updateQrPreview(qrUrlInput.value));
+      qrCloseXBtn.addEventListener('click', () => qrModal.close());
+      qrCloseBtn.addEventListener('click', () => qrModal.close());
+      qrCopyLinkBtn.addEventListener('click', () => {
+        const val = qrUrlInput.value.trim();
+        if (val && navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
+        showToast('คัดลอกลิงก์หน้าดาวน์โหลดแล้ว');
+      });
+
+      // Multi-Select Action Bar & Keyboard Shortcuts (Ctrl+Click, Shift+Click, Ctrl+A, Esc)
+      msClearBtn.addEventListener('click', clearMultiSelection);
+
+      msSelectAllBtn.addEventListener('click', () => {
+        if (lastFilteredFiles.length === 0) return;
+        selectedIds = new Set(lastFilteredFiles.map((f) => f.publicId));
+        multiSelectActive = true;
+        renderFileGrid();
+        showToast('เลือกทั้งหมด ' + selectedIds.size + ' รายการ');
+      });
+
+      msDownloadBtn.addEventListener('click', async () => {
+        const list = getSelectedFilesList();
+        if (list.length === 0) return;
+        showToast('เริ่มดาวน์โหลด ' + list.length + ' ไฟล์...');
+        for (let i = 0; i < list.length; i++) {
+          await downloadHubFile(list[i]);
+          if (i < list.length - 1) await new Promise((r) => setTimeout(r, 350));
+        }
+      });
+
+      msCopyLinksBtn.addEventListener('click', () => {
+        const list = getSelectedFilesList();
+        if (list.length === 0) return;
+        const urls = list.map((f) => f.downloadUrl).join('\n');
+        if (navigator.clipboard) navigator.clipboard.writeText(urls).catch(() => {});
+        showToast('คัดลอกลิงก์ทั้งหมด ' + list.length + ' รายการแล้ว');
+      });
+
+      msShowBtn.addEventListener('click', async () => {
+        if (!currentUser) return;
+        const list = getSelectedFilesList();
+        if (list.length === 0) return;
+        list.forEach((f) => hiddenPublicIds.delete(f.publicId));
+        renderFileGrid();
+        updateInspector(selectedFile);
+        await saveRemoteVisibility();
+        showToast('เปิดให้คนทั่วไปเห็น ' + list.length + ' ไฟล์ที่เลือกแล้ว');
+      });
+
+      msHideBtn.addEventListener('click', async () => {
+        if (!currentUser) return;
+        const list = getSelectedFilesList();
+        if (list.length === 0) return;
+        list.forEach((f) => hiddenPublicIds.add(f.publicId));
+        renderFileGrid();
+        updateInspector(selectedFile);
+        await saveRemoteVisibility();
+        showToast('ซ่อน ' + list.length + ' ไฟล์ที่เลือกจากคนทั่วไปแล้ว');
+      });
+
+      msCreateProfileBtn.addEventListener('click', () => {
+        if (!currentUser) return;
+        const list = getSelectedFilesList();
+        if (list.length === 0) return;
+        renderCloudFilesPicker();
+        renderGitProfiles();
+        switchGitTab('create');
+        const chosenUrls = new Set(list.map((f) => f.downloadUrl));
+        document.querySelectorAll('.gp-cloud-cb').forEach((cb) => {
+          cb.checked = chosenUrls.has(cb.getAttribute('data-url'));
+        });
+        if (typeof gitProfileModal.showModal === 'function') gitProfileModal.showModal();
+        showToast('เลือกไฟล์ ' + list.length + ' รายการเข้าโปรไฟล์ติดตั้งออโต้ให้แล้ว');
+      });
+
+      msDeleteBtn.addEventListener('click', () => {
+        deleteHubFiles(getSelectedFilesList());
+      });
+
+      // Right-Click Context Menu actions
+      ctxDownloadBtn.addEventListener('click', async () => {
+        const target = ctxTargetFile;
+        const isGroup = target && (multiSelectActive || selectedIds.size >= 2) && selectedIds.has(target.publicId);
+        const list = isGroup ? getSelectedFilesList() : (target ? [target] : []);
+        closeFileContextMenu();
+        if (list.length === 0) return;
+        if (list.length === 1) {
+          await downloadHubFile(list[0]);
+        } else {
+          showToast('เริ่มดาวน์โหลด ' + list.length + ' ไฟล์...');
+          for (let i = 0; i < list.length; i++) {
+            await downloadHubFile(list[i]);
+            if (i < list.length - 1) await new Promise((r) => setTimeout(r, 350));
+          }
+        }
+      });
+
+      ctxSelectBtn.addEventListener('click', () => {
+        const target = ctxTargetFile;
+        const idx = ctxTargetIndex;
+        closeFileContextMenu();
+        if (!target) return;
+        const alreadyInMulti = (multiSelectActive || selectedIds.size >= 2) && selectedIds.has(target.publicId);
+        if (alreadyInMulti) {
+          selectedIds.delete(target.publicId);
+          if (selectedIds.size === 0) multiSelectActive = false;
+        } else {
+          selectedIds.add(target.publicId);
+          multiSelectActive = true;
+          lastClickedIndex = idx;
+        }
+        updateInspector(target);
+        updateMultiSelectBar();
+        renderFileGrid();
+      });
+
+      ctxCopyLinkBtn.addEventListener('click', () => {
+        const target = ctxTargetFile;
+        const isGroup = target && (multiSelectActive || selectedIds.size >= 2) && selectedIds.has(target.publicId);
+        const list = isGroup ? getSelectedFilesList() : (target ? [target] : []);
+        closeFileContextMenu();
+        if (list.length === 0) return;
+        const urls = list.map((f) => f.downloadUrl).join('\n');
+        if (navigator.clipboard) navigator.clipboard.writeText(urls).catch(() => {});
+        showToast(list.length === 1 ? 'คัดลอกลิงก์ ' + list[0].name + ' แล้ว' : 'คัดลอกลิงก์ทั้งหมด ' + list.length + ' รายการแล้ว');
+      });
+
+      ctxToggleVisBtn.addEventListener('click', () => {
+        const target = ctxTargetFile;
+        closeFileContextMenu();
+        if (!target || !currentUser) return;
+        toggleFileVisibility(target.publicId);
+      });
+
+      ctxDeleteBtn.addEventListener('click', () => {
+        const target = ctxTargetFile;
+        const isGroup = target && (multiSelectActive || selectedIds.size >= 2) && selectedIds.has(target.publicId);
+        const list = isGroup ? getSelectedFilesList() : (target ? [target] : []);
+        closeFileContextMenu();
+        deleteHubFiles(list);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!fileContextMenu.classList.contains('hidden') && !fileContextMenu.contains(e.target)) {
+          closeFileContextMenu();
+        }
+      });
+      window.addEventListener('scroll', closeFileContextMenu, true);
+      window.addEventListener('resize', closeFileContextMenu);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !fileContextMenu.classList.contains('hidden')) {
+          closeFileContextMenu();
+          return;
+        }
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || document.activeElement?.isContentEditable;
+        const hasOpenModal = Boolean(document.querySelector('dialog[open]'));
+        if (isTyping || hasOpenModal) return;
+
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
+          if (lastFilteredFiles.length === 0) return;
+          e.preventDefault();
+          selectedIds = new Set(lastFilteredFiles.map((f) => f.publicId));
+          multiSelectActive = true;
+          renderFileGrid();
+          showToast('เลือกทั้งหมด ' + selectedIds.size + ' รายการ');
+        } else if (e.key === 'Escape' && (multiSelectActive || selectedIds.size > 1)) {
+          clearMultiSelection();
+        } else if (e.key === 'Delete' && isManagingView()) {
+          const list = (multiSelectActive || selectedIds.size >= 2) ? getSelectedFilesList() : (selectedFile ? [selectedFile] : []);
+          if (list.length > 0) {
+            e.preventDefault();
+            deleteHubFiles(list);
+          }
+        }
+      });
+
+      // =====================================================================
+      // General Auto-Install Programs Profile Recorder & .bat Generator
+      // =====================================================================
+      const GIT_PROFILE_STORAGE_KEY = 'cloud-file-hub-auto-profiles-v3';
+      const DEFAULT_GIT_PROFILES = [];
+
+      const gitProfileModal = document.getElementById('gitProfileModal');
+      const openGitProfileBtn = document.getElementById('openGitProfileBtn');
+      const gitProfileCloseXBtn = document.getElementById('gitProfileCloseXBtn');
+      const gitProfileCancelBtn = document.getElementById('gitProfileCancelBtn');
+      const gitProfileSaveBtn = document.getElementById('gitProfileSaveBtn');
+      const gitTabSavedBtn = document.getElementById('gitTabSavedBtn');
+      const gitTabCreateBtn = document.getElementById('gitTabCreateBtn');
+      const gitTabSavedPanel = document.getElementById('gitTabSavedPanel');
+      const gitTabCreatePanel = document.getElementById('gitTabCreatePanel');
+      const gitSavedList = document.getElementById('gitSavedList');
+      const gitSavedCount = document.getElementById('gitSavedCount');
+      const gitScriptPreviewWrap = document.getElementById('gitScriptPreviewWrap');
+      const gitScriptPreview = document.getElementById('gitScriptPreview');
+      const gitCopyPreviewBtn = document.getElementById('gitCopyPreviewBtn');
+      const quickInstallBar = document.getElementById('quickInstallBar');
+      const quickInstallButtons = document.getElementById('quickInstallButtons');
+      const quickAddProfileBtn = document.getElementById('quickAddProfileBtn');
+
+      function loadGitProfiles() {
+        try {
+          const raw = localStorage.getItem(GIT_PROFILE_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch {}
+        return DEFAULT_GIT_PROFILES.slice();
+      }
+
+      function saveGitProfiles(list) {
+        localStorage.setItem(GIT_PROFILE_STORAGE_KEY, JSON.stringify(list));
+      }
+
+      let gitProfiles = loadGitProfiles();
+
+      function getCurrentGitProfiles() {
+        return gitProfiles;
+      }
+
+      function applyRemoteGitProfiles(remoteList) {
+        if (!Array.isArray(remoteList)) return;
+        gitProfiles = remoteList;
+        saveGitProfiles(gitProfiles);
+        renderGitProfiles();
+      }
+
+      function switchGitTab(tab) {
+        const isSaved = tab === 'saved';
+        gitTabSavedPanel.classList.toggle('hidden', !isSaved);
+        gitTabSavedPanel.classList.toggle('flex', isSaved);
+        gitTabCreatePanel.classList.toggle('hidden', isSaved);
+        gitTabCreatePanel.classList.toggle('flex', !isSaved);
+        gitProfileSaveBtn.classList.toggle('hidden', isSaved);
+
+        gitTabSavedBtn.classList.toggle('border-light-primary', isSaved);
+        gitTabSavedBtn.classList.toggle('dark:border-dark-primary', isSaved);
+        gitTabSavedBtn.classList.toggle('text-light-on-surface', isSaved);
+        gitTabSavedBtn.classList.toggle('dark:text-dark-on-surface', isSaved);
+        gitTabSavedBtn.classList.toggle('border-transparent', !isSaved);
+        gitTabSavedBtn.classList.toggle('text-light-on-surface-variant', !isSaved);
+        gitTabSavedBtn.classList.toggle('dark:text-dark-on-surface-variant', !isSaved);
+
+        gitTabCreateBtn.classList.toggle('border-light-primary', !isSaved);
+        gitTabCreateBtn.classList.toggle('dark:border-dark-primary', !isSaved);
+        gitTabCreateBtn.classList.toggle('text-light-on-surface', !isSaved);
+        gitTabCreateBtn.classList.toggle('dark:text-dark-on-surface', !isSaved);
+        gitTabCreateBtn.classList.toggle('border-transparent', isSaved);
+        gitTabCreateBtn.classList.toggle('text-light-on-surface-variant', isSaved);
+        gitTabCreateBtn.classList.toggle('dark:text-dark-on-surface-variant', isSaved);
+      }
+
+      function renderCloudFilesPicker() {
+        const container = document.getElementById('gpCloudFilesList');
+        if (!container) return;
+        if (!files || files.length === 0) {
+          container.innerHTML = '<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ยังไม่มีไฟล์ในคลัง Cloudinary — อัปโหลดไฟล์ก่อนเพื่อให้เลือกตรงนี้ได้</span>';
+          return;
+        }
+        container.innerHTML = '';
+        files.forEach((f) => {
+          const label = document.createElement('label');
+          label.className = 'inline-flex items-center justify-between gap-gutter-sm py-0.5 cursor-pointer font-body text-body-sm';
+          label.innerHTML =
+            '<span class="inline-flex items-center gap-gutter-xs min-w-0">' +
+              '<input type="checkbox" class="gp-cloud-cb rounded border-light-outline dark:border-dark-outline shrink-0" data-name="' + escapeHtml(f.name) + '" data-url="' + escapeHtml(f.downloadUrl) + '" data-multipart="' + (f.isMultipart ? '1' : '0') + '">' +
+              '<span class="font-mono text-mono-sm truncate">' + escapeHtml(f.name) + '</span>' +
+            '</span>' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">' + formatBytes(f.size) + '</span>';
+          container.appendChild(label);
+        });
+      }
+
+      function generateGitBatScript(p, forceDryRun) {
+        const isDryRun = typeof forceDryRun === 'boolean' ? forceDryRun : Boolean(p.dryRun);
+        const pkgs = Array.isArray(p.packages) ? p.packages.filter(Boolean) : [];
+        const cloudFiles = Array.isArray(p.cloudFiles) ? p.cloudFiles.filter((f) => f && f.url) : [];
+        const scopeFlag = p.mode === 'noadmin' ? '--scope user ' : '';
+        const flags = p.silentFlags || '/VERYSILENT /NORESTART';
+        const lines = [
+          '@echo off',
+          'chcp 65001 >nul',
+          'title ' + (isDryRun ? '[DRY-RUN ซ้อมรัน] ' : '') + 'Auto-Install Profile - ' + p.name,
+          'echo ======================================================',
+          'echo   Auto-Install Profile: ' + p.name,
+          'echo   Mode: ' + (p.mode === 'noadmin' ? 'No-Admin (User Scope / Portable)' : 'Standard Admin (Silent)'),
+          'echo   Run Type: ' + (isDryRun ? 'DRY-RUN (โหมดซ้อม - ไม่มีการติดตั้งจริงบนเครื่อง)' : 'REAL INSTALL (ติดตั้งจริง)'),
+          'echo ======================================================',
+          'echo.',
+        ];
+
+        if (p.customInf && p.customInf.trim()) {
+          if (isDryRun) {
+            lines.push('echo [DRY-RUN] จะสร้างไฟล์ตั้งค่า %%TEMP%%\\auto-config.inf จากค่าที่บันทึกไว้', '');
+          } else {
+            const infLines = p.customInf.trim().split(/\r?\n/);
+            lines.push(
+              'echo [Config] สร้างไฟล์ตั้งค่าที่จำไว้ (auto-config.inf)...',
+              '(',
+              ...infLines.map((l) => '  echo ' + l),
+              ') > "%TEMP%\\auto-config.inf"',
+              ''
+            );
+          }
+        }
+
+        const loadInfArg = p.customInf && p.customInf.trim() ? ' /LOADINF="%TEMP%\\auto-config.inf"' : '';
+
+        // 1. Selected files from Cloudinary Hub
+        if (cloudFiles.length > 0) {
+          lines.push('echo [Cloudinary] รายการไฟล์จากคลังของคุณ (' + cloudFiles.length + ' ไฟล์)...');
+          if (!isDryRun) {
+            lines.push('set "WORKDIR=%TEMP%\\cloud-file-hub-install"', 'if not exist "%WORKDIR%" mkdir "%WORKDIR%"');
+          }
+          cloudFiles.forEach((cf, idx) => {
+            const ext = getExtension(cf.name);
+            const isMp = cf.isMultipart || (String(cf.url || '').toLowerCase().endsWith('.json') && ext !== '.json');
+            const exeFlags = (p.mode === 'noadmin' && !flags.toUpperCase().includes('/CURRENTUSER') ? '/CURRENTUSER ' : '') + flags;
+            if (isDryRun) {
+              lines.push('echo [DRY-RUN] (' + (idx + 1) + '/' + cloudFiles.length + ') จะดาวน์โหลด' + (isMp ? 'และรวมไฟล์' : '') + ': ' + cf.name);
+              lines.push('echo   URL: ' + cf.url);
+              if (ext === '.exe') lines.push('echo   คำสั่งติดตั้ง: "' + cf.name + '" ' + exeFlags + loadInfArg);
+              else if (ext === '.msi') lines.push('echo   คำสั่งติดตั้ง: msiexec /i "' + cf.name + '" /qn /norestart');
+              else if (ext === '.bat' || ext === '.cmd') lines.push('echo   คำสั่งรัน: call "' + cf.name + '"');
+              else if (ext === '.ps1') lines.push('echo   คำสั่งรัน: powershell -ExecutionPolicy Bypass -File "' + cf.name + '"');
+              else lines.push('echo   จะบันทึกไฟล์ไว้ใน %%TEMP%%\\cloud-file-hub-install\\' + cf.name);
+            } else {
+              if (isMp) {
+                lines.push(
+                  'echo [' + (idx + 1) + '/' + cloudFiles.length + '] Downloading and merging ' + cf.name + ' ...',
+                  'powershell -NoProfile -ExecutionPolicy Bypass -Command "' +
+                    '$ProgressPreference=\'SilentlyContinue\'; ' +
+                    '$m = Invoke-RestMethod -Uri \'' + cf.url + '\'; ' +
+                    '$out = [System.IO.File]::Create(\'%WORKDIR%\\' + cf.name + '\'); ' +
+                    'try { foreach ($u in $m.parts) { $b = (Invoke-WebRequest -Uri $u).Content; $out.Write($b, 0, $b.Length) } } finally { $out.Close() }"'
+                );
+              } else {
+                lines.push(
+                  'echo [' + (idx + 1) + '/' + cloudFiles.length + '] Downloading ' + cf.name + ' ...',
+                  'powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-WebRequest -Uri \'' + cf.url + '\' -OutFile \'%WORKDIR%\\' + cf.name + '\'"'
+                );
+              }
+              if (ext === '.exe') lines.push('"%WORKDIR%\\' + cf.name + '" ' + exeFlags + loadInfArg);
+              else if (ext === '.msi') lines.push('msiexec /i "%WORKDIR%\\' + cf.name + '" /qn /norestart');
+              else if (ext === '.bat' || ext === '.cmd') lines.push('call "%WORKDIR%\\' + cf.name + '"');
+              else if (ext === '.ps1') lines.push('powershell -NoProfile -ExecutionPolicy Bypass -File "%WORKDIR%\\' + cf.name + '"');
+            }
+          });
+          lines.push('');
+        }
+
+        // 2. Local folder .exe/.msi OR Winget online packages
+        if (p.source === 'local') {
+          if (isDryRun) {
+            lines.push(
+              'echo [DRY-RUN] จะค้นหาไฟล์ .exe และ .msi ในโฟลเดอร์เดียวกับไฟล์ .bat นี้:',
+              'for %%F in ("%~dp0*.exe") do echo   [DRY-RUN] พบ %%~nxF -> จะรัน: "%%~fF" ' + flags + loadInfArg,
+              'for %%F in ("%~dp0*.msi") do echo   [DRY-RUN] พบ %%~nxF -> จะรัน: msiexec /i "%%~fF" /qn /norestart',
+              ''
+            );
+          } else {
+            lines.push(
+              'echo [Local] ค้นหาและติดตั้งไฟล์ .exe / .msi ในโฟลเดอร์เดียวกับไฟล์ .bat นี้...',
+              'set "FOUND=0"',
+              'for %%F in ("%~dp0*.exe") do (',
+              '  set "FOUND=1"',
+              '  echo Installing %%~nxF ...',
+              '  "%%~fF" ' + flags + loadInfArg,
+              ')',
+              'for %%F in ("%~dp0*.msi") do (',
+              '  set "FOUND=1"',
+              '  echo Installing %%~nxF ...',
+              '  msiexec /i "%%~fF" /qn /norestart',
+              ')',
+              'if "%FOUND%"=="0" echo [WARN] ไม่พบไฟล์ .exe หรือ .msi ในโฟลเดอร์นี้',
+              ''
+            );
+          }
+        } else if (pkgs.length > 0) {
+          lines.push('echo [Winget] รายการโปรแกรมออนไลน์ (' + pkgs.length + ' รายการ)...');
+          pkgs.forEach((id, idx) => {
+            const wCmd = 'winget install --id ' + id + ' -e ' + scopeFlag + '--silent --accept-package-agreements --accept-source-agreements';
+            if (isDryRun) {
+              lines.push('echo [DRY-RUN] (' + (idx + 1) + '/' + pkgs.length + ') จะรัน: ' + wCmd);
+              if (p.mode === 'noadmin' && id.toLowerCase() === 'git.git') {
+                lines.push('echo   [DRY-RUN] (หากไม่มี winget จะโหลด PortableGit แตกเข้า %%LOCALAPPDATA%%\\Git และเพิ่ม User PATH)');
+              }
+            } else {
+              lines.push('echo [' + (idx + 1) + '/' + pkgs.length + '] Installing ' + id + ' ...', wCmd);
+              if (p.mode === 'noadmin' && id.toLowerCase() === 'git.git') {
+                lines.push(
+                  'if %errorlevel% neq 0 (',
+                  '  echo   -> ลองใช้ PortableGit (ไม่ใช้สิทธิ์ Admin 100%%)...',
+                  '  powershell -NoProfile -ExecutionPolicy Bypass -Command "' +
+                    '$ProgressPreference = \'SilentlyContinue\'; ' +
+                    '$dest = Join-Path $env:LOCALAPPDATA \'Git\'; ' +
+                    '$rel = Invoke-RestMethod -Uri \'https://api.github.com/repos/git-for-windows/git/releases/latest\' -Headers @{\'User-Agent\'=\'s-cloud\'}; ' +
+                    '$asset = $rel.assets | Where-Object { $_.name -match \'^PortableGit-.*-64-bit\\.7z\\.exe$\' } | Select-Object -First 1; ' +
+                    '$tmp = Join-Path $env:TEMP $asset.name; ' +
+                    'Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $tmp; ' +
+                    'Start-Process -FilePath $tmp -ArgumentList (\'-o\"\' + $dest + \'\" -y -gm2\') -Wait; ' +
+                    'Remove-Item $tmp -Force -ErrorAction SilentlyContinue; ' +
+                    '$cmdDir = Join-Path $dest \'cmd\'; ' +
+                    '$uPath = [Environment]::GetEnvironmentVariable(\'Path\', \'User\'); ' +
+                    'if ($uPath -notlike (\'*\' + $cmdDir + \'*\')) { [Environment]::SetEnvironmentVariable(\'Path\', ($(if ($uPath) { $uPath + \';\' + $cmdDir } else { $cmdDir })), \'User\'); }"',
+                  ')'
+                );
+              }
+            }
+          });
+          if (!isDryRun) {
+            lines.push('set "PATH=%LOCALAPPDATA%\\Git\\cmd;%LOCALAPPDATA%\\Programs\\Git\\cmd;C:\\Program Files\\Git\\cmd;%PATH%"');
+          }
+          lines.push('');
+        }
+
+        if (p.postCmds && p.postCmds.trim()) {
+          lines.push('echo [Post-Install] คำสั่งตั้งค่าเพิ่มเติม...');
+          p.postCmds.trim().split(/\r?\n/).forEach((cmd) => {
+            if (cmd.trim()) {
+              lines.push(isDryRun ? ('echo [DRY-RUN] จะรัน: ' + cmd.trim()) : cmd.trim());
+            }
+          });
+          lines.push('');
+        }
+
+        lines.push(
+          'echo ======================================================',
+          isDryRun
+            ? 'echo [DRY-RUN] ทดสอบเสร็จสิ้น! ไม่มีการติดตั้งหรือเปลี่ยนแปลงใดๆ บนเครื่องนี้'
+            : 'echo ติดตั้งเสร็จสมบูรณ์! (แนะนำปิดแล้วเปิด Terminal/VS Code ใหม่)',
+          'echo ======================================================',
+          'pause'
+        );
+
+        return lines.join('\r\n');
+      }
+
+      function downloadBatFile(p, forceDryRun) {
+        const isDryRun = typeof forceDryRun === 'boolean' ? forceDryRun : Boolean(p.dryRun);
+        const content = generateGitBatScript(p, isDryRun);
+        const blob = new Blob([content], { type: 'application/x-bat;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const slug = (p.name || 'auto-setup').replace(/[^a-zA-Z0-9ก-๙_-]+/g, '-').slice(0, 40);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = (isDryRun ? 'DRYRUN-test-' : 'auto-install-') + slug + '.bat';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('ดาวน์โหลด ' + a.download + (isDryRun ? ' (โหมดซ้อม - ไม่ลงจริง)' : ' แล้ว — ดับเบิลคลิกรันได้เลย!'));
+      }
+
+      function encodeProfileShareUrl(p) {
+        const json = JSON.stringify(p);
+        const b64 = btoa(unescape(encodeURIComponent(json)));
+        return window.location.origin + window.location.pathname + '#autoprofile=' + b64;
+      }
+
+      function tryImportProfileFromHash() {
+        const hash = window.location.hash || '';
+        const prefix = hash.startsWith('#autoprofile=') ? '#autoprofile=' : hash.startsWith('#gitprofile=') ? '#gitprofile=' : '';
+        if (!prefix) return;
+        try {
+          const b64 = hash.slice(prefix.length);
+          const json = decodeURIComponent(escape(atob(b64)));
+          const imported = JSON.parse(json);
+          if (imported && imported.name) {
+            imported.id = imported.id || 'shared-' + Date.now();
+            gitProfiles = [imported, ...gitProfiles.filter((x) => x.id !== imported.id)];
+            saveGitProfiles(gitProfiles);
+            renderGitProfiles();
+            if (typeof gitProfileModal.showModal === 'function') {
+              switchGitTab('saved');
+              gitProfileModal.showModal();
+            }
+            showToast('นำเข้าโปรไฟล์ "' + imported.name + '" แล้ว พร้อมกดโหลด .bat!');
+          }
+        } catch {}
+      }
+
+      function renderQuickInstallBar() {
+        if (!quickInstallBar || !quickInstallButtons) return;
+        quickInstallButtons.innerHTML = '';
+        const managing = isManagingView();
+        const visibleProfiles = managing ? gitProfiles : gitProfiles.filter((p) => p.isPublic !== false);
+        if (visibleProfiles.length === 0) {
+          quickInstallBar.classList.add('hidden');
+          quickInstallBar.classList.remove('flex');
+          return;
+        }
+        quickInstallBar.classList.remove('hidden');
+        quickInstallBar.classList.add('flex');
+
+        visibleProfiles.forEach((p) => {
+          const isHidden = p.isPublic === false;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 active:scale-[0.98] transition-all duration-state-change shadow-sm' + (isHidden ? ' opacity-60' : '');
+          btn.title = 'กดเพื่อดาวน์โหลดไฟล์ .bat แล้วคลิกเปิดเพื่อติดตั้งอัตโนมัติ';
+
+          const badge = p.dryRun
+            ? '<span class="px-1.5 py-0.5 rounded bg-warning text-on-warning font-mono text-[11px]">ซ้อม</span>'
+            : (p.mode === 'noadmin'
+              ? '<span class="px-1.5 py-0.5 rounded bg-success text-on-success font-mono text-[11px]">No-Admin</span>'
+              : '');
+          const hiddenTag = isHidden && managing
+            ? '<span class="px-1.5 py-0.5 rounded bg-dark-surface-container-highest text-dark-on-surface-variant font-mono text-[10px]">ซ่อน</span>'
+            : '';
+
+          btn.innerHTML =
+            '<span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>' +
+            '<span class="font-label text-label-sm">' + escapeHtml(p.name) + '</span>' +
+            badge + hiddenTag;
+
+          btn.addEventListener('click', () => downloadBatFile(p));
+          quickInstallButtons.appendChild(btn);
+        });
+      }
+
+      function renderGitProfiles() {
+        renderQuickInstallBar();
+        gitSavedCount.textContent = String(gitProfiles.length);
+        gitSavedList.innerHTML = '';
+        if (gitProfiles.length === 0) {
+          gitSavedList.innerHTML =
+            '<div class="p-gutter-xl text-center flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">' +
+              '<span class="material-symbols-outlined text-headline-lg" aria-hidden="true">playlist_add</span>' +
+              '<p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">ยังไม่มีโปรไฟล์ที่จำไว้</p>' +
+              '<p class="font-body text-body-sm">กดแท็บ "+ สร้างโปรไฟล์ติดตั้งใหม่" ด้านบนเพื่อตั้งค่าและบันทึกโปรไฟล์แรกของคุณ</p>' +
+            '</div>';
+          return;
+        }
+        gitProfiles.forEach((p) => {
+          const card = document.createElement('div');
+          card.className = 'p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md';
+
+          const modeBadge = p.mode === 'noadmin'
+            ? '<span class="px-gutter-xs py-0.5 rounded bg-success-container text-on-success-container font-mono text-mono-sm">ไม่ใช้ Admin</span>'
+            : '<span class="px-gutter-xs py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm">Admin Silent</span>';
+
+          const summaryParts = [];
+          if (p.cloudFiles && p.cloudFiles.length) summaryParts.push('ไฟล์คลัง: ' + p.cloudFiles.map((f) => f.name).join(', '));
+          if (p.source === 'local') summaryParts.push('ไฟล์ในโฟลเดอร์ (' + (p.silentFlags || '/VERYSILENT /NORESTART') + ')');
+          else if (p.packages && p.packages.length) summaryParts.push('Winget: ' + p.packages.join(', '));
+          const pkgSummary = summaryParts.join(' · ') || '-';
+          const dryBadge = p.dryRun ? '<span class="px-gutter-xs py-0.5 rounded bg-warning-container text-on-warning-container font-mono text-mono-sm">Dry-Run</span>' : '';
+          const isPublic = p.isPublic !== false;
+          const pubBadge = isPublic
+            ? '<span class="px-gutter-xs py-0.5 rounded bg-success-container text-on-success-container font-mono text-[11px]">เปิดสาธารณะ</span>'
+            : '<span class="px-gutter-xs py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-[11px]">ซ่อนจากคนทั่วไป</span>';
+
+          card.innerHTML =
+            '<div class="flex flex-col gap-gutter-xs min-w-0">' +
+              '<div class="flex items-center gap-gutter-sm flex-wrap">' +
+                '<strong class="font-headline text-title-md">' + p.name.replace(/</g, '&lt;') + '</strong>' +
+                modeBadge + dryBadge + pubBadge +
+              '</div>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant break-all">' +
+                pkgSummary.replace(/</g, '&lt;') +
+              '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-xs shrink-0 flex-wrap">' +
+              '<button type="button" data-gp-action="toggle-public" title="' + (isPublic ? 'ซ่อนจากคนทั่วไป' : 'เปิดให้คนทั่วไปเห็น') + '" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary">' +
+                '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">' + (isPublic ? 'visibility' : 'visibility_off') + '</span>' +
+                '<span>' + (isPublic ? 'ซ่อน' : 'แสดง') + '</span>' +
+              '</button>' +
+              '<button type="button" data-gp-action="preview" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary">ดูโค้ด</button>' +
+              '<button type="button" data-gp-action="dryrun" title="โหลดไฟล์ .bat โหมดซ้อม (ไม่ลงจริง)" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-warning/50 text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-warning">โหลดซ้อม</button>' +
+              '<button type="button" data-gp-action="share" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary">แชร์ลิงก์</button>' +
+              '<button type="button" data-gp-action="download" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90">' +
+                '<span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>' +
+                '<span>โหลด .bat จริง</span>' +
+              '</button>' +
+              '<button type="button" data-gp-action="delete" title="ลบโปรไฟล์" class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error">' +
+                '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>' +
+              '</button>' +
+            '</div>';
+
+          card.querySelector('[data-gp-action="toggle-public"]').addEventListener('click', async () => {
+            p.isPublic = p.isPublic === false ? true : false;
+            saveGitProfiles(gitProfiles);
+            renderGitProfiles();
+            await saveRemoteVisibility();
+            showToast(p.isPublic ? 'เปิดให้คนทั่วไปเห็นปุ่ม "' + p.name + '" แล้ว' : 'ซ่อนปุ่ม "' + p.name + '" จากคนทั่วไปแล้ว');
+          });
+          card.querySelector('[data-gp-action="download"]').addEventListener('click', () => downloadBatFile(p, false));
+          card.querySelector('[data-gp-action="dryrun"]').addEventListener('click', () => downloadBatFile(p, true));
+          card.querySelector('[data-gp-action="preview"]').addEventListener('click', () => {
+            gitScriptPreview.textContent = generateGitBatScript(p);
+            gitScriptPreviewWrap.classList.remove('hidden');
+            gitScriptPreviewWrap.classList.add('flex');
+          });
+          card.querySelector('[data-gp-action="share"]').addEventListener('click', () => {
+            const shareUrl = encodeProfileShareUrl(p);
+            if (navigator.clipboard) navigator.clipboard.writeText(shareUrl).catch(() => {});
+            showToast('คัดลอกลิงก์โปรไฟล์แล้ว — นำไปเปิดบนเครื่องอื่นได้เลย!');
+          });
+          card.querySelector('[data-gp-action="delete"]').addEventListener('click', async () => {
+            gitProfiles = gitProfiles.filter((item) => item.id !== p.id);
+            saveGitProfiles(gitProfiles);
+            renderGitProfiles();
+            await saveRemoteVisibility();
+            showToast('ลบโปรไฟล์แล้ว');
+          });
+
+          gitSavedList.appendChild(card);
+        });
+      }
+
+      openGitProfileBtn.addEventListener('click', () => {
+        renderCloudFilesPicker();
+        renderGitProfiles();
+        switchGitTab('saved');
+        if (typeof gitProfileModal.showModal === 'function') gitProfileModal.showModal();
+      });
+      if (quickAddProfileBtn) {
+        quickAddProfileBtn.addEventListener('click', () => {
+          renderCloudFilesPicker();
+          renderGitProfiles();
+          switchGitTab('create');
+          if (typeof gitProfileModal.showModal === 'function') gitProfileModal.showModal();
+        });
+      }
+      gitProfileCloseXBtn.addEventListener('click', () => gitProfileModal.close());
+      gitProfileCancelBtn.addEventListener('click', () => gitProfileModal.close());
+      gitTabSavedBtn.addEventListener('click', () => switchGitTab('saved'));
+      gitTabCreateBtn.addEventListener('click', () => {
+        renderCloudFilesPicker();
+        switchGitTab('create');
+      });
+
+      gitCopyPreviewBtn.addEventListener('click', () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(gitScriptPreview.textContent).catch(() => {});
+        showToast('คัดลอกโค้ด .bat แล้ว');
+      });
+
+      gitProfileSaveBtn.addEventListener('click', async () => {
+        const name = document.getElementById('gpName').value.trim();
+        if (!name) {
+          showToast('กรุณาตั้งชื่อโปรไฟล์ก่อนบันทึก');
+          return;
+        }
+        const checkedPkgs = Array.from(document.querySelectorAll('.gp-app-cb:checked')).map((el) => el.value);
+        const customRaw = document.getElementById('gpCustomIds').value.trim();
+        const customPkgs = customRaw ? customRaw.split(',').map((s) => s.trim()).filter(Boolean) : [];
+        const packages = Array.from(new Set([...checkedPkgs, ...customPkgs]));
+        const cloudFiles = Array.from(document.querySelectorAll('.gp-cloud-cb:checked')).map((el) => ({
+          name: el.getAttribute('data-name'),
+          url: el.getAttribute('data-url'),
+          isMultipart: el.getAttribute('data-multipart') === '1',
+        }));
+
+        const source = document.getElementById('gpSource').value;
+        if (source === 'online' && packages.length === 0 && cloudFiles.length === 0) {
+          showToast('กรุณาเลือกไฟล์จากคลัง หรือเลือกโปรแกรมอย่างน้อย 1 รายการ');
+          return;
+        }
+
+        const publicToggleEl = document.getElementById('gpPublicToggle');
+        const newProfile = {
+          id: 'profile-' + Date.now(),
+          name,
+          mode: document.getElementById('gpMode').value,
+          source,
+          packages,
+          cloudFiles,
+          isPublic: publicToggleEl ? publicToggleEl.checked : true,
+          dryRun: document.getElementById('gpDryRun').checked,
+          silentFlags: document.getElementById('gpSilentFlags').value,
+          postCmds: document.getElementById('gpPostCmds').value.trim(),
+          customInf: document.getElementById('gpCustomInf').value.trim(),
+        };
+        gitProfiles.unshift(newProfile);
+        saveGitProfiles(gitProfiles);
+        document.getElementById('gpName').value = '';
+        document.getElementById('gpCustomIds').value = '';
+        document.getElementById('gpPostCmds').value = '';
+        document.getElementById('gpCustomInf').value = '';
+        document.getElementById('gpDryRun').checked = false;
+        if (publicToggleEl) publicToggleEl.checked = true;
+        renderGitProfiles();
+        switchGitTab('saved');
+        await saveRemoteVisibility();
+        showToast('จำโปรไฟล์ "' + name + '" และซิงก์ขึ้น Supabase เรียบร้อยแล้ว!');
+      });
+
+      updateConnectionUI();
+      updateAuthUI();
+      renderGitProfiles();
+      tryImportProfileFromHash();
+      refreshAuthSession();
+      syncFiles();
+    })();
+  </script>
+
+
+</body></html>
