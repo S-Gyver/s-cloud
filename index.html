@@ -247,34 +247,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Left Main Column: Browse & Download Registry -->
     <main class="flex flex-col justify-between min-w-0">
       <div>
-        <!-- Registry Intro -->
-        <div class="px-gutter-lg lg:px-gutter-xl py-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
-          <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
-            <div class="flex items-baseline gap-gutter-sm">
-              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">ศูนย์รวมไฟล์ติดตั้งและเครื่องมือ</h2>
-              <span id="visibleCountLabel" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">0 รายการ</span>
-            </div>
-          </div>
-
+        <!-- Permanent Top Action Toolbar (replaces Registry Intro) -->
+        <div class="px-gutter-lg lg:px-gutter-xl py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <span id="visibleCountLabel" hidden class="hidden">0 รายการ</span>
           <!-- Underline Category Tabs (hidden) -->
           <div id="filterPills" hidden class="hidden" role="tablist" aria-label="หมวดหมู่ไฟล์">
-            <button type="button" data-category="all" class="tab-btn py-gutter-sm border-b-2 border-light-primary dark:border-dark-primary font-label text-label-lg text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change shrink-0">
-              <span data-design-text-token="label-lg">ทั้งหมด (<span data-cat-count="all">0</span>)</span>
-            </button>
-            <button type="button" data-category="installer" class="tab-btn py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
-              <span data-design-text-token="label-lg">ตัวติดตั้ง (<span data-cat-count="installer">0</span>)</span>
-            </button>
-            <button type="button" data-category="archive" class="tab-btn py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
-              <span data-design-text-token="label-lg">ไฟล์บีบอัด (<span data-cat-count="archive">0</span>)</span>
-            </button>
-            <button type="button" data-category="script" class="tab-btn py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
-              <span data-design-text-token="label-lg">สคริปต์ (<span data-cat-count="script">0</span>)</span>
-            </button>
-            <button type="button" data-category="document" class="tab-btn py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
-              <span data-design-text-token="label-lg">คู่มือ (<span data-cat-count="document">0</span>)</span>
-            </button>
-            <button type="button" data-category="html" class="tab-btn py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
-              <span data-design-text-token="label-lg">HTML (<span data-cat-count="html">0</span>)</span>
+            <button type="button" data-category="all" class="tab-btn"><span data-cat-count="all">0</span></button>
+            <button type="button" data-category="installer" class="tab-btn"><span data-cat-count="installer">0</span></button>
+            <button type="button" data-category="archive" class="tab-btn"><span data-cat-count="archive">0</span></button>
+            <button type="button" data-category="script" class="tab-btn"><span data-cat-count="script">0</span></button>
+            <button type="button" data-category="document" class="tab-btn"><span data-cat-count="document">0</span></button>
+            <button type="button" data-category="html" class="tab-btn"><span data-cat-count="html">0</span></button>
+          </div>
+
+          <!-- Permanent Action Bar (disabled/dimmed when nothing is selected) -->
+          <div id="multiSelectBar" class="flex px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button id="msClearBtn" type="button" disabled title="ยกเลิกการเลือก (Esc)" aria-label="ยกเลิกการเลือก" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-all opacity-35 pointer-events-none">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+              <span id="msCountLabel" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">เลือกไว้ 0 รายการ</span>
+              <span class="hidden sm:inline-block w-px h-5 bg-light-outline-variant dark:bg-dark-outline-variant mx-1" aria-hidden="true"></span>
+              <div class="flex items-center gap-1 flex-wrap">
+                <button id="msDownloadBtn" type="button" disabled title="ดาวน์โหลดไฟล์ที่เลือกทั้งหมด" class="h-8 inline-flex items-center gap-1.5 px-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-all opacity-35 pointer-events-none">
+                  <span class="material-symbols-outlined text-[19px]" aria-hidden="true">download</span>
+                  <span class="hidden md:inline font-label text-label-sm">ดาวน์โหลด</span>
+                </button>
+                <button id="msCopyLinksBtn" type="button" disabled title="คัดลอกลิงก์ไฟล์ที่เลือกทั้งหมด" class="h-8 inline-flex items-center gap-1.5 px-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-all opacity-35 pointer-events-none">
+                  <span class="material-symbols-outlined text-[19px]" aria-hidden="true">link</span>
+                  <span class="hidden md:inline font-label text-label-sm">คัดลอกลิงก์</span>
+                </button>
+                <button id="msShowBtn" type="button" title="เปิดให้คนทั่วไปที่สแกนเข้ามาเห็นไฟล์ที่เลือก" class="hidden h-8 items-center gap-1.5 px-gutter-sm rounded-full text-success hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+                  <span class="material-symbols-outlined text-[19px]" aria-hidden="true">visibility</span>
+                  <span class="hidden lg:inline font-label text-label-sm">เปิดแสดง</span>
+                </button>
+                <button id="msHideBtn" type="button" title="ซ่อนไฟล์ที่เลือกจากคนทั่วไป" class="hidden h-8 items-center gap-1.5 px-gutter-sm rounded-full text-warning hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+                  <span class="material-symbols-outlined text-[19px]" aria-hidden="true">visibility_off</span>
+                  <span class="hidden lg:inline font-label text-label-sm">ซ่อน</span>
+                </button>
+                <button id="msCreateProfileBtn" type="button" title="นำไฟล์ที่เลือกไปสร้างปุ่มติดตั้งด่วน (.bat)" class="hidden h-8 items-center gap-1.5 px-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
+                  <span class="material-symbols-outlined text-[19px] text-success" aria-hidden="true">bolt</span>
+                  <span class="hidden lg:inline font-label text-label-sm">สร้างปุ่มลงออโต้</span>
+                </button>
+                <button id="msDeleteBtn" type="button" disabled title="ลบไฟล์ที่เลือกออกจากคลัง" class="h-8 inline-flex items-center gap-1.5 px-gutter-sm rounded-full text-light-error dark:text-dark-error hover:bg-light-error-container/60 dark:hover:bg-dark-error-container/50 transition-all opacity-35 pointer-events-none">
+                  <span class="material-symbols-outlined text-[19px]" aria-hidden="true">delete</span>
+                  <span class="hidden lg:inline font-label text-label-sm">ลบ</span>
+                </button>
+              </div>
+            </div>
+            <button id="msSelectAllBtn" type="button" title="เลือกทั้งหมดในหน้านี้ (Ctrl+A)" class="h-8 inline-flex items-center gap-1 px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-all">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">select_all</span>
+              <span class="hidden sm:inline font-label text-label-sm">เลือกทั้งหมด</span>
             </button>
           </div>
         </div>
@@ -317,47 +340,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div id="quickInstallButtons" class="flex flex-wrap items-center gap-gutter-sm"></div>
         </section>
-
-        <!-- Google Drive-style Multi-Select Action Bar (shown on Ctrl+Click / Shift+Click / Ctrl+A) -->
-        <div id="multiSelectBar" class="hidden mx-gutter-lg lg:mx-gutter-xl mt-gutter-md px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex-wrap items-center justify-between gap-gutter-sm">
-          <div class="flex items-center gap-gutter-sm">
-            <button id="msClearBtn" type="button" title="ยกเลิกการเลือก (Esc)" aria-label="ยกเลิกการเลือก" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-            </button>
-            <span id="msCountLabel" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums whitespace-nowrap">เลือกไว้ 0 รายการ</span>
-            <span class="hidden sm:inline-block w-px h-5 bg-light-outline-variant dark:bg-dark-outline-variant mx-1" aria-hidden="true"></span>
-            <div class="flex items-center gap-1 flex-wrap">
-              <button id="msDownloadBtn" type="button" title="ดาวน์โหลดไฟล์ที่เลือกทั้งหมด" class="h-8 inline-flex items-center gap-1.5 px-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
-                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">download</span>
-                <span class="hidden md:inline font-label text-label-sm">ดาวน์โหลด</span>
-              </button>
-              <button id="msCopyLinksBtn" type="button" title="คัดลอกลิงก์ไฟล์ที่เลือกทั้งหมด" class="h-8 inline-flex items-center gap-1.5 px-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
-                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">link</span>
-                <span class="hidden md:inline font-label text-label-sm">คัดลอกลิงก์</span>
-              </button>
-              <button id="msShowBtn" type="button" title="เปิดให้คนทั่วไปที่สแกนเข้ามาเห็นไฟล์ที่เลือก" class="hidden h-8 items-center gap-1.5 px-gutter-sm rounded-full text-success hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
-                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">visibility</span>
-                <span class="hidden lg:inline font-label text-label-sm">เปิดแสดง</span>
-              </button>
-              <button id="msHideBtn" type="button" title="ซ่อนไฟล์ที่เลือกจากคนทั่วไป" class="hidden h-8 items-center gap-1.5 px-gutter-sm rounded-full text-warning hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
-                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">visibility_off</span>
-                <span class="hidden lg:inline font-label text-label-sm">ซ่อน</span>
-              </button>
-              <button id="msCreateProfileBtn" type="button" title="นำไฟล์ที่เลือกไปสร้างปุ่มติดตั้งด่วน (.bat)" class="hidden h-8 items-center gap-1.5 px-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
-                <span class="material-symbols-outlined text-[19px] text-success" aria-hidden="true">bolt</span>
-                <span class="hidden lg:inline font-label text-label-sm">สร้างปุ่มลงออโต้</span>
-              </button>
-              <button id="msDeleteBtn" type="button" title="ลบไฟล์ที่เลือกออกจากคลัง" class="hidden h-8 items-center gap-1.5 px-gutter-sm rounded-full text-light-error dark:text-dark-error hover:bg-light-error-container/60 dark:hover:bg-dark-error-container/50 transition-colors">
-                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">delete</span>
-                <span class="hidden lg:inline font-label text-label-sm">ลบ</span>
-              </button>
-            </div>
-          </div>
-          <button id="msSelectAllBtn" type="button" title="เลือกไฟล์ทั้งหมดในหน้านี้ (Ctrl+A)" class="h-8 inline-flex items-center gap-1 px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">select_all</span>
-            <span class="hidden sm:inline font-label text-label-sm">เลือกทั้งหมด</span>
-          </button>
-        </div>
 
         <!-- Cloudinary List Warning -->
         <div id="listWarning" class="hidden mx-gutter-lg lg:mx-gutter-xl mt-gutter-lg p-gutter-md rounded-md bg-warning-container/40 border border-warning/40 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></div>
@@ -1642,22 +1624,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         Array.from(selectedFolderPaths).forEach((fp) => {
           if (!validFolderSet.has(fp)) selectedFolderPaths.delete(fp);
         });
-        const count = selectedIds.size + selectedFolderPaths.size;
-        const shouldShow = count >= 2 || (multiSelectActive && count >= 1);
-        multiSelectBar.classList.toggle('hidden', !shouldShow);
-        multiSelectBar.classList.toggle('flex', shouldShow);
-        if (!shouldShow) return;
+        if (selectedFolderPath && !validFolderSet.has(selectedFolderPath)) {
+          selectedFolderPath = '';
+        }
+
+        const extraSingleFolder = selectedFolderPath && !selectedFolderPaths.has(selectedFolderPath) ? 1 : 0;
+        const count = selectedIds.size + selectedFolderPaths.size + extraSingleFolder;
+        const hasSelection = count > 0;
+        const hasAnyItems = (lastFilteredFiles.length + lastChildFolders.length) > 0;
+
+        multiSelectBar.classList.remove('hidden');
+        multiSelectBar.classList.add('flex');
 
         msCountLabel.textContent = 'เลือกไว้ ' + count + ' รายการ';
-        const managing = isManagingView();
+        msCountLabel.classList.toggle('text-light-on-surface', hasSelection);
+        msCountLabel.classList.toggle('dark:text-dark-on-surface', hasSelection);
+        msCountLabel.classList.toggle('text-light-on-surface-variant', !hasSelection);
+        msCountLabel.classList.toggle('dark:text-dark-on-surface-variant', !hasSelection);
+
+        [msClearBtn, msDownloadBtn, msCopyLinksBtn, msDeleteBtn].forEach((btn) => {
+          if (!btn) return;
+          btn.disabled = !hasSelection;
+          btn.classList.toggle('opacity-35', !hasSelection);
+          btn.classList.toggle('pointer-events-none', !hasSelection);
+        });
+        if (msSelectAllBtn) {
+          msSelectAllBtn.disabled = !hasAnyItems;
+          msSelectAllBtn.classList.toggle('opacity-35', !hasAnyItems);
+          msSelectAllBtn.classList.toggle('pointer-events-none', !hasAnyItems);
+        }
+
         [msShowBtn, msHideBtn, msCreateProfileBtn].forEach((btn) => {
           if (!btn) return;
           btn.classList.add('hidden');
           btn.classList.remove('inline-flex');
         });
         if (msDeleteBtn) {
-          msDeleteBtn.classList.toggle('hidden', !managing);
-          msDeleteBtn.classList.toggle('inline-flex', managing);
+          msDeleteBtn.classList.remove('hidden');
+          msDeleteBtn.classList.add('inline-flex');
         }
       }
 
@@ -1821,7 +1825,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (selectedIds.has(f.publicId)) map.set(f.publicId, f);
         });
         lastChildFolders.forEach((folder) => {
-          if (selectedFolderPaths.has(folder.fullPath)) {
+          if (selectedFolderPaths.has(folder.fullPath) || selectedFolderPath === folder.fullPath) {
             folder.files.forEach((f) => map.set(f.publicId, f));
           }
         });
