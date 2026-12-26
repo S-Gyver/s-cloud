@@ -881,9 +881,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Right-Click File Context Menu -->
   <div id="fileContextMenu" role="menu" class="hidden fixed z-50 min-w-[210px] py-1.5 rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-xl">
     <div id="ctxHeaderLabel" class="px-gutter-md py-1 font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate max-w-[240px] border-b border-light-outline-variant dark:border-dark-outline-variant mb-1"></div>
+    <button id="ctxPreviewBtn" type="button" role="menuitem" class="hidden w-full px-gutter-md py-2 items-center gap-gutter-sm text-left font-body text-body-sm text-success hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_browser</span>
+      <span>เปิดดูเลย</span>
+    </button>
     <button id="ctxDownloadBtn" type="button" role="menuitem" class="w-full px-gutter-md py-2 flex items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
       <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
       <span id="ctxDownloadText">ดาวน์โหลด</span>
+    </button>
+    <button id="ctxRenameBtn" type="button" role="menuitem" class="w-full px-gutter-md py-2 flex items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+      <span>เปลี่ยนชื่อ</span>
     </button>
     <button id="ctxSelectBtn" type="button" role="menuitem" class="w-full px-gutter-md py-2 flex items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
       <span id="ctxSelectIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">check_box</span>
@@ -1089,8 +1097,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let previewAsGuest = false;
       let hiddenPublicIds = new Set();
       let deletedPublicIds = new Set();
+      let renamedFiles = {};
+      let renamedFolders = {};
 
-      // Load cached visibility & deleted list immediately for snappy first paint
+      // Load cached visibility, deleted & rename maps immediately for snappy first paint
+      try {
+        const cachedRen = JSON.parse(localStorage.getItem('scloud_renames_v1') || 'null');
+        if (cachedRen && typeof cachedRen === 'object') {
+          if (cachedRen.files && typeof cachedRen.files === 'object') renamedFiles = cachedRen.files;
+          if (cachedRen.folders && typeof cachedRen.folders === 'object') renamedFolders = cachedRen.folders;
+        }
+      } catch {}
       try {
         const cachedVis = JSON.parse(localStorage.getItem(STORAGE_KEY_VIS) || '[]');
         if (Array.isArray(cachedVis)) hiddenPublicIds = new Set(cachedVis);
@@ -1308,6 +1325,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               deletedPublicIds = new Set(val.deletedPublicIds);
               localStorage.setItem(STORAGE_KEY_DELETED, JSON.stringify(val.deletedPublicIds));
             }
+            if (val.renamedFiles && typeof val.renamedFiles === 'object') {
+              renamedFiles = val.renamedFiles;
+            }
+            if (val.renamedFolders && typeof val.renamedFolders === 'object') {
+              renamedFolders = val.renamedFolders;
+            }
+            localStorage.setItem('scloud_renames_v1', JSON.stringify({ files: renamedFiles, folders: renamedFolders }));
             if (Array.isArray(val.autoProfiles) && typeof applyRemoteGitProfiles === 'function') {
               applyRemoteGitProfiles(val.autoProfiles);
             }
@@ -1323,6 +1347,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const delArr = Array.from(deletedPublicIds);
         localStorage.setItem(STORAGE_KEY_VIS, JSON.stringify(arr));
         localStorage.setItem(STORAGE_KEY_DELETED, JSON.stringify(delArr));
+        localStorage.setItem('scloud_renames_v1', JSON.stringify({ files: renamedFiles, folders: renamedFolders }));
         if (!currentUser) return;
         if (visSyncStatus) visSyncStatus.textContent = 'กำลังบันทึก...';
         try {
@@ -1331,6 +1356,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             value: {
               hiddenPublicIds: arr,
               deletedPublicIds: delArr,
+              renamedFiles,
+              renamedFolders,
               autoProfiles: typeof getCurrentGitProfiles === 'function' ? getCurrentGitProfiles() : [],
             },
             updated_at: new Date().toISOString(),
@@ -1681,6 +1708,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ctxDownloadText.textContent = groupCount > 1 ? ('ดาวน์โหลด (' + groupCount + ' ไฟล์)') : 'ดาวน์โหลด';
         ctxSelectIcon.textContent = isCurrentlySelected ? 'check_box_outline_blank' : 'check_box';
         ctxSelectText.textContent = isCurrentlySelected ? 'ยกเลิกการเลือกไฟล์นี้' : 'เลือกไฟล์นี้';
+
+        const ctxPreviewBtnEl = document.getElementById('ctxPreviewBtn');
+        const ctxRenameBtnEl = document.getElementById('ctxRenameBtn');
+        if (ctxPreviewBtnEl) {
+          const canPrev = groupCount === 1 && typeof isPreviewableFile === 'function' && isPreviewableFile(file);
+          ctxPreviewBtnEl.classList.toggle('hidden', !canPrev);
+          ctxPreviewBtnEl.classList.toggle('flex', canPrev);
+        }
+        if (ctxRenameBtnEl) {
+          const canRen = groupCount === 1;
+          ctxRenameBtnEl.classList.toggle('hidden', !canRen);
+          ctxRenameBtnEl.classList.toggle('flex', canRen);
+        }
 
         ctxAdminDivider.classList.toggle('hidden', !managing);
         ctxToggleVisBtn.classList.add('hidden');
@@ -2089,6 +2129,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               : 'border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low');
           card.innerHTML =
             '<div class="opacity-0 group-hover:opacity-100 absolute top-gutter-xs right-gutter-xs flex items-center gap-1 transition-opacity duration-state-change">' +
+              '<button type="button" class="folder-rename-btn w-7 h-7 inline-flex items-center justify-center rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors" title="เปลี่ยนชื่อโฟลเดอร์">' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>' +
+              '</button>' +
               '<button type="button" class="folder-dl-btn w-7 h-7 inline-flex items-center justify-center rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-primary hover:text-light-on-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary transition-colors" title="ดาวน์โหลดทั้งโฟลเดอร์เป็น .zip">' +
                 '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>' +
               '</button>' +
@@ -2100,6 +2143,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             '<span class="font-body text-body-sm font-medium text-center text-light-on-surface dark:text-dark-on-surface leading-snug break-all line-clamp-2 w-full" title="' + escapeHtml(folder.name) + '">' + escapeHtml(folder.name) + '</span>' +
             '<span class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">' + folder.files.length + ' ไฟล์ · ' + formatBytes(folder.totalBytes) + '</span>';
 
+          card.querySelector('.folder-rename-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            renameHubFolder(folder);
+          });
           card.querySelector('.folder-dl-btn').addEventListener('click', (e) => {
             e.stopPropagation();
             downloadFolderAsZip(folder.name, folder.files, folder.fullPath);
@@ -2107,7 +2154,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           card.querySelector('.folder-del-btn').addEventListener('click', (e) => {
             e.stopPropagation();
             if (!confirm('ลบโฟลเดอร์ "' + folder.name + '" พร้อมไฟล์ข้างในทั้งหมด (' + folder.files.length + ' ไฟล์) ใช่หรือไม่?')) return;
-            deleteFilesFromHub(folder.files);
+            deleteHubFiles(folder.files);
+          });
+          card.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            renameHubFolder(folder);
           });
           card.dataset.folderPath = folder.fullPath;
           card.addEventListener('click', () => {
@@ -2307,6 +2358,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         files = Array.from(merged.values())
           .filter((f) => !deletedPublicIds.has(f.publicId))
+          .map((f) => {
+            const next = Object.assign({}, f);
+            if (renamedFiles[f.publicId]) {
+              next.name = renamedFiles[f.publicId];
+              next.category = detectCategory(next.name);
+            }
+            if (Object.prototype.hasOwnProperty.call(renamedFolders, f.publicId)) {
+              next.folderPath = normalizeFolderPath(renamedFolders[f.publicId]);
+            }
+            return next;
+          })
           .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
         renderFileGrid();
       }
@@ -2999,6 +3061,72 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         updateMultiSelectBar();
         renderFileGrid();
       });
+
+      async function renameHubFile(file) {
+        if (!file) return;
+        const input = prompt('เปลี่ยนชื่อไฟล์:', file.name);
+        if (input === null) return;
+        const newName = input.trim().replace(/[\\/]/g, '');
+        if (!newName || newName === file.name) return;
+        renamedFiles[file.publicId] = newName;
+        file.name = newName;
+        file.category = detectCategory(newName);
+        const cache = getLocalCache().map((item) => item.publicId === file.publicId ? Object.assign({}, item, { name: newName, category: file.category }) : item);
+        localStorage.setItem(STORAGE_KEY_LOCAL_FILES, JSON.stringify(cache));
+        updateInspector(selectedFile);
+        renderFileGrid();
+        await saveRemoteVisibility();
+        showToast('เปลี่ยนชื่อเป็น "' + newName + '" เรียบร้อยแล้ว');
+      }
+
+      async function renameHubFolder(folder) {
+        if (!folder || !folder.files || !folder.files.length) return;
+        const input = prompt('เปลี่ยนชื่อโฟลเดอร์:', folder.name);
+        if (input === null) return;
+        const cleanNew = input.trim().replace(/[\\/]/g, '');
+        if (!cleanNew || cleanNew === folder.name) return;
+
+        const oldFull = normalizeFolderPath(folder.fullPath);
+        const parentParts = oldFull.split('/');
+        parentParts.pop();
+        const newFull = combineFolderPath(parentParts.join('/'), cleanNew);
+        const oldPrefix = oldFull + '/';
+
+        const cacheMap = new Map(getLocalCache().map((it) => [it.publicId, it]));
+        folder.files.forEach((f) => {
+          const curPath = normalizeFolderPath(f.folderPath);
+          const updatedPath = curPath === oldFull
+            ? newFull
+            : (curPath.startsWith(oldPrefix) ? newFull + '/' + curPath.slice(oldPrefix.length) : curPath);
+          renamedFolders[f.publicId] = updatedPath;
+          f.folderPath = updatedPath;
+          if (cacheMap.has(f.publicId)) {
+            cacheMap.set(f.publicId, Object.assign({}, cacheMap.get(f.publicId), { folderPath: updatedPath }));
+          }
+        });
+        localStorage.setItem(STORAGE_KEY_LOCAL_FILES, JSON.stringify(Array.from(cacheMap.values())));
+        if (selectedFolderPath === oldFull) selectedFolderPath = newFull;
+        renderFileGrid();
+        await saveRemoteVisibility();
+        showToast('เปลี่ยนชื่อโฟลเดอร์เป็น "' + cleanNew + '" เรียบร้อยแล้ว');
+      }
+
+      const ctxPreviewBtn = document.getElementById('ctxPreviewBtn');
+      const ctxRenameBtn = document.getElementById('ctxRenameBtn');
+      if (ctxPreviewBtn) {
+        ctxPreviewBtn.addEventListener('click', () => {
+          const target = ctxTargetFile;
+          closeFileContextMenu();
+          if (target) openFilePreview(target);
+        });
+      }
+      if (ctxRenameBtn) {
+        ctxRenameBtn.addEventListener('click', () => {
+          const target = ctxTargetFile;
+          closeFileContextMenu();
+          if (target) renameHubFile(target);
+        });
+      }
 
       ctxCopyLinkBtn.addEventListener('click', () => {
         const target = ctxTargetFile;
