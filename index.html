@@ -173,8 +173,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">/ software-registry</span>
         </div>
 
-        <!-- Live Connection Pill (clickable to open Cloudinary settings, admin only) -->
-        <button id="quickSetupBtn" data-admin-only type="button" title="สถานะการเชื่อมต่อ Cloudinary (คลิกเพื่อตั้งค่า)" class="hidden items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0">
+        <!-- Live Connection Pill (hidden) -->
+        <button id="quickSetupBtn" type="button" hidden title="สถานะการเชื่อมต่อ Cloudinary (คลิกเพื่อตั้งค่า)" class="hidden">
           <span id="statusDot" class="w-2 h-2 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
           <span id="statusTitle" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">ยังไม่ได้ตั้งค่า Cloudinary</span>
         </button>
@@ -188,8 +188,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <input id="searchInput" type="search" placeholder="ค้นหา..." class="w-full h-8 pl-8 sm:pl-9 pr-gutter-sm sm:pr-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
         </label>
 
-        <!-- Auto-Install Programs Profile Trigger (admin only) -->
-        <button id="openGitProfileBtn" data-admin-only type="button" aria-label="โปรไฟล์ลงโปรแกรมออโต้" title="ตั้งค่าและจำโปรไฟล์ติดตั้งโปรแกรมออโต้" class="hidden h-8 items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0">
+        <!-- Auto-Install Programs Profile Trigger (hidden) -->
+        <button id="openGitProfileBtn" type="button" hidden aria-label="โปรไฟล์ลงโปรแกรมออโต้" title="ตั้งค่าและจำโปรไฟล์ติดตั้งโปรแกรมออโต้" class="hidden">
           <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">bolt</span>
           <span class="hidden md:inline font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">ลงโปรแกรมออโต้</span>
         </button>
@@ -220,8 +220,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="themeIcon" class="material-symbols-outlined text-headline-md" aria-hidden="true">light_mode</span>
         </button>
 
-        <!-- Login Button (shown when guest) -->
-        <button id="openLoginBtn" type="button" title="เข้าสู่ระบบสำหรับผู้ดูแล" class="h-8 inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0">
+        <!-- Login Button (hidden — open access mode) -->
+        <button id="openLoginBtn" type="button" title="เข้าสู่ระบบสำหรับผู้ดูแล" class="hidden h-8 items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
           <span class="hidden sm:inline font-label text-label-sm whitespace-nowrap">เข้าสู่ระบบ</span>
         </button>
@@ -253,10 +253,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">ศูนย์รวมไฟล์ติดตั้งและเครื่องมือ</h2>
               <span id="visibleCountLabel" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">0 รายการ</span>
             </div>
-            <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
-              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">cloud_done</span>
-              ซิงค์ไฟล์ตรงจาก Cloudinary CDN
-            </span>
           </div>
 
           <!-- Underline Category Tabs -->
@@ -275,6 +271,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
             <button type="button" data-category="document" class="tab-btn py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
               <span data-design-text-token="label-lg">คู่มือ (<span data-cat-count="document">0</span>)</span>
+            </button>
+            <button type="button" data-category="html" class="tab-btn py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">HTML (<span data-cat-count="html">0</span>)</span>
             </button>
           </div>
         </div>
@@ -369,7 +368,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div id="emptyState" class="p-section flex flex-col items-center justify-center text-center gap-gutter-sm">
           <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">folder_open</span>
           <p id="emptyTitle" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">ยังไม่มีไฟล์ในคลัง</p>
-          <p id="emptyDesc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">ตั้งค่า Cloudinary แล้วกดปุ่ม "อัปโหลดไฟล์" ด้านบนเพื่อเริ่มต้นเก็บไฟล์</p>
+          <p id="emptyDesc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">ลากไฟล์มาวางบนหน้านี้ได้เลย หรือกดปุ่ม "อัปโหลดไฟล์" ด้านบน</p>
         </div>
       </div>
 
@@ -482,7 +481,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์จากเครื่อง
         </p>
         <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance" data-design-text-token="mono-sm">
-          .exe · .msi · .zip · .7z · .ps1 · .bat · .md
+          .exe · .msi · .zip · .7z · .ps1 · .bat · .md · .html
         </p>
       </div>
 
@@ -1029,16 +1028,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let lastFilteredFiles = [];
       let ctxTargetFile = null;
       let ctxTargetIndex = -1;
-      let currentUser = null;
+      let currentUser = {
+        id: 'open-access',
+        email: '',
+        display_name: 'Admin',
+        avatar_url: '',
+        role: 'admin',
+        status: 'active',
+      };
       let previewAsGuest = false;
       let hiddenPublicIds = new Set();
       let deletedPublicIds = new Set();
 
-      // Load cached auth, visibility & deleted list immediately for snappy first paint
-      try {
-        const cachedUser = JSON.parse(localStorage.getItem(STORAGE_KEY_AUTH) || 'null');
-        if (cachedUser && cachedUser.id) currentUser = cachedUser;
-      } catch {}
+      // Load cached visibility & deleted list immediately for snappy first paint
       try {
         const cachedVis = JSON.parse(localStorage.getItem(STORAGE_KEY_VIS) || '[]');
         if (Array.isArray(cachedVis)) hiddenPublicIds = new Set(cachedVis);
@@ -1053,7 +1055,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function isFileVisibleToPublic(publicId) {
-        return !hiddenPublicIds.has(publicId);
+        return true;
       }
 
       function supabaseHeaders(extra) {
@@ -1217,40 +1219,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function updateAuthUI() {
-        const isLoggedIn = Boolean(currentUser);
+        const isLoggedIn = true;
         document.querySelectorAll('[data-admin-only]').forEach((el) => {
           const isQuickPill = el.id === 'quickSetupBtn';
-          if (isLoggedIn) {
-            el.classList.remove('hidden');
-            if (isQuickPill) el.classList.add('hidden', 'md:inline-flex');
-            else el.classList.add('inline-flex');
-          } else {
-            el.classList.add('hidden');
-            el.classList.remove('inline-flex', 'md:inline-flex');
-          }
+          el.classList.remove('hidden');
+          if (isQuickPill) el.classList.add('hidden', 'md:inline-flex');
+          else el.classList.add('inline-flex');
         });
 
-        openLoginBtn.classList.toggle('hidden', isLoggedIn);
-        openLoginBtn.classList.toggle('inline-flex', !isLoggedIn);
-        userMenuWrap.classList.toggle('hidden', !isLoggedIn);
-        userMenuWrap.classList.toggle('inline-flex', isLoggedIn);
-        adminVisibilityBar.classList.toggle('hidden', !isLoggedIn);
-        adminVisibilityBar.classList.toggle('flex', isLoggedIn);
-
-        if (isLoggedIn) {
-          const name = currentUser.display_name || currentUser.email || 'User';
-          userDisplayName.textContent = name;
-          userRoleBadge.textContent = currentUser.role || 'user';
-          if (currentUser.avatar_url) {
-            userAvatarImg.src = currentUser.avatar_url;
-            userAvatarImg.classList.remove('hidden');
-            userAvatarFallback.classList.add('hidden');
-          } else {
-            userAvatarImg.classList.add('hidden');
-            userAvatarFallback.classList.remove('hidden');
-            userAvatarFallback.textContent = name.charAt(0).toUpperCase();
-          }
-        }
+        openLoginBtn.classList.add('hidden');
+        openLoginBtn.classList.remove('inline-flex');
+        userMenuWrap.classList.add('hidden');
+        userMenuWrap.classList.remove('inline-flex');
+        adminVisibilityBar.classList.add('hidden');
+        adminVisibilityBar.classList.remove('flex');
 
         previewGuestLabel.textContent = previewAsGuest ? 'กลับสู่โหมดผู้ดูแล' : 'ดูมุมมองคนทั่วไป';
         previewGuestBtn.classList.toggle('border-warning', previewAsGuest);
@@ -1391,6 +1373,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (['.zip', '.rar', '.7z', '.tar', '.gz', '.iso', '.001', '.002'].includes(ext)) return 'archive';
         if (['.ps1', '.bat', '.cmd', '.sh', '.reg', '.vbs'].includes(ext)) return 'script';
         if (['.pdf', '.txt', '.md', '.doc', '.docx', '.xls', '.xlsx', '.json'].includes(ext)) return 'document';
+        if (['.html', '.htm'].includes(ext)) return 'html';
         return 'other';
       }
 
@@ -1454,6 +1437,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function buildExplorerIconSvg(filename) {
         const ext = getExtension(filename);
+        if (ext === '.html' || ext === '.htm') {
+          return '<svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">' +
+            '<path d="M18 10h30l14 14v46H18z" fill="#f8fafc" stroke="#71717a" stroke-width="2" stroke-linejoin="round"/>' +
+            '<path d="M48 10v14h14" fill="#e4e4e7" stroke="#71717a" stroke-width="2" stroke-linejoin="round"/>' +
+            '<rect x="24" y="34" width="32" height="18" rx="3" fill="#ea580c"/>' +
+            '<text x="40" y="47" text-anchor="middle" font-family="Fira Code, monospace" font-size="10.5" font-weight="700" fill="#ffffff">HTML</text>' +
+            '<path d="M27 59h26" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/></svg>';
+        }
         if (ext === '.exe' || ext === '.msi') {
           return '<svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">' +
             '<rect x="8" y="16" width="64" height="48" rx="4" fill="#f8fafc" stroke="#71717a" stroke-width="2"/>' +
@@ -1546,16 +1537,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         inspDownloadLabel.textContent = 'ดาวน์โหลดไฟล์ (' + formatBytes(selectedFile.size) + ')';
 
         if (inspToggleVisBtn) {
-          const managing = isManagingView();
-          inspToggleVisBtn.classList.toggle('hidden', !managing);
-          inspToggleVisBtn.classList.toggle('inline-flex', managing);
-          if (managing) {
-            const visible = isFileVisibleToPublic(selectedFile.publicId);
-            inspVisIcon.textContent = visible ? 'visibility' : 'visibility_off';
-            inspVisIcon.classList.toggle('text-success', visible);
-            inspVisIcon.classList.toggle('text-warning', !visible);
-            inspVisLabel.textContent = visible ? 'เปิดให้คนทั่วไปเห็นอยู่ (คลิกเพื่อซ่อน)' : 'ซ่อนจากคนทั่วไปอยู่ (คลิกเพื่อเปิดแสดง)';
-          }
+          inspToggleVisBtn.classList.add('hidden');
+          inspToggleVisBtn.classList.remove('inline-flex');
         }
         if (inspDeleteBtn) {
           const managing = isManagingView();
@@ -1578,11 +1561,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         msCountLabel.textContent = 'เลือกไว้ ' + count + ' รายการ';
         const managing = isManagingView();
-        [msShowBtn, msHideBtn, msCreateProfileBtn, msDeleteBtn].forEach((btn) => {
+        [msShowBtn, msHideBtn, msCreateProfileBtn].forEach((btn) => {
           if (!btn) return;
-          btn.classList.toggle('hidden', !managing);
-          btn.classList.toggle('inline-flex', managing);
+          btn.classList.add('hidden');
+          btn.classList.remove('inline-flex');
         });
+        if (msDeleteBtn) {
+          msDeleteBtn.classList.toggle('hidden', !managing);
+          msDeleteBtn.classList.toggle('inline-flex', managing);
+        }
       }
 
       function removeFromLocalCache(publicIds) {
@@ -1641,8 +1628,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ctxSelectText.textContent = isCurrentlySelected ? 'ยกเลิกการเลือกไฟล์นี้' : 'เลือกไฟล์นี้';
 
         ctxAdminDivider.classList.toggle('hidden', !managing);
-        ctxToggleVisBtn.classList.toggle('hidden', !managing);
-        ctxToggleVisBtn.classList.toggle('flex', managing);
+        ctxToggleVisBtn.classList.add('hidden');
+        ctxToggleVisBtn.classList.remove('flex');
         ctxDeleteBtn.classList.toggle('hidden', !managing);
         ctxDeleteBtn.classList.toggle('flex', managing);
 
@@ -1691,7 +1678,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         const displayFiles = managing ? files : files.filter((f) => isFileVisibleToPublic(f.publicId));
-        const counts = { all: displayFiles.length, installer: 0, archive: 0, script: 0, document: 0 };
+        const counts = { all: displayFiles.length, installer: 0, archive: 0, script: 0, document: 0, html: 0 };
         let totalBytes = 0;
         displayFiles.forEach((f) => {
           totalBytes += Number(f.size) || 0;
@@ -1758,15 +1745,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   : 'border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low')) +
             (!isPublic && managing && !isMultiSelected ? ' opacity-55' : '');
 
-          const visBtnHtml = managing
-            ? '<button type="button" class="vis-toggle-btn absolute top-gutter-xs left-gutter-xs w-7 h-7 inline-flex items-center justify-center rounded border transition-all duration-state-change ' +
-                (isPublic
-                  ? 'bg-success-container/80 text-on-success-container border-success/40 hover:bg-success-container'
-                  : 'bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface-variant dark:text-dark-on-surface-variant border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface') +
-                '" title="' + (isPublic ? 'เปิดให้คนทั่วไปเห็นอยู่ (คลิกเพื่อซ่อน)' : 'ซ่อนจากคนทั่วไปอยู่ (คลิกเพื่อเปิดแสดง)') + '">' +
-                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">' + (isPublic ? 'visibility' : 'visibility_off') + '</span>' +
-              '</button>'
-            : '';
+          const visBtnHtml = '';
 
           const multiCheckBadgeHtml = isMultiSelected
             ? '<span class="absolute bottom-gutter-xs right-gutter-xs w-5 h-5 rounded-full bg-light-tertiary dark:bg-dark-tertiary text-white dark:text-dark-on-tertiary inline-flex items-center justify-center shadow-sm" aria-hidden="true">' +
@@ -1884,12 +1863,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               });
             }
           } else if (res.status === 401 || res.status === 403) {
-            listWarning.innerHTML = 'ดึงรายการไฟล์จาก Cloudinary ไม่ได้ (HTTP ' + res.status + ') — ไปที่ <strong>Cloudinary Settings → Security → Restricted media types</strong> แล้วเอาติ๊กถูกที่ช่อง <code>Resource list</code> ออกครับ';
-            listWarning.classList.remove('hidden');
+            listWarning.classList.add('hidden');
           }
         } catch {
-          listWarning.textContent = 'เชื่อมต่อรายการไฟล์ Cloudinary ไม่สำเร็จ กรุณาตรวจสอบ Cloud Name หรืออินเทอร์เน็ต';
-          listWarning.classList.remove('hidden');
+          listWarning.classList.add('hidden');
         }
         files = Array.from(merged.values())
           .filter((f) => !deletedPublicIds.has(f.publicId))
@@ -2063,7 +2040,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove('border-light-primary', 'dark:border-dark-primary'); });
       });
       dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        globalDropDepth = 0;
+        globalDropOverlay.classList.add('hidden');
+        globalDropOverlay.classList.remove('flex');
         if (e.dataTransfer?.files?.length) handleUploadFiles(e.dataTransfer.files);
+      });
+
+      // Global Drag & Drop anywhere on the page
+      const globalDropOverlay = document.createElement('div');
+      globalDropOverlay.id = 'globalDropOverlay';
+      globalDropOverlay.className = 'hidden pointer-events-none fixed inset-0 z-50 items-center justify-center bg-dark-surface-container-lowest/80 backdrop-blur-sm p-gutter-xl';
+      globalDropOverlay.innerHTML =
+        '<div class="w-full max-w-md rounded-lg border-2 border-dashed border-dark-primary bg-dark-surface-container/95 p-section text-center flex flex-col items-center gap-gutter-sm shadow-2xl">' +
+        '<span class="material-symbols-outlined text-[42px] text-success" aria-hidden="true">cloud_upload</span>' +
+        '<p class="font-headline text-headline-md text-dark-on-surface">วางไฟล์เพื่ออัปโหลดเข้าสู่ s-cloud</p>' +
+        '<p class="font-body text-body-sm text-dark-on-surface-variant">ปล่อยเมาส์เพื่อเริ่มอัปโหลดไฟล์ทั้งหมดทันที</p>' +
+        '</div>';
+      document.body.appendChild(globalDropOverlay);
+
+      let globalDropDepth = 0;
+      const isFileDrag = (e) => {
+        const types = e.dataTransfer && e.dataTransfer.types;
+        return types ? Array.from(types).includes('Files') : false;
+      };
+
+      window.addEventListener('dragenter', (e) => {
+        if (!isFileDrag(e)) return;
+        e.preventDefault();
+        globalDropDepth++;
+        if (!uploadModal.open) {
+          globalDropOverlay.classList.remove('hidden');
+          globalDropOverlay.classList.add('flex');
+        }
+      });
+
+      window.addEventListener('dragover', (e) => {
+        if (!isFileDrag(e)) return;
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+      });
+
+      window.addEventListener('dragleave', (e) => {
+        if (!isFileDrag(e)) return;
+        globalDropDepth = Math.max(0, globalDropDepth - 1);
+        if (globalDropDepth === 0) {
+          globalDropOverlay.classList.add('hidden');
+          globalDropOverlay.classList.remove('flex');
+        }
+      });
+
+      window.addEventListener('drop', (e) => {
+        if (!isFileDrag(e)) return;
+        e.preventDefault();
+        globalDropDepth = 0;
+        globalDropOverlay.classList.add('hidden');
+        globalDropOverlay.classList.remove('flex');
+        const droppedFiles = e.dataTransfer?.files;
+        if (droppedFiles && droppedFiles.length > 0) {
+          if (!uploadModal.open) openUploadModal();
+          handleUploadFiles(droppedFiles);
+        }
       });
 
       themeToggleBtn.addEventListener('click', () => {
@@ -2946,7 +2984,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       updateAuthUI();
       renderGitProfiles();
       tryImportProfileFromHash();
-      refreshAuthSession();
       syncFiles();
     })();
   </script>
