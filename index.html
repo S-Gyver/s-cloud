@@ -157,6 +157,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
     [hidden] { display: none !important; }
+    @keyframes scloudPopIn {
+      from { opacity: 0; transform: scale(0.95) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes scloudToastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    dialog[open]#confirmModal { animation: scloudPopIn 160ms cubic-bezier(0.2, 0, 0, 1); }
+    #toast.toast-show { animation: scloudToastIn 180ms cubic-bezier(0.2, 0, 0, 1); }
   </style>
 </head>
 <body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary/20 dark:selection:bg-dark-primary/20 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -894,10 +904,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </button>
   </div>
 
+  <!-- Custom Sleek Confirm Modal (replaces native browser confirm) -->
+  <dialog id="confirmModal" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalMsg" class="w-[calc(100vw-2rem)] max-w-sm rounded-xl bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 shadow-2xl backdrop:bg-black/65 backdrop:backdrop-blur-xs">
+    <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start gap-gutter-md">
+        <div id="confirmIconWrap" class="w-10 h-10 rounded-full shrink-0 flex items-center justify-center bg-light-error-container dark:bg-dark-error-container text-light-error dark:text-dark-error">
+          <span id="confirmIcon" class="material-symbols-outlined text-[22px]" aria-hidden="true">delete_forever</span>
+        </div>
+        <div class="flex flex-col gap-1 min-w-0 pt-0.5">
+          <h3 id="confirmModalTitle" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">ยืนยันการดำเนินการ</h3>
+          <p id="confirmModalMsg" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant break-words leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-1">
+        <button id="confirmCancelBtn" type="button" class="h-9 px-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors">
+          ยกเลิก
+        </button>
+        <button id="confirmOkBtn" type="button" class="h-9 px-gutter-lg rounded-md bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error hover:opacity-90 font-label text-label-lg transition-opacity">
+          ยืนยัน
+        </button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-xl right-gutter-xl z-50 px-gutter-lg py-gutter-md rounded-md bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm">
-    <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
-    <span id="toastText" class="font-body text-body-sm" data-design-text-token="body-sm">คัดลอกลิงก์ดาวน์โหลดแล้ว</span>
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-xl right-gutter-xl z-50 max-w-sm pl-gutter-md pr-gutter-sm py-2.5 rounded-xl bg-light-surface-container-highest/95 dark:bg-dark-surface-container-highest/95 backdrop-blur-md text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl flex items-center gap-gutter-sm">
+    <span id="toastIconWrap" class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center bg-success-container/70 text-success">
+      <span id="toastIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    </span>
+    <span id="toastText" class="font-body text-body-sm leading-snug" data-design-text-token="body-sm">คัดลอกลิงก์ดาวน์โหลดแล้ว</span>
+    <button id="toastCloseBtn" type="button" aria-label="ปิดแจ้งเตือน" class="ml-1 w-6 h-6 shrink-0 inline-flex items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>
+    </button>
   </div>
 
   <script>
@@ -1408,11 +1446,108 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return Boolean(config.cloudName && config.uploadPreset && config.tag);
       }
 
-      function showToast(msg) {
-        toastText.textContent = msg;
-        toast.classList.remove('hidden');
+      const toastIconWrap = document.getElementById('toastIconWrap');
+      const toastIcon = document.getElementById('toastIcon');
+      const toastCloseBtn = document.getElementById('toastCloseBtn');
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmIconWrap = document.getElementById('confirmIconWrap');
+      const confirmIcon = document.getElementById('confirmIcon');
+      const confirmModalTitle = document.getElementById('confirmModalTitle');
+      const confirmModalMsg = document.getElementById('confirmModalMsg');
+      const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+      const confirmOkBtn = document.getElementById('confirmOkBtn');
+
+      if (toastCloseBtn) {
+        toastCloseBtn.addEventListener('click', () => {
+          clearTimeout(toastTimer);
+          toast.classList.add('hidden');
+          toast.classList.remove('toast-show');
+        });
+      }
+
+      function showToast(msg, tone) {
+        const text = String(msg || '');
+        const resolvedTone = tone || (
+          /ไม่สำเร็จ|ผิดพลาด|error/i.test(text) ? 'error'
+            : /ลบ.*แล้ว/.test(text) ? 'warning'
+              : /กำลัง/.test(text) ? 'info'
+                : 'success'
+        );
+        if (toastIcon && toastIconWrap) {
+          if (resolvedTone === 'error') {
+            toastIcon.textContent = 'error';
+            toastIconWrap.className = 'w-7 h-7 rounded-full shrink-0 flex items-center justify-center bg-light-error-container dark:bg-dark-error-container text-light-error dark:text-dark-error';
+          } else if (resolvedTone === 'warning') {
+            toastIcon.textContent = 'delete';
+            toastIconWrap.className = 'w-7 h-7 rounded-full shrink-0 flex items-center justify-center bg-warning-container/70 text-warning';
+          } else if (resolvedTone === 'info') {
+            toastIcon.textContent = 'sync';
+            toastIconWrap.className = 'w-7 h-7 rounded-full shrink-0 flex items-center justify-center bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-tertiary dark:text-dark-tertiary';
+          } else {
+            toastIcon.textContent = 'check_circle';
+            toastIconWrap.className = 'w-7 h-7 rounded-full shrink-0 flex items-center justify-center bg-success-container/70 text-success';
+          }
+        }
+        toastText.textContent = text;
+        toast.classList.remove('hidden', 'toast-show');
+        void toast.offsetWidth;
+        toast.classList.add('toast-show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('toast-show');
+        }, 3200);
+      }
+
+      function showConfirmModal(opts) {
+        const {
+          title = 'ยืนยันการดำเนินการ',
+          message = '',
+          confirmText = 'ยืนยัน',
+          cancelText = 'ยกเลิก',
+          danger = true,
+          icon = danger ? 'delete_forever' : 'help',
+        } = opts || {};
+        if (!confirmModal || typeof confirmModal.showModal !== 'function') {
+          return Promise.resolve(window.confirm(message || title));
+        }
+        confirmModalTitle.textContent = title;
+        confirmModalMsg.textContent = message;
+        confirmOkBtn.textContent = confirmText;
+        confirmCancelBtn.textContent = cancelText;
+        confirmIcon.textContent = icon;
+
+        if (danger) {
+          confirmIconWrap.className = 'w-10 h-10 rounded-full shrink-0 flex items-center justify-center bg-light-error-container dark:bg-dark-error-container text-light-error dark:text-dark-error';
+          confirmOkBtn.className = 'h-9 px-gutter-lg rounded-md bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error hover:opacity-90 font-label text-label-lg transition-opacity';
+        } else {
+          confirmIconWrap.className = 'w-10 h-10 rounded-full shrink-0 flex items-center justify-center bg-success-container/70 text-success';
+          confirmOkBtn.className = 'h-9 px-gutter-lg rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 font-label text-label-lg transition-opacity';
+        }
+
+        return new Promise((resolve) => {
+          let settled = false;
+          const cleanup = (result) => {
+            if (settled) return;
+            settled = true;
+            confirmOkBtn.removeEventListener('click', onOk);
+            confirmCancelBtn.removeEventListener('click', onCancel);
+            confirmModal.removeEventListener('cancel', onCancel);
+            confirmModal.removeEventListener('click', onBackdrop);
+            if (confirmModal.open) confirmModal.close();
+            resolve(result);
+          };
+          const onOk = () => cleanup(true);
+          const onCancel = (e) => { if (e) e.preventDefault(); cleanup(false); };
+          const onBackdrop = (e) => { if (e.target === confirmModal) cleanup(false); };
+
+          confirmOkBtn.addEventListener('click', onOk);
+          confirmCancelBtn.addEventListener('click', onCancel);
+          confirmModal.addEventListener('cancel', onCancel);
+          confirmModal.addEventListener('click', onBackdrop);
+          confirmModal.showModal();
+          setTimeout(() => confirmOkBtn.focus(), 30);
+        });
       }
 
       function formatBytes(bytes) {
@@ -1688,14 +1823,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         localStorage.setItem(STORAGE_KEY_LOCAL_FILES, JSON.stringify(list));
       }
 
-      async function deleteHubFiles(targetFiles) {
+      async function deleteHubFiles(targetFiles, customLabel) {
         if (!currentUser) return;
         const list = Array.isArray(targetFiles) ? targetFiles.filter(Boolean) : [];
         if (list.length === 0) return;
-        const msg = list.length === 1
-          ? 'ต้องการลบ "' + list[0].name + '" ออกจากคลัง s-cloud ใช่หรือไม่?'
-          : 'ต้องการลบไฟล์ที่เลือกทั้ง ' + list.length + ' รายการออกจากคลัง s-cloud ใช่หรือไม่?';
-        if (!window.confirm(msg)) return;
+        const title = customLabel ? ('ลบโฟลเดอร์ "' + customLabel + '"') : (list.length === 1 ? 'ยืนยันการลบไฟล์' : 'ยืนยันการลบหลายรายการ');
+        const msg = customLabel
+          ? 'ต้องการลบโฟลเดอร์ "' + customLabel + '" พร้อมไฟล์ข้างในทั้งหมด ' + list.length + ' รายการ ออกจากคลัง s-cloud ใช่หรือไม่?'
+          : (list.length === 1
+            ? 'ต้องการลบ "' + list[0].name + '" ออกจากคลัง s-cloud ใช่หรือไม่?'
+            : 'ต้องการลบไฟล์ที่เลือกทั้ง ' + list.length + ' รายการออกจากคลัง s-cloud ใช่หรือไม่?');
+        const confirmed = await showConfirmModal({
+          title,
+          message: msg,
+          confirmText: 'ลบเลย',
+          cancelText: 'ยกเลิก',
+          danger: true,
+          icon: 'delete_forever',
+        });
+        if (!confirmed) return;
 
         const ids = list.map((f) => f.publicId);
         ids.forEach((id) => {
@@ -2252,7 +2398,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           });
           card.querySelector('.folder-del-btn').addEventListener('click', (e) => {
             e.stopPropagation();
-            deleteHubFiles(folder.files);
+            deleteHubFiles(folder.files, folder.name);
           });
           card.addEventListener('contextmenu', (e) => {
             openFolderContextMenu(e, folder);
@@ -2956,7 +3102,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (restoreTrashBtn) {
         restoreTrashBtn.addEventListener('click', async () => {
           if (!currentUser || deletedPublicIds.size === 0) return;
-          if (!window.confirm('ต้องการกู้คืนไฟล์ที่ลบทั้งหมด (' + deletedPublicIds.size + ' รายการ) กลับมาในคลังใช่หรือไม่?')) return;
+          if (!(await showConfirmModal({
+            title: 'กู้คืนไฟล์จากถังขยะ',
+            message: 'ต้องการกู้คืนไฟล์ที่ลบทั้งหมด (' + deletedPublicIds.size + ' รายการ) กลับมาในคลังใช่หรือไม่?',
+            confirmText: 'กู้คืนทั้งหมด',
+            cancelText: 'ยกเลิก',
+            danger: false,
+            icon: 'restore_from_trash',
+          }))) return;
           deletedPublicIds.clear();
           await saveRemoteVisibility();
           await syncFiles();
@@ -3335,7 +3488,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const isGroup = target && (multiSelectActive || selectedIds.size >= 2) && selectedIds.has(target.publicId);
         const list = folder ? folder.files : (isGroup ? getSelectedFilesList() : (target ? [target] : []));
         closeFileContextMenu();
-        deleteHubFiles(list);
+        deleteHubFiles(list, folder ? folder.name : '');
       });
 
       // Rubber-band / Marquee Drag-Select (like Windows Explorer & Google Drive)
