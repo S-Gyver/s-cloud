@@ -247,8 +247,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Left Main Column: Browse & Download Registry -->
     <main class="flex flex-col justify-between min-w-0">
       <div>
-        <!-- Registry Intro & Category Tabs -->
-        <div class="px-gutter-lg lg:px-gutter-xl pt-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <!-- Registry Intro -->
+        <div class="px-gutter-lg lg:px-gutter-xl py-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
           <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
             <div class="flex items-baseline gap-gutter-sm">
               <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">ศูนย์รวมไฟล์ติดตั้งและเครื่องมือ</h2>
@@ -256,8 +256,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <!-- Underline Category Tabs -->
-          <div id="filterPills" class="flex items-center gap-gutter-xl overflow-x-auto" role="tablist" aria-label="หมวดหมู่ไฟล์">
+          <!-- Underline Category Tabs (hidden) -->
+          <div id="filterPills" hidden class="hidden" role="tablist" aria-label="หมวดหมู่ไฟล์">
             <button type="button" data-category="all" class="tab-btn py-gutter-sm border-b-2 border-light-primary dark:border-dark-primary font-label text-label-lg text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change shrink-0">
               <span data-design-text-token="label-lg">ทั้งหมด (<span data-cat-count="all">0</span>)</span>
             </button>
