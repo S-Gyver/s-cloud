@@ -1084,6 +1084,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let deletedPublicIds = new Set();
       let renamedFiles = {};
       let renamedFolders = {};
+      let remoteCatalogFiles = [];
 
       // Load cached visibility, deleted & rename maps immediately for snappy first paint
       try {
@@ -1316,6 +1317,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (val.renamedFolders && typeof val.renamedFolders === 'object') {
               renamedFolders = val.renamedFolders;
             }
+            if (Array.isArray(val.catalogFiles)) {
+              remoteCatalogFiles = val.catalogFiles;
+            }
             localStorage.setItem('scloud_renames_v1', JSON.stringify({ files: renamedFiles, folders: renamedFolders }));
             if (Array.isArray(val.autoProfiles) && typeof applyRemoteGitProfiles === 'function') {
               applyRemoteGitProfiles(val.autoProfiles);
@@ -1336,6 +1340,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!currentUser) return;
         if (visSyncStatus) visSyncStatus.textContent = 'กำลังบันทึก...';
         try {
+          const catalogMap = new Map();
+          remoteCatalogFiles.forEach((f) => {
+            if (f && f.publicId && !deletedPublicIds.has(f.publicId)) catalogMap.set(f.publicId, f);
+          });
+          getLocalCache().forEach((f) => {
+            if (f && f.publicId && !deletedPublicIds.has(f.publicId)) catalogMap.set(f.publicId, f);
+          });
+          files.forEach((f) => {
+            if (f && f.publicId && !deletedPublicIds.has(f.publicId)) catalogMap.set(f.publicId, f);
+          });
+          remoteCatalogFiles = Array.from(catalogMap.values());
+
           const payload = {
             key: VISIBILITY_SETTING_KEY,
             value: {
@@ -1343,6 +1359,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               deletedPublicIds: delArr,
               renamedFiles,
               renamedFolders,
+              catalogFiles: remoteCatalogFiles,
               autoProfiles: typeof getCurrentGitProfiles === 'function' ? getCurrentGitProfiles() : [],
             },
             updated_at: new Date().toISOString(),
@@ -2404,50 +2421,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       async function syncFiles() {
         listWarning.classList.add('hidden');
         await loadRemoteVisibility();
-        if (!config.cloudName || !config.tag) {
+        if (!config.cloudName) {
           files = [];
           renderFileGrid();
           return;
         }
-        const listUrl = 'https://res.cloudinary.com/' + encodeURIComponent(config.cloudName) + '/raw/list/' + encodeURIComponent(config.tag) + '.json?t=' + Date.now();
         const merged = new Map();
-        for (const item of getLocalCache()) {
-          if (item.cloudName === config.cloudName) merged.set(item.publicId, item);
-        }
-        try {
-          const res = await fetch(listUrl);
-          if (res.ok) {
-            const data = await res.json();
-            for (const r of (data.resources || [])) {
-              const ctx = r.context?.custom || {};
-              const isMultipart = ctx.multipart === '1' || r.public_id.endsWith('.cfh.json');
-              const name = ctx.original_name || r.public_id.split('/').pop().replace(/\.cfh\.json$/, '');
-              let folderPath = '';
-              if (ctx.rel_folder) {
-                try { folderPath = normalizeFolderPath(decodeURIComponent(ctx.rel_folder)); }
-                catch { folderPath = normalizeFolderPath(ctx.rel_folder); }
-              }
-              merged.set(r.public_id, {
-                cloudName: config.cloudName,
-                publicId: r.public_id,
-                version: r.version,
-                name,
-                folderPath,
-                size: Number(ctx.size) || Number(r.bytes) || 0,
-                note: ctx.note || '',
-                createdAt: r.created_at,
-                category: detectCategory(name),
-                isMultipart,
-                manifestUrl: isMultipart ? buildRawUrl(config.cloudName, r.public_id, r.version) : '',
-                downloadUrl: isMultipart ? buildRawUrl(config.cloudName, r.public_id, r.version) : buildDownloadUrl(config.cloudName, r.public_id, r.version),
-              });
-            }
-          } else if (res.status === 401 || res.status === 403) {
-            listWarning.classList.add('hidden');
+        const remoteIds = new Set();
+        for (const item of remoteCatalogFiles) {
+          if (item && item.publicId && (!item.cloudName || item.cloudName === config.cloudName)) {
+            merged.set(item.publicId, item);
+            remoteIds.add(item.publicId);
           }
-        } catch {
-          listWarning.classList.add('hidden');
         }
+        let hasUnsyncedLocal = false;
+        for (const item of getLocalCache()) {
+          if (item && item.publicId && item.cloudName === config.cloudName) {
+            if (!remoteIds.has(item.publicId) && !deletedPublicIds.has(item.publicId)) {
+              hasUnsyncedLocal = true;
+            }
+            if (!merged.has(item.publicId)) merged.set(item.publicId, item);
+          }
+        }
+
         files = Array.from(merged.values())
           .filter((f) => !deletedPublicIds.has(f.publicId))
           .map((f) => {
@@ -2462,7 +2458,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             return next;
           })
           .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        localStorage.setItem(STORAGE_KEY_LOCAL_FILES, JSON.stringify(files));
         renderFileGrid();
+
+        if (hasUnsyncedLocal) {
+          await saveRemoteVisibility();
+        }
       }
 
       function uploadChunk(url, formData, headers, onProgress) {
@@ -2615,10 +2616,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           uploadNote.value = '';
           if (newlyHiddenIds.length > 0) {
             newlyHiddenIds.forEach((id) => hiddenPublicIds.add(id));
-            await saveRemoteVisibility();
           }
+          await saveRemoteVisibility();
           closeUploadModal();
-          showToast('อัปโหลดขึ้น Cloudinary สำเร็จ ' + okCount + ' ไฟล์' + (newlyHiddenIds.length > 0 ? ' (ตั้งค่าซ่อนจากคนทั่วไปไว้)' : ''));
+          showToast('อัปโหลดขึ้น Cloudinary และซิงก์รายชื่อไฟล์สำเร็จ ' + okCount + ' ไฟล์');
           await syncFiles();
         }
       }
