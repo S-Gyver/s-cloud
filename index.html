@@ -362,6 +362,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Cloudinary List Warning -->
         <div id="listWarning" class="hidden mx-gutter-lg lg:mx-gutter-xl mt-gutter-lg p-gutter-md rounded-md bg-warning-container/40 border border-warning/40 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></div>
 
+        <!-- Folder Breadcrumb Bar (shown when inside a folder) -->
+        <div id="folderBreadcrumbBar" class="hidden mx-gutter-lg lg:mx-gutter-xl mt-gutter-md px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant items-center justify-between gap-gutter-sm flex-wrap">
+          <div id="folderBreadcrumbs" class="flex items-center gap-1 flex-wrap font-body text-body-sm"></div>
+          <button id="folderUpBtn" type="button" class="h-7 inline-flex items-center gap-1 px-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+            <span>ย้อนกลับ</span>
+          </button>
+        </div>
+
         <!-- Explorer Large Icons Grid (populated dynamically from Cloudinary) -->
         <div id="fileList" class="p-gutter-lg lg:p-gutter-xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-gutter-md"></div>
 
@@ -480,7 +489,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <input id="folderInputPicker" type="file" webkitdirectory directory multiple hidden>
         <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">upload_file</span>
         <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-sm">
-          ลากไฟล์ หรือ ลากทั้งโฟลเดอร์มาวางที่นี่ (โฟลเดอร์จะถูกบีบอัดเป็น .zip อัตโนมัติ)
+          ลากไฟล์ หรือ ลากทั้งโฟลเดอร์มาวางที่นี่ (เก็บเป็นโฟลเดอร์ธรรมดา เปิดดูไฟล์ข้างในได้ทันที)
         </p>
         <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance" data-design-text-token="mono-sm">
           .exe · .msi · .zip · .7z · .ps1 · .bat · .md · .html
@@ -1025,6 +1034,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const ctxDeleteText = document.getElementById('ctxDeleteText');
 
       let activeCategory = 'all';
+      let currentFolderPath = '';
       let toastTimer = null;
       let files = [];
       let selectedFile = null;
@@ -1669,8 +1679,136 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return lastFilteredFiles.filter((f) => selectedIds.has(f.publicId));
       }
 
+      const folderBreadcrumbBar = document.getElementById('folderBreadcrumbBar');
+      const folderBreadcrumbs = document.getElementById('folderBreadcrumbs');
+      const folderUpBtn = document.getElementById('folderUpBtn');
+
+      function normalizeFolderPath(p) {
+        return String(p || '')
+          .replace(/\\/g, '/')
+          .replace(/^\/+|\/+$/g, '')
+          .replace(/\/{2,}/g, '/');
+      }
+
+      function combineFolderPath(base, sub) {
+        const a = normalizeFolderPath(base);
+        const b = normalizeFolderPath(sub);
+        if (!a) return b;
+        if (!b) return a;
+        return a + '/' + b;
+      }
+
+      function buildFolderIconSvg() {
+        return '<svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">' +
+          '<path d="M10 22a5 5 0 0 1 5-5h17l6 6h27a5 5 0 0 1 5 5v34a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V22z" fill="#d97706"/>' +
+          '<path d="M10 28a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v34a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V28z" fill="#fbbf24"/>' +
+          '<path d="M10 31h60v3H10z" fill="#fde68a" opacity="0.6"/>' +
+          '</svg>';
+      }
+
+      async function downloadFolderAsZip(folderName, folderFiles, folderFullPath) {
+        if (!folderFiles || !folderFiles.length) return;
+        if (typeof window.JSZip === 'undefined') {
+          showToast('โหลดตัวบีบอัด ZIP ไม่สำเร็จ กรุณารีเฟรชหน้า');
+          return;
+        }
+        try {
+          showToast('กำลังเตรียมดาวน์โหลดโฟลเดอร์ "' + folderName + '" (' + folderFiles.length + ' ไฟล์)...');
+          const zip = new window.JSZip();
+          const prefix = folderFullPath ? folderFullPath + '/' : '';
+          for (let i = 0; i < folderFiles.length; i++) {
+            const f = folderFiles[i];
+            showToast('กำลังโหลดไฟล์ ' + (i + 1) + '/' + folderFiles.length + ': ' + f.name);
+            const res = await fetch(f.downloadUrl);
+            if (!res.ok) continue;
+            const buf = await res.arrayBuffer();
+            const fPath = normalizeFolderPath(f.folderPath);
+            const relSub = prefix && fPath.startsWith(prefix) ? fPath.slice(prefix.length) : '';
+            const zipEntryPath = (relSub ? relSub + '/' : '') + f.name;
+            zip.file(zipEntryPath, buf);
+          }
+          const blob = await zip.generateAsync({ type: 'blob' });
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = folderName + '.zip';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+          showToast('ดาวน์โหลดโฟลเดอร์ "' + folderName + '" เรียบร้อยแล้ว');
+        } catch (err) {
+          showToast('ดาวน์โหลดโฟลเดอร์ไม่สำเร็จ: ' + err.message);
+        }
+      }
+
+      function renderFolderBreadcrumbs() {
+        if (!folderBreadcrumbBar || !folderBreadcrumbs) return;
+        const clean = normalizeFolderPath(currentFolderPath);
+        if (!clean) {
+          folderBreadcrumbBar.classList.add('hidden');
+          folderBreadcrumbBar.classList.remove('flex');
+          return;
+        }
+        folderBreadcrumbBar.classList.remove('hidden');
+        folderBreadcrumbBar.classList.add('flex');
+        folderBreadcrumbs.innerHTML = '';
+
+        const rootBtn = document.createElement('button');
+        rootBtn.type = 'button';
+        rootBtn.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors';
+        rootBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">home</span><span>หน้าหลัก</span>';
+        rootBtn.addEventListener('click', () => {
+          currentFolderPath = '';
+          selectedIds.clear();
+          multiSelectActive = false;
+          renderFileGrid();
+        });
+        folderBreadcrumbs.appendChild(rootBtn);
+
+        const parts = clean.split('/');
+        let acc = '';
+        parts.forEach((part, i) => {
+          acc = acc ? acc + '/' + part : part;
+          const sep = document.createElement('span');
+          sep.className = 'text-light-on-surface-variant dark:text-dark-on-surface-variant px-0.5';
+          sep.textContent = '/';
+          folderBreadcrumbs.appendChild(sep);
+
+          const isLast = i === parts.length - 1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = part;
+          btn.className = isLast
+            ? 'px-1.5 py-0.5 rounded font-label font-medium text-light-on-surface dark:text-dark-on-surface'
+            : 'px-1.5 py-0.5 rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors';
+          const targetPath = acc;
+          if (!isLast) {
+            btn.addEventListener('click', () => {
+              currentFolderPath = targetPath;
+              selectedIds.clear();
+              multiSelectActive = false;
+              renderFileGrid();
+            });
+          }
+          folderBreadcrumbs.appendChild(btn);
+        });
+      }
+
+      if (folderUpBtn) {
+        folderUpBtn.addEventListener('click', () => {
+          const parts = normalizeFolderPath(currentFolderPath).split('/').filter(Boolean);
+          parts.pop();
+          currentFolderPath = parts.join('/');
+          selectedIds.clear();
+          multiSelectActive = false;
+          renderFileGrid();
+        });
+      }
+
       function renderFileGrid() {
         const managing = isManagingView();
+        renderFolderBreadcrumbs();
         const visibleCount = files.filter((f) => isFileVisibleToPublic(f.publicId)).length;
         if (visCountLabel) {
           visCountLabel.textContent = 'เปิดให้คนทั่วไปเห็น ' + visibleCount + ' / ' + files.length + ' ไฟล์';
@@ -1697,29 +1835,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         statFiles.textContent = displayFiles.length + ' ไฟล์ · ' + formatBytes(totalBytes);
 
         const q = searchInput.value.trim().toLowerCase();
-        const filtered = displayFiles.filter((f) => {
+        const filteredAll = displayFiles.filter((f) => {
           const matchCat = activeCategory === 'all' || f.category === activeCategory;
-          const matchSearch = !q || f.name.toLowerCase().includes(q) || (f.note || '').toLowerCase().includes(q);
+          const matchSearch = !q || f.name.toLowerCase().includes(q) || (f.note || '').toLowerCase().includes(q) || normalizeFolderPath(f.folderPath).toLowerCase().includes(q);
           return matchCat && matchSearch;
         });
 
+        const curFolder = normalizeFolderPath(currentFolderPath);
+        const childFoldersMap = new Map();
+        let filtered = [];
+
+        if (q) {
+          filtered = filteredAll;
+        } else {
+          const prefix = curFolder ? curFolder + '/' : '';
+          filteredAll.forEach((f) => {
+            const fFolder = normalizeFolderPath(f.folderPath);
+            if (fFolder === curFolder) {
+              filtered.push(f);
+            } else if (!curFolder && fFolder) {
+              const childName = fFolder.split('/')[0];
+              if (!childFoldersMap.has(childName)) {
+                childFoldersMap.set(childName, { name: childName, fullPath: childName, files: [], totalBytes: 0 });
+              }
+              const entry = childFoldersMap.get(childName);
+              entry.files.push(f);
+              entry.totalBytes += Number(f.size) || 0;
+            } else if (curFolder && fFolder.startsWith(prefix)) {
+              const rest = fFolder.slice(prefix.length);
+              const childName = rest.split('/')[0];
+              if (childName) {
+                const fullPath = curFolder + '/' + childName;
+                if (!childFoldersMap.has(childName)) {
+                  childFoldersMap.set(childName, { name: childName, fullPath, files: [], totalBytes: 0 });
+                }
+                const entry = childFoldersMap.get(childName);
+                entry.files.push(f);
+                entry.totalBytes += Number(f.size) || 0;
+              }
+            }
+          });
+        }
+
+        const childFolders = Array.from(childFoldersMap.values()).sort((a, b) => a.name.localeCompare(b.name, 'th'));
         lastFilteredFiles = filtered;
-        visibleCountLabel.textContent = filtered.length + ' รายการ';
+        const totalVisibleItems = childFolders.length + filtered.length;
+        visibleCountLabel.textContent = totalVisibleItems + ' รายการ';
         fileListEl.innerHTML = '';
 
-        if (filtered.length === 0) {
+        if (totalVisibleItems === 0) {
           fileListEl.classList.add('hidden');
           emptyState.classList.remove('hidden');
           emptyState.classList.add('flex');
           emptyTitle.textContent = displayFiles.length === 0
-            ? (files.length > 0 && !managing ? 'ยังไม่มีโปรแกรมที่เปิดให้ดาวน์โหลด' : 'ยังไม่มีไฟล์ในคลัง')
-            : 'ไม่พบไฟล์ที่ตรงกับเงื่อนไข';
+            ? 'ยังไม่มีไฟล์ในคลัง'
+            : (curFolder ? 'โฟลเดอร์นี้ไม่มีไฟล์ในหมวดที่เลือก' : 'ไม่พบไฟล์ที่ตรงกับเงื่อนไข');
           emptyDesc.textContent = displayFiles.length === 0
-            ? (files.length > 0 && !managing
-              ? 'ผู้ดูแลยังไม่ได้เปิดการมองเห็นไฟล์ใดๆ ในขณะนี้'
-              : (currentUser
-                ? (isConfigured() ? 'กดปุ่ม "อัปโหลดไฟล์" ด้านบนเพื่อเพิ่มไฟล์เข้าคลังได้เลย' : 'ตั้งค่า Cloudinary แล้วกดปุ่ม "อัปโหลดไฟล์" ด้านบนเพื่อเริ่มต้นเก็บไฟล์')
-                : 'ยังไม่มีไฟล์ที่พร้อมให้ดาวน์โหลดในขณะนี้'))
+            ? 'ลากไฟล์หรือทั้งโฟลเดอร์มาวางบนหน้านี้ได้เลย หรือกดปุ่ม "อัปโหลดไฟล์" ด้านบน'
             : 'ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่ "ทั้งหมด"';
           updateInspector(null);
           updateMultiSelectBar();
@@ -1730,9 +1902,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         emptyState.classList.add('hidden');
         emptyState.classList.remove('flex');
 
-        if (!selectedFile || !filtered.some((f) => f.publicId === selectedFile.publicId)) {
+        if (filtered.length > 0 && (!selectedFile || !filtered.some((f) => f.publicId === selectedFile.publicId))) {
           updateInspector(filtered[0]);
+        } else if (filtered.length === 0) {
+          updateInspector(null);
         }
+
+        // Render Child Folders first (like Windows Explorer / Google Drive)
+        childFolders.forEach((folder) => {
+          const card = document.createElement('article');
+          card.className = 'folder-row group relative cursor-pointer select-none flex flex-col items-center justify-start gap-gutter-sm p-gutter-md rounded-md border border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-all duration-state-change';
+          card.innerHTML =
+            '<div class="opacity-0 group-hover:opacity-100 absolute top-gutter-xs right-gutter-xs flex items-center gap-1 transition-opacity duration-state-change">' +
+              '<button type="button" class="folder-dl-btn w-7 h-7 inline-flex items-center justify-center rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-primary hover:text-light-on-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary transition-colors" title="ดาวน์โหลดทั้งโฟลเดอร์เป็น .zip">' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>' +
+              '</button>' +
+              '<button type="button" class="folder-del-btn w-7 h-7 inline-flex items-center justify-center rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-error dark:text-dark-error border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-error-container dark:hover:bg-dark-error-container transition-colors" title="ลบโฟลเดอร์และไฟล์ข้างในทั้งหมด">' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="w-20 h-20 flex items-center justify-center shrink-0" aria-hidden="true">' + buildFolderIconSvg() + '</div>' +
+            '<span class="font-body text-body-sm font-medium text-center text-light-on-surface dark:text-dark-on-surface leading-snug break-all line-clamp-2 w-full" title="' + escapeHtml(folder.name) + '">' + escapeHtml(folder.name) + '</span>' +
+            '<span class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">' + folder.files.length + ' ไฟล์ · ' + formatBytes(folder.totalBytes) + '</span>';
+
+          card.querySelector('.folder-dl-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            downloadFolderAsZip(folder.name, folder.files, folder.fullPath);
+          });
+          card.querySelector('.folder-del-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!confirm('ลบโฟลเดอร์ "' + folder.name + '" พร้อมไฟล์ข้างในทั้งหมด (' + folder.files.length + ' ไฟล์) ใช่หรือไม่?')) return;
+            deleteFilesFromHub(folder.files);
+          });
+          card.addEventListener('click', () => {
+            currentFolderPath = folder.fullPath;
+            selectedIds.clear();
+            multiSelectActive = false;
+            renderFileGrid();
+          });
+          fileListEl.appendChild(card);
+        });
 
         const isMultiVisual = selectedIds.size >= 2 || (multiSelectActive && selectedIds.size >= 1);
 
@@ -1854,11 +2063,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               const ctx = r.context?.custom || {};
               const isMultipart = ctx.multipart === '1' || r.public_id.endsWith('.cfh.json');
               const name = ctx.original_name || r.public_id.split('/').pop().replace(/\.cfh\.json$/, '');
+              let folderPath = '';
+              if (ctx.rel_folder) {
+                try { folderPath = normalizeFolderPath(decodeURIComponent(ctx.rel_folder)); }
+                catch { folderPath = normalizeFolderPath(ctx.rel_folder); }
+              }
               merged.set(r.public_id, {
                 cloudName: config.cloudName,
                 publicId: r.public_id,
                 version: r.version,
                 name,
+                folderPath,
                 size: Number(ctx.size) || Number(r.bytes) || 0,
                 note: ctx.note || '',
                 createdAt: r.created_at,
@@ -1902,11 +2117,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      async function uploadFileToCloudinary(file, note, onProgress) {
+      async function uploadFileToCloudinary(file, note, onProgress, relFolderPath) {
         const url = 'https://api.cloudinary.com/v1_1/' + encodeURIComponent(config.cloudName) + '/raw/upload';
         const cleanVal = (s) => String(s || '').replace(/[|=]/g, ' ').trim();
+        const cleanFolder = normalizeFolderPath(relFolderPath);
         const ctxParts = ['original_name=' + cleanVal(file.name), 'size=' + file.size];
         if (note) ctxParts.push('note=' + cleanVal(note));
+        if (cleanFolder) ctxParts.push('rel_folder=' + encodeURIComponent(cleanFolder));
 
         // Normal single-file upload (<= 9 MB)
         if (file.size <= MAX_SINGLE_SIZE) {
@@ -1982,16 +2199,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const newlyHiddenIds = [];
         for (let i = 0; i < list.length; i++) {
           const f = list[i];
+          const relFolder = normalizeFolderPath(f._relFolder !== undefined ? f._relFolder : currentFolderPath);
           uploadProgressBar.style.width = '0%';
           uploadProgressPct.textContent = '0%';
-          uploadProgressLabel.textContent = 'กำลังอัปโหลด (' + (i + 1) + '/' + list.length + '): ' + f.name;
+          uploadProgressLabel.textContent = 'กำลังอัปโหลด (' + (i + 1) + '/' + list.length + '): ' + (relFolder ? relFolder + '/' : '') + f.name;
           try {
             const { res, isMultipart, parts } = await uploadFileToCloudinary(f, note, (loaded, total, extra) => {
               const pct = Math.round((loaded / Math.max(total, 1)) * 100);
               uploadProgressBar.style.width = pct + '%';
               uploadProgressPct.textContent = pct + '%';
               uploadProgressLabel.textContent = 'กำลังอัปโหลด ' + f.name + (extra ? ' (' + extra + ')' : '') + ' · ' + formatBytes(loaded) + ' / ' + formatBytes(total);
-            });
+            }, relFolder);
             if (res && res.public_id) {
               const rawUrl = res.secure_url || buildRawUrl(config.cloudName, res.public_id, res.version);
               addToLocalCache({
@@ -1999,6 +2217,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 publicId: res.public_id,
                 version: res.version,
                 name: f.name,
+                folderPath: relFolder,
                 size: f.size,
                 note,
                 createdAt: res.created_at || new Date().toISOString(),
@@ -2136,15 +2355,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         for (const entry of entries) {
           if (entry.isFile) {
             try {
-              finalFiles.push(await entryToFile(entry));
+              const f = await entryToFile(entry);
+              f._relFolder = normalizeFolderPath(currentFolderPath);
+              finalFiles.push(f);
             } catch {}
           } else if (entry.isDirectory) {
             try {
               const items = await collectFilesFromDirEntry(entry, entry.name + '/');
-              const zipFile = await zipCollectedFiles(entry.name, items);
-              finalFiles.push(zipFile);
+              if (!items.length) {
+                showToast('โฟลเดอร์ "' + entry.name + '" ไม่มีไฟล์ที่อัปโหลดได้');
+              } else {
+                items.forEach(({ path, file }) => {
+                  const parts = normalizeFolderPath(path).split('/');
+                  parts.pop(); // remove filename
+                  file._relFolder = combineFolderPath(currentFolderPath, parts.join('/'));
+                  finalFiles.push(file);
+                });
+              }
             } catch (err) {
-              showToast('บีบอัดโฟลเดอร์ "' + entry.name + '" ไม่สำเร็จ: ' + err.message);
+              showToast('อ่านโฟลเดอร์ "' + entry.name + '" ไม่สำเร็จ: ' + err.message);
             }
           }
         }
@@ -2168,21 +2397,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const picked = Array.from(folderInputPicker.files || []);
           folderInputPicker.value = '';
           if (!picked.length) return;
-          const firstRel = picked[0].webkitRelativePath || picked[0].name;
-          const folderName = firstRel.includes('/') ? firstRel.split('/')[0] : 'folder';
-          const items = picked
-            .filter((f) => {
-              const parts = (f.webkitRelativePath || f.name).split('/');
-              return !parts.some((p) => SKIP_DIR_NAMES.has(p));
-            })
-            .map((f) => ({ path: f.webkitRelativePath || (folderName + '/' + f.name), file: f }));
-          try {
-            const zipFile = await zipCollectedFiles(folderName, items);
-            await handleUploadFiles([zipFile]);
-          } catch (err) {
-            uploadProgressWrap.classList.add('hidden');
-            uploadProgressWrap.classList.remove('flex');
-            showToast('บีบอัดโฟลเดอร์ไม่สำเร็จ: ' + err.message);
+          const filesToUpload = [];
+          picked.forEach((f) => {
+            const rel = normalizeFolderPath(f.webkitRelativePath || f.name);
+            const parts = rel.split('/');
+            if (parts.some((p) => SKIP_DIR_NAMES.has(p))) return;
+            parts.pop(); // remove filename
+            f._relFolder = combineFolderPath(currentFolderPath, parts.join('/'));
+            filesToUpload.push(f);
+          });
+          if (filesToUpload.length > 0) {
+            await handleUploadFiles(filesToUpload);
+          } else {
+            showToast('ไม่พบไฟล์ที่อัปโหลดได้ในโฟลเดอร์ที่เลือก');
           }
         });
       }
@@ -2212,7 +2439,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         '<div class="w-full max-w-md rounded-lg border-2 border-dashed border-dark-primary bg-dark-surface-container/95 p-section text-center flex flex-col items-center gap-gutter-sm shadow-2xl">' +
         '<span class="material-symbols-outlined text-[42px] text-success" aria-hidden="true">cloud_upload</span>' +
         '<p class="font-headline text-headline-md text-dark-on-surface">วางไฟล์หรือโฟลเดอร์เพื่ออัปโหลดเข้าสู่ s-cloud</p>' +
-        '<p class="font-body text-body-sm text-dark-on-surface-variant">หากลากมาทั้งโฟลเดอร์ ระบบจะบีบอัดเป็น .zip ให้อัตโนมัติทันที</p>' +
+        '<p class="font-body text-body-sm text-dark-on-surface-variant">เก็บเป็นโฟลเดอร์ธรรมดา พร้อมโครงสร้างไฟล์ข้างในครบถ้วน</p>' +
         '</div>';
       document.body.appendChild(globalDropOverlay);
 
