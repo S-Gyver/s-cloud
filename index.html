@@ -445,6 +445,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="inspVisLabel" class="font-label text-label-lg">เปิดให้คนทั่วไปเห็นอยู่</span>
         </button>
 
+        <button id="inspPreviewBtn" type="button" class="hidden w-full items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-success text-on-success hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_browser</span>
+          <span class="font-label text-label-lg">เปิดดูเลย (ไม่ต้องโหลด)</span>
+        </button>
+
         <a id="inspDownloadBtn" href="#" download target="_blank" rel="noopener" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity duration-state-change">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
           <span id="inspDownloadLabel" class="font-label text-label-lg" data-design-text-token="label-lg">ดาวน์โหลดไฟล์</span>
@@ -761,6 +766,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </button>
       </div>
     </footer>
+  </dialog>
+
+  <!-- Live File Preview Modal (HTML, Images, PDF, Text/Code) -->
+  <dialog id="previewModal" aria-labelledby="previewModalTitle" class="w-[96vw] max-w-none h-[92vh] rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 backdrop:bg-dark-surface-container-lowest/85 overflow-hidden">
+    <div class="w-full h-full flex flex-col">
+      <header class="shrink-0 flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="material-symbols-outlined text-title-md text-success shrink-0" aria-hidden="true">visibility</span>
+          <h2 id="previewModalTitle" class="font-mono text-title-md truncate">กำลังโหลดตัวอย่าง...</h2>
+        </div>
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button id="previewNewTabBtn" type="button" class="h-8 inline-flex items-center gap-1 px-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+            <span class="hidden sm:inline">เปิดแท็บใหม่</span>
+          </button>
+          <button id="previewDownloadBtn" type="button" class="h-8 inline-flex items-center gap-1 px-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span class="hidden sm:inline">ดาวน์โหลด</span>
+          </button>
+          <button id="previewCloseBtn" type="button" aria-label="ปิดหน้าต่าง" class="w-8 h-8 inline-flex items-center justify-center rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </header>
+      <div id="previewStage" class="flex-1 min-h-0 relative bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-auto flex items-center justify-center">
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">กำลังโหลด...</p>
+      </div>
+    </div>
   </dialog>
 
   <!-- Supabase Login Modal -->
@@ -1557,6 +1590,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           inspToggleVisBtn.classList.add('hidden');
           inspToggleVisBtn.classList.remove('inline-flex');
         }
+        if (inspPreviewBtn) {
+          const canPreview = isPreviewableFile(selectedFile);
+          inspPreviewBtn.classList.toggle('hidden', !canPreview);
+          inspPreviewBtn.classList.toggle('inline-flex', canPreview);
+        }
         if (inspDeleteBtn) {
           const managing = isManagingView();
           inspDeleteBtn.classList.toggle('hidden', !managing);
@@ -1807,6 +1845,138 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      const inspPreviewBtn = document.getElementById('inspPreviewBtn');
+      const previewModal = document.getElementById('previewModal');
+      const previewModalTitle = document.getElementById('previewModalTitle');
+      const previewStage = document.getElementById('previewStage');
+      const previewNewTabBtn = document.getElementById('previewNewTabBtn');
+      const previewDownloadBtn = document.getElementById('previewDownloadBtn');
+      const previewCloseBtn = document.getElementById('previewCloseBtn');
+      let currentPreviewFile = null;
+      let currentPreviewBlobUrl = '';
+
+      const PREVIEW_MIME_MAP = {
+        '.html': 'text/html;charset=utf-8',
+        '.htm': 'text/html;charset=utf-8',
+        '.pdf': 'application/pdf',
+        '.png': 'image/png',
+        '.jpg': 'image/jpeg',
+        '.jpeg': 'image/jpeg',
+        '.webp': 'image/webp',
+        '.gif': 'image/gif',
+        '.svg': 'image/svg+xml',
+        '.txt': 'text/plain;charset=utf-8',
+        '.md': 'text/plain;charset=utf-8',
+        '.json': 'application/json;charset=utf-8',
+        '.js': 'text/javascript;charset=utf-8',
+        '.css': 'text/css;charset=utf-8',
+        '.ps1': 'text/plain;charset=utf-8',
+        '.bat': 'text/plain;charset=utf-8',
+        '.cmd': 'text/plain;charset=utf-8',
+        '.sh': 'text/plain;charset=utf-8',
+        '.xml': 'text/plain;charset=utf-8',
+        '.csv': 'text/plain;charset=utf-8',
+        '.py': 'text/plain;charset=utf-8',
+      };
+
+      function isPreviewableFile(file) {
+        if (!file || !file.name) return false;
+        const ext = getExtension(file.name);
+        return Boolean(PREVIEW_MIME_MAP[ext]);
+      }
+
+      async function fetchFileAsBlob(file, mimeType) {
+        if (!file.isMultipart) {
+          const rawUrl = buildRawUrl(file.cloudName || config.cloudName, file.publicId, file.version);
+          const res = await fetch(rawUrl);
+          if (!res.ok) throw new Error('โหลดไฟล์ไม่สำเร็จ (HTTP ' + res.status + ')');
+          const buf = await res.arrayBuffer();
+          return new Blob([buf], { type: mimeType || 'application/octet-stream' });
+        }
+        let parts = Array.isArray(file.parts) ? file.parts : null;
+        if (!parts || !parts.length) {
+          const manifestRes = await fetch(file.manifestUrl || file.downloadUrl);
+          if (!manifestRes.ok) throw new Error('โหลด Manifest ไม่สำเร็จ');
+          const manifest = await manifestRes.json();
+          parts = manifest.parts || [];
+        }
+        const buffers = [];
+        for (let i = 0; i < parts.length; i++) {
+          const r = await fetch(parts[i]);
+          if (!r.ok) throw new Error('โหลดชิ้นส่วนที่ ' + (i + 1) + ' ไม่สำเร็จ');
+          buffers.push(await r.arrayBuffer());
+        }
+        return new Blob(buffers, { type: mimeType || 'application/octet-stream' });
+      }
+
+      async function openFilePreview(file) {
+        if (!file || !previewModal) return;
+        const ext = getExtension(file.name);
+        const mime = PREVIEW_MIME_MAP[ext] || 'text/plain;charset=utf-8';
+        currentPreviewFile = file;
+        previewModalTitle.textContent = file.name;
+        previewStage.innerHTML = '<div class="flex flex-col items-center gap-gutter-sm p-section text-center"><span class="material-symbols-outlined text-[36px] text-light-on-surface-variant dark:text-dark-on-surface-variant animate-spin" aria-hidden="true">progress_activity</span><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">กำลังเปิด ' + escapeHtml(file.name) + '...</p></div>';
+        if (typeof previewModal.showModal === 'function' && !previewModal.open) {
+          previewModal.showModal();
+        }
+        try {
+          const blob = await fetchFileAsBlob(file, mime);
+          if (currentPreviewBlobUrl) {
+            try { URL.revokeObjectURL(currentPreviewBlobUrl); } catch {}
+          }
+          currentPreviewBlobUrl = URL.createObjectURL(blob);
+
+          if (ext === '.html' || ext === '.htm' || ext === '.pdf') {
+            previewStage.innerHTML = '';
+            const iframe = document.createElement('iframe');
+            iframe.src = currentPreviewBlobUrl;
+            iframe.title = file.name;
+            iframe.className = 'w-full h-full border-0 bg-white';
+            previewStage.appendChild(iframe);
+          } else if (['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg'].includes(ext)) {
+            previewStage.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = currentPreviewBlobUrl;
+            img.alt = file.name;
+            img.className = 'max-w-full max-h-full object-contain p-gutter-lg';
+            previewStage.appendChild(img);
+          } else {
+            const text = await blob.text();
+            previewStage.innerHTML = '';
+            const pre = document.createElement('pre');
+            pre.className = 'w-full h-full p-gutter-xl overflow-auto font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface whitespace-pre-wrap break-words';
+            pre.textContent = text;
+            previewStage.appendChild(pre);
+          }
+        } catch (err) {
+          previewStage.innerHTML = '<p class="p-section font-body text-body-md text-light-error dark:text-dark-error">เปิดดูไฟล์ไม่สำเร็จ: ' + escapeHtml(err.message) + '</p>';
+        }
+      }
+
+      function closePreviewModal() {
+        if (previewModal && typeof previewModal.close === 'function') previewModal.close();
+        previewStage.innerHTML = '';
+      }
+
+      if (previewCloseBtn) previewCloseBtn.addEventListener('click', closePreviewModal);
+      if (previewDownloadBtn) {
+        previewDownloadBtn.addEventListener('click', () => {
+          if (currentPreviewFile) downloadHubFile(currentPreviewFile);
+        });
+      }
+      if (previewNewTabBtn) {
+        previewNewTabBtn.addEventListener('click', () => {
+          if (currentPreviewBlobUrl) {
+            window.open(currentPreviewBlobUrl, '_blank', 'noopener');
+          }
+        });
+      }
+      if (inspPreviewBtn) {
+        inspPreviewBtn.addEventListener('click', () => {
+          if (selectedFile) openFilePreview(selectedFile);
+        });
+      }
+
       function renderFileGrid() {
         const managing = isManagingView();
         renderFolderBreadcrumbs();
@@ -2054,11 +2224,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             updateInspector(file);
             updateMultiSelectBar();
-            renderFileGrid();
+            if (isShift || isCtrl) {
+              renderFileGrid();
+            } else {
+              selectedFolderPath = '';
+              fileListEl.querySelectorAll('.folder-row').forEach((el) => {
+                el.classList.remove('border-light-primary', 'dark:border-dark-primary', 'bg-light-surface-container-low', 'dark:bg-dark-surface-container-low');
+                el.classList.add('border-transparent');
+              });
+              fileListEl.querySelectorAll('.file-row').forEach((el) => {
+                const active = el === article;
+                el.classList.toggle('border-light-primary', active);
+                el.classList.toggle('dark:border-dark-primary', active);
+                el.classList.toggle('bg-light-surface-container-low', active);
+                el.classList.toggle('dark:bg-dark-surface-container-low', active);
+                el.classList.toggle('border-transparent', !active);
+              });
+            }
           });
           article.addEventListener('dblclick', () => {
             updateInspector(file);
-            downloadHubFile(file);
+            if (isPreviewableFile(file)) {
+              openFilePreview(file);
+            } else {
+              downloadHubFile(file);
+            }
           });
           article.addEventListener('contextmenu', (e) => {
             openFileContextMenu(e, file, idx);
