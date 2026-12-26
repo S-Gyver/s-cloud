@@ -171,7 +171,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex items-baseline gap-gutter-sm min-w-0">
           <h1 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="title-md">s-cloud</h1>
-          <span class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">/ software-registry</span>
+          <span class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm"></span>
         </div>
 
         <!-- Live Connection Pill (hidden) -->
@@ -2221,7 +2221,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               '</button>' +
             '</div>' +
             '<div class="w-20 h-20 flex items-center justify-center shrink-0" aria-hidden="true">' + buildFolderIconSvg() + '</div>' +
-            '<span class="font-body text-body-sm font-medium text-center text-light-on-surface dark:text-dark-on-surface leading-snug break-all line-clamp-2 w-full" title="' + escapeHtml(folder.name) + '">' + escapeHtml(folder.name) + '</span>' +
+            '<span class="item-name-label font-body text-body-sm font-medium text-center text-light-on-surface dark:text-dark-on-surface leading-snug break-all line-clamp-2 w-full" title="' + escapeHtml(folder.name) + '">' + escapeHtml(folder.name) + '</span>' +
             '<span class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">' + folder.files.length + ' ไฟล์ · ' + formatBytes(folder.totalBytes) + '</span>' +
             folderCheckBadge;
 
@@ -2317,7 +2317,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               '<span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>' +
             '</a>' +
             '<div class="w-20 h-20 flex items-center justify-center shrink-0" aria-hidden="true">' + buildExplorerIconSvg(file.name) + '</div>' +
-            '<span class="font-body text-body-sm text-center text-light-on-surface dark:text-dark-on-surface leading-snug break-all line-clamp-2 w-full" title="' + escapeHtml(file.name) + '">' + escapeHtml(file.name) + '</span>' +
+            '<span class="item-name-label font-body text-body-sm text-center text-light-on-surface dark:text-dark-on-surface leading-snug break-all line-clamp-2 w-full" title="' + escapeHtml(file.name) + '">' + escapeHtml(file.name) + '</span>' +
             hiddenBadgeHtml +
             multiCheckBadgeHtml;
 
@@ -3118,11 +3118,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         deleteHubFiles(getSelectedFilesList());
       });
 
-      async function renameHubFile(file) {
+      function startInlineRename(cardEl, currentName, isFile, onCommit) {
+        const labelEl = cardEl ? cardEl.querySelector('.item-name-label') : null;
+        if (!labelEl) {
+          const fallback = prompt(isFile ? 'เปลี่ยนชื่อไฟล์:' : 'เปลี่ยนชื่อโฟลเดอร์:', currentName);
+          if (fallback !== null) onCommit(fallback);
+          return;
+        }
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = currentName;
+        input.className = 'w-full px-1.5 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-primary dark:border-dark-primary font-body text-body-sm text-center text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary';
+
+        ['click', 'dblclick', 'mousedown', 'contextmenu'].forEach((ev) => {
+          input.addEventListener(ev, (e) => e.stopPropagation());
+        });
+
+        let finished = false;
+        const finish = (save) => {
+          if (finished) return;
+          finished = true;
+          const val = input.value;
+          input.replaceWith(labelEl);
+          if (save) onCommit(val);
+        };
+
+        input.addEventListener('keydown', (e) => {
+          e.stopPropagation();
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            finish(true);
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            finish(false);
+          }
+        });
+        input.addEventListener('blur', () => finish(true));
+
+        labelEl.replaceWith(input);
+        input.focus();
+        if (isFile) {
+          const dotIdx = currentName.lastIndexOf('.');
+          if (dotIdx > 0) input.setSelectionRange(0, dotIdx);
+          else input.select();
+        } else {
+          input.select();
+        }
+      }
+
+      async function commitRenameHubFile(file, rawInput) {
         if (!file) return;
-        const input = prompt('เปลี่ยนชื่อไฟล์:', file.name);
-        if (input === null) return;
-        const newName = input.trim().replace(/[\\/]/g, '');
+        const newName = String(rawInput || '').trim().replace(/[\\/]/g, '');
         if (!newName || newName === file.name) return;
         renamedFiles[file.publicId] = newName;
         file.name = newName;
@@ -3135,11 +3181,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         showToast('เปลี่ยนชื่อเป็น "' + newName + '" เรียบร้อยแล้ว');
       }
 
-      async function renameHubFolder(folder) {
+      function renameHubFile(file) {
+        if (!file) return;
+        const cardEl = Array.from(fileListEl.querySelectorAll('.file-row')).find((el) => el.dataset.publicId === file.publicId);
+        startInlineRename(cardEl, file.name, true, (val) => commitRenameHubFile(file, val));
+      }
+
+      async function commitRenameHubFolder(folder, rawInput) {
         if (!folder || !folder.files || !folder.files.length) return;
-        const input = prompt('เปลี่ยนชื่อโฟลเดอร์:', folder.name);
-        if (input === null) return;
-        const cleanNew = input.trim().replace(/[\\/]/g, '');
+        const cleanNew = String(rawInput || '').trim().replace(/[\\/]/g, '');
         if (!cleanNew || cleanNew === folder.name) return;
 
         const oldFull = normalizeFolderPath(folder.fullPath);
@@ -3169,6 +3219,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         renderFileGrid();
         await saveRemoteVisibility();
         showToast('เปลี่ยนชื่อโฟลเดอร์เป็น "' + cleanNew + '" เรียบร้อยแล้ว');
+      }
+
+      function renameHubFolder(folder) {
+        if (!folder) return;
+        const cardEl = Array.from(fileListEl.querySelectorAll('.folder-row')).find((el) => el.dataset.folderPath === folder.fullPath);
+        startInlineRename(cardEl, folder.name, false, (val) => commitRenameHubFolder(folder, val));
       }
 
       const ctxPreviewBtn = document.getElementById('ctxPreviewBtn');
@@ -3408,6 +3464,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           showToast('เลือกทั้งหมด ' + selectedIds.size + ' รายการ');
         } else if (e.key === 'Escape' && (multiSelectActive || selectedIds.size > 1)) {
           clearMultiSelection();
+        } else if (e.key === 'F2') {
+          if (selectedFolderPath) {
+            const folder = lastChildFolders.find((f) => f.fullPath === selectedFolderPath);
+            if (folder) {
+              e.preventDefault();
+              renameHubFolder(folder);
+            }
+          } else if (selectedFile) {
+            e.preventDefault();
+            renameHubFile(selectedFile);
+          }
         } else if (e.key === 'Delete' && isManagingView()) {
           const list = (multiSelectActive || selectedIds.size >= 2) ? getSelectedFilesList() : (selectedFile ? [selectedFile] : []);
           if (list.length > 0) {
