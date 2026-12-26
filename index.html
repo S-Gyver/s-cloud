@@ -3,6 +3,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>s-cloud</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
@@ -476,9 +477,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Dropzone (card-interactive-2) -->
       <div id="dropzone" role="button" tabindex="0" aria-label="คลิกหรือลากไฟล์มาวางเพื่ออัปโหลด" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="p-gutter-xl rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-dashed border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer flex flex-col items-center text-center gap-gutter-sm">
         <input id="fileInput" type="file" multiple hidden>
+        <input id="folderInputPicker" type="file" webkitdirectory directory multiple hidden>
         <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">upload_file</span>
         <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-sm">
-          ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์จากเครื่อง
+          ลากไฟล์ หรือ ลากทั้งโฟลเดอร์มาวางที่นี่ (โฟลเดอร์จะถูกบีบอัดเป็น .zip อัตโนมัติ)
         </p>
         <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance" data-design-text-token="mono-sm">
           .exe · .msi · .zip · .7z · .ps1 · .bat · .md · .html
@@ -490,7 +492,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <input id="uploadNote" type="text" placeholder="เช่น Git 64-bit สำหรับ Windows 10/11" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
       </label>
 
-      <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+      <label class="hidden items-center gap-gutter-sm cursor-pointer">
         <input id="uploadPublicToggle" type="checkbox" checked class="rounded border-light-outline dark:border-dark-outline">
         <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">แสดงให้คนทั่วไปที่สแกนเข้ามาเห็นทันที</span>
       </label>
@@ -515,9 +517,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <button id="uploadCancelBtn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change">
         <span class="font-label text-label-lg" data-design-text-token="label-lg">ปิด</span>
       </button>
+      <button id="uploadFolderTriggerBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_zip</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">เลือกโฟลเดอร์</span>
+      </button>
       <button id="uploadTriggerBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
-        <span class="font-label text-label-lg" data-design-text-token="label-lg">เลือกไฟล์เพื่ออัปโหลด</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">เลือกไฟล์</span>
       </button>
     </footer>
   </dialog>
@@ -2028,8 +2034,158 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       }
 
+      const SKIP_DIR_NAMES = new Set(['node_modules', '.git']);
+
+      function readDirectoryEntriesAll(dirReader) {
+        return new Promise((resolve, reject) => {
+          const all = [];
+          const readBatch = () => {
+            dirReader.readEntries((entries) => {
+              if (!entries.length) resolve(all);
+              else {
+                all.push(...entries);
+                readBatch();
+              }
+            }, reject);
+          };
+          readBatch();
+        });
+      }
+
+      function entryToFile(fileEntry) {
+        return new Promise((resolve, reject) => fileEntry.file(resolve, reject));
+      }
+
+      async function collectFilesFromDirEntry(dirEntry, prefix) {
+        const collected = [];
+        const entries = await readDirectoryEntriesAll(dirEntry.createReader());
+        for (const entry of entries) {
+          if (entry.isDirectory) {
+            if (SKIP_DIR_NAMES.has(entry.name)) continue;
+            const sub = await collectFilesFromDirEntry(entry, prefix + entry.name + '/');
+            collected.push(...sub);
+          } else if (entry.isFile) {
+            try {
+              const file = await entryToFile(entry);
+              collected.push({ path: prefix + entry.name, file });
+            } catch {}
+          }
+        }
+        return collected;
+      }
+
+      async function zipCollectedFiles(folderName, items) {
+        if (typeof window.JSZip === 'undefined') {
+          throw new Error('โหลดตัวบีบอัด ZIP ไม่สำเร็จ กรุณารีเฟรชหน้าแล้วลองใหม่');
+        }
+        if (!items.length) {
+          throw new Error('โฟลเดอร์ "' + folderName + '" ไม่มีไฟล์ที่อัปโหลดได้');
+        }
+        uploadProgressWrap.classList.remove('hidden');
+        uploadProgressWrap.classList.add('flex');
+        uploadProgressBar.style.width = '0%';
+        uploadProgressPct.textContent = '0%';
+        uploadProgressLabel.textContent = 'กำลังบีบอัดโฟลเดอร์ "' + folderName + '" (' + items.length + ' ไฟล์)...';
+
+        const zip = new window.JSZip();
+        items.forEach(({ path, file }) => {
+          zip.file(path, file);
+        });
+        const blob = await zip.generateAsync(
+          { type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } },
+          (meta) => {
+            const pct = Math.round(meta.percent || 0);
+            uploadProgressBar.style.width = pct + '%';
+            uploadProgressPct.textContent = pct + '%';
+            uploadProgressLabel.textContent = 'กำลังบีบอัด "' + folderName + '.zip" (' + items.length + ' ไฟล์)...';
+          }
+        );
+        return new File([blob], folderName + '.zip', { type: 'application/zip', lastModified: Date.now() });
+      }
+
+      async function handleDropTransfer(dataTransfer) {
+        if (!dataTransfer) return;
+        // Grab webkitGetAsEntry synchronously before any await
+        const entries = [];
+        if (dataTransfer.items && dataTransfer.items.length > 0) {
+          for (let i = 0; i < dataTransfer.items.length; i++) {
+            const item = dataTransfer.items[i];
+            if (item.kind !== 'file') continue;
+            const entry = typeof item.webkitGetAsEntry === 'function' ? item.webkitGetAsEntry() : null;
+            if (entry) entries.push(entry);
+          }
+        }
+
+        const hasDir = entries.some((en) => en.isDirectory);
+        if (!hasDir) {
+          if (dataTransfer.files && dataTransfer.files.length > 0) {
+            if (!uploadModal.open) openUploadModal();
+            await handleUploadFiles(dataTransfer.files);
+          }
+          return;
+        }
+
+        if (!uploadModal.open) openUploadModal();
+        uploadProgressWrap.classList.remove('hidden');
+        uploadProgressWrap.classList.add('flex');
+        uploadProgressBar.style.width = '0%';
+        uploadProgressPct.textContent = '...';
+        uploadProgressLabel.textContent = 'กำลังสแกนไฟล์ในโฟลเดอร์...';
+
+        const finalFiles = [];
+        for (const entry of entries) {
+          if (entry.isFile) {
+            try {
+              finalFiles.push(await entryToFile(entry));
+            } catch {}
+          } else if (entry.isDirectory) {
+            try {
+              const items = await collectFilesFromDirEntry(entry, entry.name + '/');
+              const zipFile = await zipCollectedFiles(entry.name, items);
+              finalFiles.push(zipFile);
+            } catch (err) {
+              showToast('บีบอัดโฟลเดอร์ "' + entry.name + '" ไม่สำเร็จ: ' + err.message);
+            }
+          }
+        }
+
+        if (finalFiles.length > 0) {
+          await handleUploadFiles(finalFiles);
+        } else {
+          uploadProgressWrap.classList.add('hidden');
+          uploadProgressWrap.classList.remove('flex');
+        }
+      }
+
+      const folderInputPicker = document.getElementById('folderInputPicker');
+      const uploadFolderTriggerBtn = document.getElementById('uploadFolderTriggerBtn');
+
       dropzone.addEventListener('click', () => fileInput.click());
       uploadTriggerBtn.addEventListener('click', () => fileInput.click());
+      if (uploadFolderTriggerBtn && folderInputPicker) {
+        uploadFolderTriggerBtn.addEventListener('click', () => folderInputPicker.click());
+        folderInputPicker.addEventListener('change', async () => {
+          const picked = Array.from(folderInputPicker.files || []);
+          folderInputPicker.value = '';
+          if (!picked.length) return;
+          const firstRel = picked[0].webkitRelativePath || picked[0].name;
+          const folderName = firstRel.includes('/') ? firstRel.split('/')[0] : 'folder';
+          const items = picked
+            .filter((f) => {
+              const parts = (f.webkitRelativePath || f.name).split('/');
+              return !parts.some((p) => SKIP_DIR_NAMES.has(p));
+            })
+            .map((f) => ({ path: f.webkitRelativePath || (folderName + '/' + f.name), file: f }));
+          try {
+            const zipFile = await zipCollectedFiles(folderName, items);
+            await handleUploadFiles([zipFile]);
+          } catch (err) {
+            uploadProgressWrap.classList.add('hidden');
+            uploadProgressWrap.classList.remove('flex');
+            showToast('บีบอัดโฟลเดอร์ไม่สำเร็จ: ' + err.message);
+          }
+        });
+      }
       fileInput.addEventListener('change', () => {
         if (fileInput.files.length > 0) handleUploadFiles(fileInput.files);
       });
@@ -2045,18 +2201,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         globalDropDepth = 0;
         globalDropOverlay.classList.add('hidden');
         globalDropOverlay.classList.remove('flex');
-        if (e.dataTransfer?.files?.length) handleUploadFiles(e.dataTransfer.files);
+        handleDropTransfer(e.dataTransfer);
       });
 
-      // Global Drag & Drop anywhere on the page
+      // Global Drag & Drop anywhere on the page (supports files & entire folders)
       const globalDropOverlay = document.createElement('div');
       globalDropOverlay.id = 'globalDropOverlay';
       globalDropOverlay.className = 'hidden pointer-events-none fixed inset-0 z-50 items-center justify-center bg-dark-surface-container-lowest/80 backdrop-blur-sm p-gutter-xl';
       globalDropOverlay.innerHTML =
         '<div class="w-full max-w-md rounded-lg border-2 border-dashed border-dark-primary bg-dark-surface-container/95 p-section text-center flex flex-col items-center gap-gutter-sm shadow-2xl">' +
         '<span class="material-symbols-outlined text-[42px] text-success" aria-hidden="true">cloud_upload</span>' +
-        '<p class="font-headline text-headline-md text-dark-on-surface">วางไฟล์เพื่ออัปโหลดเข้าสู่ s-cloud</p>' +
-        '<p class="font-body text-body-sm text-dark-on-surface-variant">ปล่อยเมาส์เพื่อเริ่มอัปโหลดไฟล์ทั้งหมดทันที</p>' +
+        '<p class="font-headline text-headline-md text-dark-on-surface">วางไฟล์หรือโฟลเดอร์เพื่ออัปโหลดเข้าสู่ s-cloud</p>' +
+        '<p class="font-body text-body-sm text-dark-on-surface-variant">หากลากมาทั้งโฟลเดอร์ ระบบจะบีบอัดเป็น .zip ให้อัตโนมัติทันที</p>' +
         '</div>';
       document.body.appendChild(globalDropOverlay);
 
@@ -2097,11 +2253,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         globalDropDepth = 0;
         globalDropOverlay.classList.add('hidden');
         globalDropOverlay.classList.remove('flex');
-        const droppedFiles = e.dataTransfer?.files;
-        if (droppedFiles && droppedFiles.length > 0) {
-          if (!uploadModal.open) openUploadModal();
-          handleUploadFiles(droppedFiles);
-        }
+        handleDropTransfer(e.dataTransfer);
       });
 
       themeToggleBtn.addEventListener('click', () => {
