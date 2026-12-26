@@ -1035,6 +1035,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       let activeCategory = 'all';
       let currentFolderPath = '';
+      let selectedFolderPath = '';
       let toastTimer = null;
       let files = [];
       let selectedFile = null;
@@ -1910,8 +1911,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         // Render Child Folders first (like Windows Explorer / Google Drive)
         childFolders.forEach((folder) => {
+          const isFolderSelected = selectedFolderPath === folder.fullPath;
           const card = document.createElement('article');
-          card.className = 'folder-row group relative cursor-pointer select-none flex flex-col items-center justify-start gap-gutter-sm p-gutter-md rounded-md border border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-all duration-state-change';
+          card.className = 'folder-row group relative cursor-pointer select-none flex flex-col items-center justify-start gap-gutter-sm p-gutter-md rounded-md border transition-all duration-state-change ' +
+            (isFolderSelected
+              ? 'border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container'
+              : 'border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low');
           card.innerHTML =
             '<div class="opacity-0 group-hover:opacity-100 absolute top-gutter-xs right-gutter-xs flex items-center gap-1 transition-opacity duration-state-change">' +
               '<button type="button" class="folder-dl-btn w-7 h-7 inline-flex items-center justify-center rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-primary hover:text-light-on-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary transition-colors" title="ดาวน์โหลดทั้งโฟลเดอร์เป็น .zip">' +
@@ -1934,7 +1939,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (!confirm('ลบโฟลเดอร์ "' + folder.name + '" พร้อมไฟล์ข้างในทั้งหมด (' + folder.files.length + ' ไฟล์) ใช่หรือไม่?')) return;
             deleteFilesFromHub(folder.files);
           });
+          card.dataset.folderPath = folder.fullPath;
           card.addEventListener('click', () => {
+            selectedFolderPath = folder.fullPath;
+            selectedFile = null;
+            selectedIds.clear();
+            multiSelectActive = false;
+            fileListEl.querySelectorAll('.folder-row').forEach((el) => {
+              const active = el.dataset.folderPath === selectedFolderPath;
+              el.classList.toggle('border-light-primary', active);
+              el.classList.toggle('dark:border-dark-primary', active);
+              el.classList.toggle('bg-light-surface-container-low', active);
+              el.classList.toggle('dark:bg-dark-surface-container-low', active);
+              el.classList.toggle('border-transparent', !active);
+            });
+            fileListEl.querySelectorAll('.file-row').forEach((el) => {
+              el.classList.remove('border-light-primary', 'dark:border-dark-primary');
+              el.classList.add('border-transparent');
+            });
+            updateMultiSelectBar();
+          });
+          card.addEventListener('dblclick', () => {
+            selectedFolderPath = '';
             currentFolderPath = folder.fullPath;
             selectedIds.clear();
             multiSelectActive = false;
