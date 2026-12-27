@@ -562,7 +562,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
         <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Folder (ไม่บังคับ)</span>
-          <input id="folderInput" type="text" placeholder="เช่น sahai_cloud" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+          <input id="folderInput" type="text" placeholder="เช่น sahaitech/sahai_cloud" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
         </label>
 
         <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
@@ -946,7 +946,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const DEFAULT_CONFIG = {
         cloudName: 'xn7rvu6g',
         uploadPreset: 'gyver_live',
-        folder: 'sahai_cloud',
+        folder: 'sahaitech/sahai_cloud',
         tag: 'installer-hub',
       };
 
@@ -1432,8 +1432,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function loadConfig() {
         let saved = {};
         try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY_CFG) || '{}'); } catch {}
-        let folder = (saved.folder ?? DEFAULT_CONFIG.folder ?? 'sahai_cloud').trim();
-        if (folder === 'installers' || folder === 's-cloud') folder = 'sahai_cloud';
+        let folder = (saved.folder ?? DEFAULT_CONFIG.folder ?? 'sahaitech/sahai_cloud').trim();
+        if (folder === 'installers' || folder === 's-cloud' || folder === 'sahai_cloud') folder = 'sahaitech/sahai_cloud';
         return {
           cloudName: (saved.cloudName || DEFAULT_CONFIG.cloudName || '').trim(),
           uploadPreset: (saved.uploadPreset || DEFAULT_CONFIG.uploadPreset || '').trim(),
@@ -2659,7 +2659,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         // Auto-split upload (> 9 MB) into 8 MB parts so Cloudinary Free (10 MB max) accepts large .exe files
         const totalParts = Math.ceil(file.size / SPLIT_PART_SIZE);
         const partUrls = [];
-        const partsFolder = (config.folder || 'sahai_cloud') + '/parts';
+        const partsFolder = (config.folder || 'sahaitech/sahai_cloud') + '/parts';
         const safeBase = file.name.replace(/[^a-zA-Z0-9._-]+/g, '_');
 
         for (let idx = 0; idx < totalParts; idx++) {
