@@ -866,10 +866,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </dialog>
 
   <!-- Right-Click Empty Space Context Menu -->
-  <div id="bgContextMenu" role="menu" class="hidden fixed z-50 min-w-[200px] py-1.5 rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-xl">
+  <div id="bgContextMenu" role="menu" class="hidden fixed z-50 min-w-[215px] py-1.5 rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-xl">
     <button id="bgCtxNewFolderBtn" type="button" role="menuitem" class="w-full px-gutter-md py-2 flex items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
       <span class="material-symbols-outlined text-[18px] text-amber-400" aria-hidden="true">create_new_folder</span>
       <span>สร้างโฟลเดอร์ใหม่</span>
+    </button>
+    <button id="bgCtxNewNoteBtn" type="button" role="menuitem" class="w-full px-gutter-md py-2 flex items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+      <span class="material-symbols-outlined text-[18px] text-emerald-400" aria-hidden="true">note_add</span>
+      <span>สร้างไฟล์โน้ต (Notepad .txt)</span>
     </button>
     <button id="bgCtxUploadBtn" type="button" role="menuitem" class="w-full px-gutter-md py-2 flex items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
       <span class="material-symbols-outlined text-[18px] text-sky-400" aria-hidden="true">upload_file</span>
@@ -881,6 +885,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <span>รีเฟรชรายการ</span>
     </button>
   </div>
+
+  <!-- Notepad (.txt) Editor Modal -->
+  <dialog id="notepadModal" aria-labelledby="notepadTitleInput" class="w-[94vw] max-w-3xl h-[82vh] rounded-xl bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-xs overflow-hidden">
+    <div class="w-full h-full flex flex-col">
+      <header class="shrink-0 flex items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+        <div class="flex items-center gap-gutter-sm min-w-0 flex-1">
+          <span class="material-symbols-outlined text-[22px] text-sky-400 shrink-0" aria-hidden="true">description</span>
+          <input id="notepadTitleInput" type="text" aria-label="ชื่อไฟล์โน้ต" class="min-w-0 flex-1 max-w-xs px-2 py-1 rounded bg-transparent hover:bg-light-surface-container-lowest/60 dark:hover:bg-dark-surface-container-lowest/60 focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-lowest border border-transparent focus:border-light-primary dark:focus:border-dark-primary font-body text-title-md text-light-on-surface dark:text-dark-on-surface focus:outline-none">
+          <span id="notepadStatusBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">บันทึกแล้ว</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="notepadCopyBtn" type="button" title="คัดลอกข้อความทั้งหมด" class="h-8 inline-flex items-center gap-1 px-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+            <span class="hidden sm:inline">คัดลอก</span>
+          </button>
+          <button id="notepadDownloadBtn" type="button" title="ดาวน์โหลดเป็นไฟล์ .txt" class="h-8 inline-flex items-center gap-1 px-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span class="hidden sm:inline">.txt</span>
+          </button>
+          <button id="notepadSaveBtn" type="button" title="บันทึก (Ctrl+S)" class="h-8 inline-flex items-center gap-1 px-3 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">save</span>
+            <span>บันทึก</span>
+          </button>
+          <button id="notepadCloseBtn" type="button" aria-label="ปิด Notepad" class="w-8 h-8 inline-flex items-center justify-center rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </header>
+      <textarea id="notepadTextarea" spellcheck="false" placeholder="พิมพ์บันทึกของคุณที่นี่... (กด Ctrl+S เพื่อบันทึกได้ทันที)" class="flex-1 min-h-0 w-full resize-none p-gutter-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-body text-[15px] leading-relaxed focus:outline-none"></textarea>
+      <footer class="shrink-0 flex items-center justify-between gap-gutter-md px-gutter-lg py-1.5 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span id="notepadStatsLabel">0 ตัวอักษร · 1 บรรทัด · 0 B</span>
+        <span class="hidden sm:inline">Ctrl+S เพื่อบันทึก · ซิงก์ขึ้น Supabase อัตโนมัติ</span>
+      </footer>
+    </div>
+  </dialog>
 
   <!-- Right-Click File & Folder Context Menu -->
   <div id="fileContextMenu" role="menu" class="hidden fixed z-50 min-w-[210px] py-1.5 rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-xl">
@@ -1624,6 +1663,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       async function downloadHubFile(file) {
         if (!file) return;
+        if (file.isNote || typeof file.content === 'string') {
+          const blob = new Blob([file.content || ''], { type: 'text/plain;charset=utf-8' });
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = file.name.endsWith('.txt') ? file.name : (file.name + '.txt');
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
+          return;
+        }
         if (!file.isMultipart) {
           const a = document.createElement('a');
           a.href = file.downloadUrl;
@@ -1676,6 +1727,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function buildExplorerIconSvg(filename) {
         const ext = getExtension(filename);
+        if (ext === '.txt' || ext === '.md' || ext === '.log') {
+          const label = ext === '.md' ? 'MD' : 'TXT';
+          return '<svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">' +
+            '<path d="M18 10h30l14 14v46H18z" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>' +
+            '<path d="M48 10v14h14" fill="#cbd5e1" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>' +
+            '<rect x="24" y="29" width="32" height="16" rx="3" fill="#0284c7"/>' +
+            '<text x="40" y="40.5" text-anchor="middle" font-family="Fira Code, monospace" font-size="10" font-weight="700" fill="#ffffff">' + label + '</text>' +
+            '<path d="M25 53h30M25 59h24M25 65h18" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/></svg>';
+        }
         if (ext === '.html' || ext === '.htm') {
           return '<svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">' +
             '<path d="M18 10h30l14 14v46H18z" fill="#f8fafc" stroke="#71717a" stroke-width="2" stroke-linejoin="round"/>' +
@@ -1934,9 +1994,207 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const bgContextMenu = document.getElementById('bgContextMenu');
       const bgCtxNewFolderBtn = document.getElementById('bgCtxNewFolderBtn');
+      const bgCtxNewNoteBtn = document.getElementById('bgCtxNewNoteBtn');
       const bgCtxUploadBtn = document.getElementById('bgCtxUploadBtn');
       const bgCtxRefreshBtn = document.getElementById('bgCtxRefreshBtn');
       const createFolderTopBtn = document.getElementById('createFolderTopBtn');
+
+      const notepadModal = document.getElementById('notepadModal');
+      const notepadTitleInput = document.getElementById('notepadTitleInput');
+      const notepadStatusBadge = document.getElementById('notepadStatusBadge');
+      const notepadCopyBtn = document.getElementById('notepadCopyBtn');
+      const notepadDownloadBtn = document.getElementById('notepadDownloadBtn');
+      const notepadSaveBtn = document.getElementById('notepadSaveBtn');
+      const notepadCloseBtn = document.getElementById('notepadCloseBtn');
+      const notepadTextarea = document.getElementById('notepadTextarea');
+      const notepadStatsLabel = document.getElementById('notepadStatsLabel');
+      let activeNoteFile = null;
+      let notepadDirty = false;
+
+      function updateNotepadStats() {
+        if (!notepadTextarea || !notepadStatsLabel) return;
+        const text = notepadTextarea.value || '';
+        const lines = text.length === 0 ? 1 : text.split('\n').length;
+        const bytes = new Blob([text]).size;
+        notepadStatsLabel.textContent = text.length.toLocaleString('th-TH') + ' ตัวอักษร · ' + lines.toLocaleString('th-TH') + ' บรรทัด · ' + formatBytes(bytes);
+      }
+
+      function setNotepadDirty(dirty) {
+        notepadDirty = Boolean(dirty);
+        if (!notepadStatusBadge) return;
+        if (notepadDirty) {
+          notepadStatusBadge.textContent = 'ยังไม่ได้บันทึก';
+          notepadStatusBadge.className = 'hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label bg-amber-500/15 text-amber-300 border border-amber-500/35 shrink-0';
+        } else {
+          notepadStatusBadge.textContent = 'บันทึกแล้ว';
+          notepadStatusBadge.className = 'hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0';
+        }
+      }
+
+      async function saveActiveNote(silent) {
+        if (!activeNoteFile || !notepadTextarea) return;
+        const text = notepadTextarea.value || '';
+        const rawTitle = (notepadTitleInput ? notepadTitleInput.value : activeNoteFile.name).trim().replace(/[\\/]/g, '');
+        if (rawTitle && rawTitle !== activeNoteFile.name) {
+          const finalName = rawTitle.includes('.') ? rawTitle : (rawTitle + '.txt');
+          activeNoteFile.name = finalName;
+          activeNoteFile.category = detectCategory(finalName);
+          renamedFiles[activeNoteFile.publicId] = finalName;
+          if (notepadTitleInput) notepadTitleInput.value = finalName;
+        }
+        activeNoteFile.isNote = true;
+        activeNoteFile.content = text;
+        activeNoteFile.size = new Blob([text]).size;
+        activeNoteFile.updatedAt = new Date().toISOString();
+
+        const cache = getLocalCache();
+        const exists = cache.some((it) => it.publicId === activeNoteFile.publicId);
+        const nextCache = exists
+          ? cache.map((it) => it.publicId === activeNoteFile.publicId ? Object.assign({}, it, activeNoteFile) : it)
+          : [Object.assign({}, activeNoteFile), ...cache];
+        localStorage.setItem(STORAGE_KEY_LOCAL_FILES, JSON.stringify(nextCache));
+
+        setNotepadDirty(false);
+        updateNotepadStats();
+        renderFileGrid();
+        updateInspector(activeNoteFile);
+        await saveRemoteVisibility();
+        if (!silent) showToast('บันทึก "' + activeNoteFile.name + '" เรียบร้อยแล้ว');
+      }
+
+      async function openNotepadModal(file) {
+        if (!file || !notepadModal) return;
+        activeNoteFile = file;
+        if (notepadTitleInput) notepadTitleInput.value = file.name;
+        if (notepadTextarea) notepadTextarea.value = typeof file.content === 'string' ? file.content : 'กำลังโหลดข้อความ...';
+        setNotepadDirty(false);
+        updateNotepadStats();
+        if (typeof notepadModal.showModal === 'function' && !notepadModal.open) {
+          notepadModal.showModal();
+        }
+        if (typeof file.content !== 'string' && file.downloadUrl) {
+          try {
+            const blob = await fetchFileAsBlob(file, 'text/plain;charset=utf-8');
+            const text = await blob.text();
+            file.content = text;
+            if (activeNoteFile === file && notepadTextarea) {
+              notepadTextarea.value = text;
+              updateNotepadStats();
+            }
+          } catch (err) {
+            if (activeNoteFile === file && notepadTextarea) {
+              notepadTextarea.value = '';
+              showToast('โหลดข้อความไม่สำเร็จ: ' + err.message);
+            }
+          }
+        }
+        setTimeout(() => {
+          if (notepadTextarea) notepadTextarea.focus();
+        }, 30);
+      }
+
+      async function closeNotepadModal() {
+        if (notepadDirty && activeNoteFile) {
+          await saveActiveNote(true);
+          showToast('บันทึก "' + activeNoteFile.name + '" อัตโนมัติแล้ว');
+        }
+        activeNoteFile = null;
+        if (notepadModal && typeof notepadModal.close === 'function' && notepadModal.open) {
+          notepadModal.close();
+        }
+      }
+
+      if (notepadTextarea) {
+        notepadTextarea.addEventListener('input', () => {
+          setNotepadDirty(true);
+          updateNotepadStats();
+        });
+        notepadTextarea.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+            e.preventDefault();
+            saveActiveNote(false);
+          }
+        });
+      }
+      if (notepadTitleInput) {
+        notepadTitleInput.addEventListener('input', () => setNotepadDirty(true));
+        notepadTitleInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            saveActiveNote(false);
+            if (notepadTextarea) notepadTextarea.focus();
+          }
+        });
+      }
+      if (notepadSaveBtn) notepadSaveBtn.addEventListener('click', () => saveActiveNote(false));
+      if (notepadCloseBtn) notepadCloseBtn.addEventListener('click', () => closeNotepadModal());
+      if (notepadCopyBtn) {
+        notepadCopyBtn.addEventListener('click', () => {
+          const text = notepadTextarea ? notepadTextarea.value : '';
+          if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+          showToast('คัดลอกข้อความทั้งหมดแล้ว');
+        });
+      }
+      if (notepadDownloadBtn) {
+        notepadDownloadBtn.addEventListener('click', () => {
+          if (!activeNoteFile) return;
+          const temp = Object.assign({}, activeNoteFile, {
+            name: (notepadTitleInput && notepadTitleInput.value.trim()) || activeNoteFile.name,
+            content: notepadTextarea ? notepadTextarea.value : '',
+            isNote: true,
+          });
+          downloadHubFile(temp);
+        });
+      }
+      if (notepadModal) {
+        notepadModal.addEventListener('cancel', (e) => {
+          e.preventDefault();
+          closeNotepadModal();
+        });
+      }
+
+      function createNewNoteInCurrentDir() {
+        const curFolder = normalizeFolderPath(currentFolderPath);
+        const existingNames = new Set(
+          files
+            .filter((f) => normalizeFolderPath(f.folderPath) === curFolder)
+            .map((f) => (f.name || '').toLowerCase())
+        );
+        let newName = 'บันทึกใหม่.txt';
+        let idx = 2;
+        while (existingNames.has(newName.toLowerCase())) {
+          newName = 'บันทึกใหม่ (' + idx + ').txt';
+          idx++;
+        }
+
+        const noteItem = {
+          cloudName: config.cloudName || DEFAULT_CONFIG.cloudName,
+          publicId: 'note-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          name: newName,
+          size: 0,
+          category: 'document',
+          note: 'Notepad',
+          folderPath: curFolder,
+          createdAt: new Date().toISOString(),
+          downloadUrl: '',
+          isNote: true,
+          content: '',
+        };
+
+        files.unshift(noteItem);
+        addToLocalCache(noteItem);
+        if (searchInput && searchInput.value.trim()) searchInput.value = '';
+        selectedFile = noteItem;
+        selectedIds.clear();
+        selectedIds.add(noteItem.publicId);
+        selectedFolderPath = '';
+        selectedFolderPaths.clear();
+        multiSelectActive = false;
+        renderFileGrid();
+        saveRemoteVisibility();
+        renameHubFile(noteItem);
+        showToast('สร้างไฟล์โน้ตแล้ว — ตั้งชื่อแล้วดับเบิลคลิกเพื่อเปิดพิมพ์ได้เลย');
+      }
 
       function closeBgContextMenu() {
         if (!bgContextMenu) return;
@@ -2299,12 +2557,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           for (let i = 0; i < folderFiles.length; i++) {
             const f = folderFiles[i];
             showToast('กำลังโหลดไฟล์ ' + (i + 1) + '/' + folderFiles.length + ': ' + f.name);
-            const res = await fetch(f.downloadUrl);
-            if (!res.ok) continue;
-            const buf = await res.arrayBuffer();
             const fPath = normalizeFolderPath(f.folderPath);
             const relSub = prefix && fPath.startsWith(prefix) ? fPath.slice(prefix.length) : '';
             const zipEntryPath = (relSub ? relSub + '/' : '') + f.name;
+            if (f.isNote || typeof f.content === 'string') {
+              zip.file(zipEntryPath, f.content || '');
+              continue;
+            }
+            const res = await fetch(f.downloadUrl);
+            if (!res.ok) continue;
+            const buf = await res.arrayBuffer();
             zip.file(zipEntryPath, buf);
           }
           const blob = await zip.generateAsync({ type: 'blob' });
@@ -2429,6 +2691,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function isPreviewableFile(file) {
         if (!file || !file.name) return false;
+        if (file.isNote || typeof file.content === 'string') return true;
         const ext = getExtension(file.name);
         return Boolean(PREVIEW_MIME_MAP[ext]);
       }
@@ -2460,6 +2723,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       async function openFilePreview(file) {
         if (!file || !previewModal) return;
         const ext = getExtension(file.name);
+        if (file.isNote || typeof file.content === 'string' || ext === '.txt') {
+          openNotepadModal(file);
+          return;
+        }
         const mime = PREVIEW_MIME_MAP[ext] || 'text/plain;charset=utf-8';
         currentPreviewFile = file;
         previewModalTitle.textContent = file.name;
@@ -2556,7 +2823,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const q = searchInput.value.trim().toLowerCase();
         const filteredAll = displayFiles.filter((f) => {
           const matchCat = activeCategory === 'all' || f.category === activeCategory;
-          const matchSearch = !q || f.name.toLowerCase().includes(q) || (f.note || '').toLowerCase().includes(q) || normalizeFolderPath(f.folderPath).toLowerCase().includes(q);
+          const matchSearch = !q || f.name.toLowerCase().includes(q) || (f.note || '').toLowerCase().includes(q) || (f.content || '').toLowerCase().includes(q) || normalizeFolderPath(f.folderPath).toLowerCase().includes(q);
           return matchCat && matchSearch;
         });
 
@@ -3880,7 +4147,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const list = isGroup ? getSelectedFilesList() : (target ? [target] : []);
         closeFileContextMenu();
         if (list.length === 0) return;
-        const urls = list.map((f) => f.downloadUrl).join('\n');
+        if (list.length === 1 && (list[0].isNote || !list[0].downloadUrl)) {
+          if (navigator.clipboard) navigator.clipboard.writeText(list[0].content || '').catch(() => {});
+          showToast('คัดลอกข้อความใน "' + list[0].name + '" แล้ว');
+          return;
+        }
+        const urls = list.map((f) => f.downloadUrl).filter(Boolean).join('\n');
         if (navigator.clipboard) navigator.clipboard.writeText(urls).catch(() => {});
         showToast(list.length === 1 ? 'คัดลอกลิงก์ ' + list[0].name + ' แล้ว' : 'คัดลอกลิงก์ทั้งหมด ' + list.length + ' รายการแล้ว');
       });
@@ -4021,6 +4293,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         bgCtxNewFolderBtn.addEventListener('click', () => {
           closeBgContextMenu();
           createNewFolderInCurrentDir();
+        });
+      }
+      if (bgCtxNewNoteBtn) {
+        bgCtxNewNoteBtn.addEventListener('click', () => {
+          closeBgContextMenu();
+          createNewNoteInCurrentDir();
         });
       }
       if (bgCtxUploadBtn) {
