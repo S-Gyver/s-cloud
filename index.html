@@ -2,6 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>sahai_cloud</title>
+  <link rel="icon" type="image/png" href="./logo.png">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -235,9 +236,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Left: Brand + Selection Count -->
           <div class="flex items-center gap-1.5 min-w-0">
             <div class="flex items-center gap-2 pl-1 pr-2 shrink-0">
-              <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-fuchsia-500 text-white shadow-[0_0_14px_rgba(56,189,248,0.45)] flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">cloud</span>
-              </div>
+              <img src="./logo.png" alt="sahai_cloud" class="w-8 h-8 rounded-xl object-cover shadow-md ring-1 ring-white/20 shrink-0 bg-white">
               <h1 class="font-headline text-title-md font-bold text-light-on-surface dark:text-sky-300 whitespace-nowrap" data-design-text-token="title-md">sahai_cloud</h1>
             </div>
 
