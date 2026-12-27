@@ -196,7 +196,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     #toast.toast-show { animation: scloudToastIn 180ms cubic-bezier(0.2, 0, 0, 1); }
   </style>
 </head>
-<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary/20 dark:selection:bg-dark-primary/20 min-h-screen flex flex-col">
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary/20 dark:selection:bg-dark-primary/20 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
 
   <!-- Hidden legacy controls kept in DOM for JS compatibility -->
   <div hidden class="hidden">
@@ -213,73 +213,74 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- Main Workspace: File Registry (Left) + File Inspector (Right) -->
-  <div class="flex-1 grid grid-cols-1 lg:grid-cols-[1fr_360px]">
+  <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[1fr_340px] lg:overflow-hidden">
 
-    <!-- Left Main Column: Browse & Download Registry -->
-    <main class="flex flex-col justify-between min-w-0">
-      <div>
-        <!-- Unified Top Pill Bar (Brand + Selection Actions + Search + Select All) -->
-        <div class="sticky top-0 z-30 px-gutter-lg lg:px-gutter-xl py-3 bg-light-surface/90 dark:bg-[#0b1120]/80 backdrop-blur-xl border-b border-light-outline-variant dark:border-white/10">
-          <span id="visibleCountLabel" hidden class="hidden">0 รายการ</span>
-          <!-- Underline Category Tabs (hidden) -->
-          <div id="filterPills" hidden class="hidden" role="tablist" aria-label="หมวดหมู่ไฟล์">
-            <button type="button" data-category="all" class="tab-btn"><span data-cat-count="all">0</span></button>
-            <button type="button" data-category="installer" class="tab-btn"><span data-cat-count="installer">0</span></button>
-            <button type="button" data-category="archive" class="tab-btn"><span data-cat-count="archive">0</span></button>
-            <button type="button" data-category="script" class="tab-btn"><span data-cat-count="script">0</span></button>
-            <button type="button" data-category="document" class="tab-btn"><span data-cat-count="document">0</span></button>
-            <button type="button" data-category="html" class="tab-btn"><span data-cat-count="html">0</span></button>
+    <!-- Left Main Column: Fixed Top Bar + Scrollable Folders/Files + Fixed Footer -->
+    <main class="flex flex-col min-w-0 lg:h-full lg:overflow-hidden">
+      <!-- Unified Top Pill Bar (Single-Row: Brand + Selection Count + Expandable Search + Select All) -->
+      <div class="shrink-0 px-gutter-lg lg:px-gutter-xl py-2.5 bg-light-surface/90 dark:bg-[#0b1120]/80 backdrop-blur-xl border-b border-light-outline-variant dark:border-white/10">
+        <span id="visibleCountLabel" hidden class="hidden">0 รายการ</span>
+        <!-- Underline Category Tabs (hidden) -->
+        <div id="filterPills" hidden class="hidden" role="tablist" aria-label="หมวดหมู่ไฟล์">
+          <button type="button" data-category="all" class="tab-btn"><span data-cat-count="all">0</span></button>
+          <button type="button" data-category="installer" class="tab-btn"><span data-cat-count="installer">0</span></button>
+          <button type="button" data-category="archive" class="tab-btn"><span data-cat-count="archive">0</span></button>
+          <button type="button" data-category="script" class="tab-btn"><span data-cat-count="script">0</span></button>
+          <button type="button" data-category="document" class="tab-btn"><span data-cat-count="document">0</span></button>
+          <button type="button" data-category="html" class="tab-btn"><span data-cat-count="html">0</span></button>
+        </div>
+
+        <!-- Unified Single-Row Pill Bar -->
+        <div id="multiSelectBar" class="flex px-2.5 py-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high/90 border border-light-outline-variant dark:border-white/10 shadow-sm items-center justify-between gap-2">
+          <!-- Left: Brand + Selection Count -->
+          <div class="flex items-center gap-1.5 min-w-0">
+            <div class="flex items-center gap-2 pl-1 pr-2 shrink-0">
+              <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-fuchsia-500 text-white shadow-[0_0_14px_rgba(56,189,248,0.45)] flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">cloud</span>
+              </div>
+              <h1 class="font-headline text-title-md font-bold text-light-on-surface dark:text-sky-300 whitespace-nowrap" data-design-text-token="title-md">sahai_cloud</h1>
+            </div>
+
+            <button id="msClearBtn" type="button" disabled title="ยกเลิกการเลือก (Esc)" aria-label="ยกเลิกการเลือก" class="w-7 h-7 inline-flex items-center justify-center rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-white/10 transition-all opacity-35 pointer-events-none shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+            <span id="msCountLabel" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap truncate">เลือกไว้ 0 รายการ</span>
+
+            <!-- Hidden multi-select buttons (kept in DOM for JS compatibility) -->
+            <div hidden class="hidden">
+              <button id="msDownloadBtn" type="button"></button>
+              <button id="msCopyLinksBtn" type="button"></button>
+              <button id="msShowBtn" type="button"></button>
+              <button id="msHideBtn" type="button"></button>
+              <button id="msCreateProfileBtn" type="button"></button>
+              <button id="msDeleteBtn" type="button"></button>
+            </div>
           </div>
 
-          <!-- Unified Pill Action Bar -->
-          <div id="multiSelectBar" class="flex px-2.5 py-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high/90 border border-light-outline-variant dark:border-white/10 shadow-sm flex-wrap items-center justify-between gap-2">
-            <!-- Left: Brand + Selection Count + Action Buttons -->
-            <div class="flex items-center gap-1.5 flex-wrap min-w-0">
-              <div class="flex items-center gap-2 pl-1 pr-2">
-                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-fuchsia-500 text-white shadow-[0_0_14px_rgba(56,189,248,0.45)] flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-[19px]" aria-hidden="true">cloud</span>
-                </div>
-                <h1 class="font-headline text-title-md font-bold text-light-on-surface dark:text-sky-300 whitespace-nowrap" data-design-text-token="title-md">sahai_cloud</h1>
-              </div>
-
-              <button id="msClearBtn" type="button" disabled title="ยกเลิกการเลือก (Esc)" aria-label="ยกเลิกการเลือก" class="w-7 h-7 inline-flex items-center justify-center rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-white/10 transition-all opacity-35 pointer-events-none">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          <!-- Right: Expandable Search Icon + Select All -->
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div id="searchWrap" class="flex items-center">
+              <button id="searchToggleBtn" type="button" title="ค้นหาไฟล์" aria-label="ค้นหาไฟล์" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-white hover:bg-light-surface-container-highest dark:hover:bg-white/10 transition-colors">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">search</span>
               </button>
-              <span id="msCountLabel" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">เลือกไว้ 0 รายการ</span>
-              <span class="hidden sm:inline-block w-px h-5 bg-light-outline-variant dark:bg-white/10 mx-1" aria-hidden="true"></span>
-              <div class="flex items-center gap-0.5 flex-wrap">
-                <button id="msDownloadBtn" type="button" disabled title="ดาวน์โหลดไฟล์ที่เลือกทั้งหมด" class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-white/10 transition-all opacity-35 pointer-events-none">
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
-                  <span class="hidden xl:inline font-label text-label-sm">ดาวน์โหลด</span>
-                </button>
-                <button id="msCopyLinksBtn" type="button" disabled title="คัดลอกลิงก์ไฟล์ที่เลือกทั้งหมด" class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-white/10 transition-all opacity-35 pointer-events-none">
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
-                  <span class="hidden xl:inline font-label text-label-sm">คัดลอกลิงก์</span>
-                </button>
-                <button id="msShowBtn" type="button" class="hidden"><span class="material-symbols-outlined">visibility</span></button>
-                <button id="msHideBtn" type="button" class="hidden"><span class="material-symbols-outlined">visibility_off</span></button>
-                <button id="msCreateProfileBtn" type="button" class="hidden"><span class="material-symbols-outlined">bolt</span></button>
-                <button id="msDeleteBtn" type="button" disabled title="ลบไฟล์ที่เลือกออกจากคลัง" class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-full text-light-error dark:text-dark-error hover:bg-light-error-container/60 dark:hover:bg-dark-error-container/50 transition-all opacity-35 pointer-events-none">
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
-                  <span class="hidden xl:inline font-label text-label-sm">ลบ</span>
+              <div id="searchInputBox" class="hidden relative items-center w-40 sm:w-56">
+                <span class="material-symbols-outlined text-[17px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-2.5 pointer-events-none" aria-hidden="true">search</span>
+                <input id="searchInput" type="search" placeholder="ค้นหา..." class="w-full h-8 pl-8 pr-7 rounded-full bg-light-surface-container-low dark:bg-[#0b1120]/90 border border-light-outline-variant dark:border-sky-400/40 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                <button id="searchCloseBtn" type="button" aria-label="ปิดค้นหา" class="absolute right-2 text-light-on-surface-variant dark:text-slate-400 hover:text-white">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>
                 </button>
               </div>
             </div>
-
-            <!-- Right: Inline Search + Select All -->
-            <div class="flex items-center gap-2 ml-auto">
-              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-36 sm:w-48 lg:w-52 relative flex items-center">
-                <span class="sr-only">ค้นหาชื่อไฟล์หรือคำอธิบาย</span>
-                <span class="material-symbols-outlined text-[17px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
-                <input id="searchInput" type="search" placeholder="ค้นหา..." class="w-full h-8 pl-8 pr-3 rounded-full bg-light-surface-container-low dark:bg-[#0b1120]/80 border border-light-outline-variant dark:border-white/15 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
-              </label>
-              <button id="msSelectAllBtn" type="button" title="เลือกทั้งหมดในหน้านี้ (Ctrl+A)" class="h-8 inline-flex items-center gap-1 px-2.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-white/10 transition-all shrink-0">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">select_all</span>
-                <span class="hidden sm:inline font-label text-label-sm">เลือกทั้งหมด</span>
-              </button>
-            </div>
+            <button id="msSelectAllBtn" type="button" title="เลือกทั้งหมดในหน้านี้ (Ctrl+A)" class="h-8 inline-flex items-center gap-1 px-2.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-white/10 transition-all shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">select_all</span>
+              <span class="hidden sm:inline font-label text-label-sm">เลือกทั้งหมด</span>
+            </button>
           </div>
         </div>
+      </div>
+
+      <!-- Scrollable Folders & Files Container -->
+      <div id="fileScrollArea" class="flex-1 min-h-0 overflow-y-auto">
 
         <!-- Admin Visibility Control Bar (shown only when logged in) -->
         <section id="adminVisibilityBar" class="hidden px-gutter-lg lg:px-gutter-xl py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex-wrap items-center justify-between gap-gutter-sm">
@@ -344,7 +345,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Quiet Registry Footer -->
-      <footer class="px-gutter-lg lg:px-gutter-xl py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <footer class="shrink-0 px-gutter-lg lg:px-gutter-xl py-2 border-t border-light-outline-variant dark:border-white/10 flex flex-wrap items-center justify-between gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
         <div class="flex flex-wrap items-center gap-gutter-md font-body text-body-sm">
           <span>คลังไฟล์ทั้งหมด: <strong id="statFiles" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">0 ไฟล์ · 0 B</strong></span>
           <span aria-hidden="true">·</span>
@@ -354,11 +355,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </footer>
     </main>
 
-    <!-- Right Column: Upload/Utility Actions + Selected File Inspector -->
-    <aside class="bg-light-surface-container-low dark:bg-[#0b1120]/70 backdrop-blur-xl border-t lg:border-t-0 lg:border-l border-light-outline-variant dark:border-white/10 p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-      <div class="flex flex-col gap-gutter-lg flex-1">
+    <!-- Right Column: Upload/Utility Actions + Selected File Inspector (fits viewport cleanly) -->
+    <aside class="bg-light-surface-container-low dark:bg-[#0b1120]/70 backdrop-blur-xl border-t lg:border-t-0 lg:border-l border-light-outline-variant dark:border-white/10 p-4 flex flex-col justify-between gap-3 lg:h-full lg:overflow-y-auto">
+      <div class="flex flex-col gap-3 flex-1 min-h-0">
         <!-- Top Right Action Bar (Upload + QR + Sync + Settings + Theme) -->
-        <div class="flex items-center justify-between gap-2 pb-gutter-md border-b border-light-outline-variant dark:border-white/10">
+        <div class="shrink-0 flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant dark:border-white/10">
           <button id="openUploadModalBtn" data-admin-only data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" aria-label="อัปโหลดไฟล์" class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 px-3 rounded-xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-bold hover:opacity-90 transition-opacity duration-state-change shrink-0">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
             <span class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">อัปโหลดไฟล์</span>
@@ -425,7 +426,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Primary Download & Copy Link Actions -->
-      <div id="inspActions" class="hidden flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div id="inspActions" class="hidden shrink-0 flex-col gap-2 pt-3 border-t border-light-outline-variant dark:border-white/10">
         <button id="inspToggleVisBtn" type="button" class="hidden w-full items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
           <span id="inspVisIcon" class="material-symbols-outlined text-title-md text-success" aria-hidden="true">visibility</span>
           <span id="inspVisLabel" class="font-label text-label-lg">เปิดให้คนทั่วไปเห็นอยู่</span>
@@ -3042,6 +3043,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         showToast('บันทึกการตั้งค่า Cloudinary แล้ว');
         syncFiles();
       });
+
+      const searchToggleBtn = document.getElementById('searchToggleBtn');
+      const searchInputBox = document.getElementById('searchInputBox');
+      const searchCloseBtn = document.getElementById('searchCloseBtn');
+      if (searchToggleBtn && searchInputBox) {
+        const openSearch = () => {
+          searchToggleBtn.classList.add('hidden');
+          searchInputBox.classList.remove('hidden');
+          searchInputBox.classList.add('flex');
+          setTimeout(() => searchInput.focus(), 20);
+        };
+        const closeSearch = (clearVal) => {
+          if (clearVal) {
+            searchInput.value = '';
+            renderFileGrid();
+          }
+          if (!searchInput.value.trim()) {
+            searchInputBox.classList.add('hidden');
+            searchInputBox.classList.remove('flex');
+            searchToggleBtn.classList.remove('hidden');
+          }
+        };
+        searchToggleBtn.addEventListener('click', openSearch);
+        if (searchCloseBtn) searchCloseBtn.addEventListener('click', () => closeSearch(true));
+        searchInput.addEventListener('blur', () => {
+          setTimeout(() => closeSearch(false), 120);
+        });
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeSearch(true);
+        });
+      }
 
       searchInput.addEventListener('input', renderFileGrid);
 
