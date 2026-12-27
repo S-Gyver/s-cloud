@@ -2941,7 +2941,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               '</button>' +
             '</div>' +
             '<div class="w-20 h-20 flex items-center justify-center shrink-0" aria-hidden="true">' + buildFolderIconSvg() + '</div>' +
-            '<span class="item-name-label font-body text-body-sm font-medium text-center text-light-on-surface dark:text-dark-on-surface leading-snug break-all line-clamp-2 w-full" title="' + escapeHtml(folder.name) + '">' + escapeHtml(folder.name) + '</span>' +
+            '<span class="item-name-label font-body text-body-sm font-medium text-center text-light-on-surface dark:text-dark-on-surface leading-snug break-words line-clamp-2 w-full" title="' + escapeHtml(folder.name) + '">' + escapeHtml(folder.name) + '</span>' +
             '<span class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">' + folder.files.length + ' ไฟล์ · ' + formatBytes(folder.totalBytes) + '</span>' +
             folderCheckBadge;
 
@@ -3058,7 +3058,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               '<span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>' +
             '</a>' +
             '<div class="w-20 h-20 flex items-center justify-center shrink-0" aria-hidden="true">' + buildExplorerIconSvg(file.name) + '</div>' +
-            '<span class="item-name-label font-body text-body-sm text-center text-light-on-surface dark:text-dark-on-surface leading-snug break-all line-clamp-2 w-full" title="' + escapeHtml(file.name) + '">' + escapeHtml(file.name) + '</span>' +
+            '<span class="item-name-label font-body text-body-sm text-center text-light-on-surface dark:text-dark-on-surface leading-snug break-words line-clamp-2 w-full" title="' + escapeHtml(file.name) + '">' + escapeHtml(file.name) + '</span>' +
             hiddenBadgeHtml +
             multiCheckBadgeHtml;
 
