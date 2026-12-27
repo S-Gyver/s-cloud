@@ -53,10 +53,10 @@ globalThis.tailwind.config = {
         'light-inverse-surface': '#18181B',
         'light-inverse-on-surface': '#FAFAFA',
         'light-inverse-primary': '#FAFAFA',
-        'dark-primary': '#FAFAFA',
-        'dark-on-primary': '#09090B',
-        'dark-primary-container': '#27272A',
-        'dark-on-primary-container': '#FAFAFA',
+        'dark-primary': '#38BDF8',
+        'dark-on-primary': '#0B1120',
+        'dark-primary-container': '#1E293B',
+        'dark-on-primary-container': '#F1F5F9',
         'dark-secondary': '#FBBF24',
         'dark-on-secondary': '#422006',
         'dark-secondary-container': '#422006',
@@ -69,30 +69,30 @@ globalThis.tailwind.config = {
         'dark-on-error': '#450A0A',
         'dark-error-container': '#7F1D1D',
         'dark-on-error-container': '#FECACA',
-        'dark-background': '#09090B',
-        'dark-on-background': '#FAFAFA',
-        'dark-surface': '#09090B',
-        'dark-surface-dim': '#09090B',
-        'dark-surface-bright': '#27272A',
-        'dark-surface-container-lowest': '#09090B',
-        'dark-surface-container-low': '#111113',
-        'dark-surface-container': '#18181B',
-        'dark-surface-container-high': '#222226',
-        'dark-surface-container-highest': '#27272A',
-        'dark-on-surface': '#FAFAFA',
-        'dark-surface-variant': '#27272A',
-        'dark-on-surface-variant': '#A1A1AA',
-        'dark-outline': '#71717A',
-        'dark-outline-variant': '#27272A',
-        'dark-inverse-surface': '#FAFAFA',
-        'dark-inverse-on-surface': '#09090B',
-        'dark-inverse-primary': '#18181B',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0B1120',
+        'dark-surface-container-low': '#0F172A',
+        'dark-surface-container': '#131C31',
+        'dark-surface-container-high': '#1A2540',
+        'dark-surface-container-highest': '#1E293B',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E293B',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0B1120',
+        'dark-inverse-primary': '#0F172A',
       },
       borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '6px',
-        'md': '8px',
-        'lg': '12px',
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
         'full': '9999px',
       },
       spacing: {
@@ -105,10 +105,10 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'headline': ['"Prompt"', 'sans-serif'],
-        'title': ['"Prompt"', 'sans-serif'],
-        'body': ['"Sarabun"', 'sans-serif'],
-        'label': ['"Prompt"', 'sans-serif'],
+        'headline': ['"Mali"', '"IBM Plex Sans Thai"', 'sans-serif'],
+        'title': ['"Mali"', '"IBM Plex Sans Thai"', 'sans-serif'],
+        'body': ['"Mali"', '"IBM Plex Sans Thai"', 'sans-serif'],
+        'label': ['"Mali"', '"IBM Plex Sans Thai"', 'sans-serif'],
         'mono': ['"Fira Code"', 'monospace'],
       },
       fontSize: {
@@ -142,9 +142,36 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=Prompt:wght@500;600&amp;family=Sarabun:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=Mali:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+    html, body, button, input, select, textarea {
+      font-family: 'Mali', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    input[type="password"] {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .font-mono, code, pre {
+      font-family: 'Fira Code', monospace !important;
+    }
+    html.dark body {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(ellipse 65% 50% at 12% 8%, rgba(139, 92, 246, 0.18), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 88% 12%, rgba(56, 189, 248, 0.15), transparent 60%),
+        radial-gradient(ellipse 50% 45% at 50% 95%, rgba(16, 185, 129, 0.10), transparent 65%);
+      background-attachment: fixed;
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(52, 211, 153, 0.35) transparent;
+    }
+    *::-webkit-scrollbar { width: 6px; height: 6px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+    *::-webkit-scrollbar-thumb:hover { background: rgba(52, 211, 153, 0.65); }
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
       width: 1em;
@@ -172,15 +199,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary/20 dark:selection:bg-dark-primary/20 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
   <!-- Top Navigation & Utility Bar -->
-  <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+  <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-[#0b1120]/75 backdrop-blur-xl border-b border-light-outline-variant dark:border-white/10">
     <div class="px-gutter-lg lg:px-gutter-xl h-14 flex items-center justify-between gap-gutter-md">
       <!-- Brand & Live Service Status -->
       <div class="flex items-center gap-gutter-md min-w-0">
-        <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">deployed_code</span>
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-fuchsia-500 text-white shadow-[0_0_16px_rgba(56,189,248,0.45)] flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cloud</span>
         </div>
-        <div class="flex items-baseline gap-gutter-sm min-w-0">
-          <h1 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="title-md">sahai_cloud</h1>
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <h1 class="font-headline text-title-md font-bold text-light-on-surface dark:text-sky-300 whitespace-nowrap" data-design-text-token="title-md">sahai_cloud</h1>
           <span class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm"></span>
         </div>
 
