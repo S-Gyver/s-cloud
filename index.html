@@ -348,10 +348,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <footer class="shrink-0 px-gutter-lg lg:px-gutter-xl py-2 border-t border-light-outline-variant dark:border-white/10 flex flex-wrap items-center justify-between gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
         <div class="flex flex-wrap items-center gap-gutter-md font-body text-body-sm">
           <span>คลังไฟล์ทั้งหมด: <strong id="statFiles" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">0 ไฟล์ · 0 B</strong></span>
-          <span aria-hidden="true">·</span>
-          <span>Sync Tag: <code id="statTag" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">installer-hub</code></span>
+          <code id="statTag" hidden class="hidden">installer-hub</code>
         </div>
-        <span class="font-body text-body-sm" data-design-text-token="body-sm">ส่งตรงผ่าน Cloudinary CDN</span>
       </footer>
     </main>
 
