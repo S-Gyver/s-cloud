@@ -1957,6 +1957,126 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         bgContextMenu.style.top = Math.max(8, top) + 'px';
       }
 
+      let internalDragPayload = null;
+
+      function canDropIntoFolder(payload, destFolderPath) {
+        if (!payload) return false;
+        const dest = normalizeFolderPath(destFolderPath);
+        const fIds = Array.isArray(payload.fileIds) ? payload.fileIds : [];
+        const fPaths = Array.isArray(payload.folderPaths) ? payload.folderPaths : [];
+        if (fIds.length === 0 && fPaths.length === 0) return false;
+        for (const fp of fPaths) {
+          const norm = normalizeFolderPath(fp);
+          if (!norm) continue;
+          if (norm === dest || dest.startsWith(norm + '/')) return false;
+        }
+        return true;
+      }
+
+      async function moveItemsToFolder(payload, destFolderPath) {
+        if (!canDropIntoFolder(payload, destFolderPath)) return;
+        const dest = normalizeFolderPath(destFolderPath);
+        const fIdSet = new Set(Array.isArray(payload.fileIds) ? payload.fileIds : []);
+        const fPaths = (Array.isArray(payload.folderPaths) ? payload.folderPaths : [])
+          .map((p) => normalizeFolderPath(p))
+          .filter(Boolean);
+
+        const cacheMap = new Map(getLocalCache().map((it) => [it.publicId, it]));
+        let movedCount = 0;
+
+        // 1. Move individual files
+        files.forEach((f) => {
+          if (!fIdSet.has(f.publicId)) return;
+          if (normalizeFolderPath(f.folderPath) === dest) return;
+          renamedFolders[f.publicId] = dest;
+          f.folderPath = dest;
+          if (cacheMap.has(f.publicId)) {
+            cacheMap.set(f.publicId, Object.assign({}, cacheMap.get(f.publicId), { folderPath: dest }));
+          }
+          movedCount++;
+        });
+
+        // 2. Move folders (and all nested files & custom subfolders inside them)
+        fPaths.forEach((srcFull) => {
+          const parentOfSrc = srcFull.includes('/') ? srcFull.slice(0, srcFull.lastIndexOf('/')) : '';
+          if (parentOfSrc === dest) return;
+          const folderName = srcFull.split('/').pop();
+          const newFull = combineFolderPath(dest, folderName);
+          const srcPrefix = srcFull + '/';
+
+          let hadFiles = false;
+          files.forEach((f) => {
+            const curPath = normalizeFolderPath(f.folderPath);
+            if (curPath === srcFull || curPath.startsWith(srcPrefix)) {
+              hadFiles = true;
+              const updatedPath = curPath === srcFull
+                ? newFull
+                : newFull + '/' + curPath.slice(srcPrefix.length);
+              renamedFolders[f.publicId] = updatedPath;
+              f.folderPath = updatedPath;
+              if (cacheMap.has(f.publicId)) {
+                cacheMap.set(f.publicId, Object.assign({}, cacheMap.get(f.publicId), { folderPath: updatedPath }));
+              }
+            }
+          });
+
+          const nextCustom = new Set();
+          customFolders.forEach((rawFp) => {
+            const norm = normalizeFolderPath(rawFp);
+            if (norm === srcFull) nextCustom.add(newFull);
+            else if (norm.startsWith(srcPrefix)) nextCustom.add(newFull + '/' + norm.slice(srcPrefix.length));
+            else if (norm) nextCustom.add(norm);
+          });
+          if (!hadFiles) nextCustom.add(newFull);
+          customFolders = nextCustom;
+          movedCount++;
+        });
+
+        if (movedCount === 0) return;
+
+        localStorage.setItem(STORAGE_KEY_LOCAL_FILES, JSON.stringify(Array.from(cacheMap.values())));
+        selectedIds.clear();
+        selectedFolderPaths.clear();
+        selectedFolderPath = '';
+        multiSelectActive = false;
+        renderFileGrid();
+        await saveRemoteVisibility();
+        const destLabel = dest ? ('โฟลเดอร์ "' + dest.split('/').pop() + '"') : 'หน้าหลัก';
+        showToast('ย้าย ' + movedCount + ' รายการเข้า' + destLabel + ' เรียบร้อยแล้ว');
+      }
+
+      function attachFolderDropHandlers(el, getDestPath) {
+        if (!el) return;
+        const setHighlight = (on) => {
+          el.classList.toggle('ring-2', on);
+          el.classList.toggle('ring-sky-400', on);
+          el.classList.toggle('bg-sky-500/20', on);
+          el.classList.toggle('scale-[1.03]', on);
+        };
+        el.addEventListener('dragover', (e) => {
+          const dest = typeof getDestPath === 'function' ? getDestPath() : getDestPath;
+          if (!internalDragPayload || !canDropIntoFolder(internalDragPayload, dest)) return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          setHighlight(true);
+        });
+        el.addEventListener('dragleave', (e) => {
+          if (el.contains(e.relatedTarget)) return;
+          setHighlight(false);
+        });
+        el.addEventListener('drop', (e) => {
+          setHighlight(false);
+          const dest = typeof getDestPath === 'function' ? getDestPath() : getDestPath;
+          if (!internalDragPayload || !canDropIntoFolder(internalDragPayload, dest)) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const payload = internalDragPayload;
+          internalDragPayload = null;
+          moveItemsToFolder(payload, dest);
+        });
+      }
+
       function createNewFolderInCurrentDir() {
         const curFolder = normalizeFolderPath(currentFolderPath);
         const existingNames = new Set(lastChildFolders.map((f) => f.name.toLowerCase()));
@@ -2224,6 +2344,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           multiSelectActive = false;
           renderFileGrid();
         });
+        attachFolderDropHandlers(rootBtn, '');
         folderBreadcrumbs.appendChild(rootBtn);
 
         const parts = clean.split('/');
@@ -2250,6 +2371,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               multiSelectActive = false;
               renderFileGrid();
             });
+            attachFolderDropHandlers(btn, targetPath);
           }
           folderBreadcrumbs.appendChild(btn);
         });
@@ -2263,6 +2385,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           selectedIds.clear();
           multiSelectActive = false;
           renderFileGrid();
+        });
+        attachFolderDropHandlers(folderUpBtn, () => {
+          const parts = normalizeFolderPath(currentFolderPath).split('/').filter(Boolean);
+          parts.pop();
+          return parts.join('/');
         });
       }
 
@@ -2567,6 +2694,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             openFolderContextMenu(e, folder);
           });
           card.dataset.folderPath = folder.fullPath;
+          card.draggable = true;
+          card.addEventListener('dragstart', (e) => {
+            if (e.target.closest('input, textarea, button')) {
+              e.preventDefault();
+              return;
+            }
+            const inMulti = selectedFolderPaths.has(folder.fullPath);
+            internalDragPayload = inMulti
+              ? { fileIds: Array.from(selectedIds), folderPaths: Array.from(selectedFolderPaths) }
+              : { fileIds: [], folderPaths: [folder.fullPath] };
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('application/x-sahai-move', JSON.stringify(internalDragPayload));
+            }
+            card.classList.add('opacity-50');
+          });
+          card.addEventListener('dragend', () => {
+            card.classList.remove('opacity-50');
+            internalDragPayload = null;
+          });
+          attachFolderDropHandlers(card, folder.fullPath);
           card.addEventListener('click', (e) => {
             if (e.ctrlKey || e.metaKey) {
               if (selectedFolderPaths.has(folder.fullPath)) selectedFolderPaths.delete(folder.fullPath);
@@ -2721,6 +2869,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           });
           article.addEventListener('contextmenu', (e) => {
             openFileContextMenu(e, file, idx);
+          });
+          article.draggable = true;
+          article.addEventListener('dragstart', (e) => {
+            if (e.target.closest('input, textarea, button')) {
+              e.preventDefault();
+              return;
+            }
+            const inMulti = (multiSelectActive || selectedIds.size >= 2 || selectedFolderPaths.size > 0) && selectedIds.has(file.publicId);
+            internalDragPayload = inMulti
+              ? { fileIds: Array.from(selectedIds), folderPaths: Array.from(selectedFolderPaths) }
+              : { fileIds: [file.publicId], folderPaths: [] };
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('application/x-sahai-move', JSON.stringify(internalDragPayload));
+            }
+            article.classList.add('opacity-50');
+          });
+          article.addEventListener('dragend', () => {
+            article.classList.remove('opacity-50');
+            internalDragPayload = null;
           });
           fileListEl.appendChild(article);
         });
@@ -3125,6 +3293,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       let globalDropDepth = 0;
       const isFileDrag = (e) => {
+        if (internalDragPayload) return false;
         const types = e.dataTransfer && e.dataTransfer.types;
         return types ? Array.from(types).includes('Files') : false;
       };
