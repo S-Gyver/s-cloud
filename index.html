@@ -256,8 +256,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <!-- Right: Expandable Search Icon + Select All -->
+          <!-- Right: Create Folder + Expandable Search Icon + Select All -->
           <div class="flex items-center gap-1.5 shrink-0">
+            <button id="createFolderTopBtn" type="button" title="สร้างโฟลเดอร์ใหม่" aria-label="สร้างโฟลเดอร์ใหม่" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-amber-400 hover:bg-light-surface-container-highest dark:hover:bg-white/10 transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">create_new_folder</span>
+            </button>
             <div id="searchWrap" class="flex items-center">
               <button id="searchToggleBtn" type="button" title="ค้นหาไฟล์" aria-label="ค้นหาไฟล์" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-white hover:bg-light-surface-container-highest dark:hover:bg-white/10 transition-colors">
                 <span class="material-symbols-outlined text-[19px]" aria-hidden="true">search</span>
@@ -862,6 +865,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </dialog>
 
+  <!-- Right-Click Empty Space Context Menu -->
+  <div id="bgContextMenu" role="menu" class="hidden fixed z-50 min-w-[200px] py-1.5 rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-xl">
+    <button id="bgCtxNewFolderBtn" type="button" role="menuitem" class="w-full px-gutter-md py-2 flex items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+      <span class="material-symbols-outlined text-[18px] text-amber-400" aria-hidden="true">create_new_folder</span>
+      <span>สร้างโฟลเดอร์ใหม่</span>
+    </button>
+    <button id="bgCtxUploadBtn" type="button" role="menuitem" class="w-full px-gutter-md py-2 flex items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+      <span class="material-symbols-outlined text-[18px] text-sky-400" aria-hidden="true">upload_file</span>
+      <span>อัปโหลดไฟล์เข้าหน้านี้</span>
+    </button>
+    <div class="my-1 border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+    <button id="bgCtxRefreshBtn" type="button" role="menuitem" class="w-full px-gutter-md py-2 flex items-center gap-gutter-sm text-left font-body text-body-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+      <span>รีเฟรชรายการ</span>
+    </button>
+  </div>
+
   <!-- Right-Click File & Folder Context Menu -->
   <div id="fileContextMenu" role="menu" class="hidden fixed z-50 min-w-[210px] py-1.5 rounded-lg bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-xl">
     <div id="ctxHeaderLabel" class="px-gutter-md py-1 font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate max-w-[240px] border-b border-light-outline-variant dark:border-dark-outline-variant mb-1"></div>
@@ -1115,8 +1135,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let renamedFiles = {};
       let renamedFolders = {};
       let remoteCatalogFiles = [];
+      let customFolders = new Set();
 
-      // Load cached visibility, deleted & rename maps immediately for snappy first paint
+      // Load cached visibility, deleted, custom folders & rename maps immediately for snappy first paint
+      try {
+        const cachedCf = JSON.parse(localStorage.getItem('scloud_custom_folders_v1') || '[]');
+        if (Array.isArray(cachedCf)) customFolders = new Set(cachedCf.map((p) => String(p || '').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '')).filter(Boolean));
+      } catch {}
       try {
         const cachedRen = JSON.parse(localStorage.getItem('scloud_renames_v1') || 'null');
         if (cachedRen && typeof cachedRen === 'object') {
@@ -1350,6 +1375,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (Array.isArray(val.catalogFiles)) {
               remoteCatalogFiles = val.catalogFiles;
             }
+            if (Array.isArray(val.customFolders)) {
+              customFolders = new Set(val.customFolders.map((p) => normalizeFolderPath(p)).filter(Boolean));
+              localStorage.setItem('scloud_custom_folders_v1', JSON.stringify(Array.from(customFolders)));
+            }
             localStorage.setItem('scloud_renames_v1', JSON.stringify({ files: renamedFiles, folders: renamedFolders }));
             if (Array.isArray(val.autoProfiles) && typeof applyRemoteGitProfiles === 'function') {
               applyRemoteGitProfiles(val.autoProfiles);
@@ -1367,6 +1396,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         localStorage.setItem(STORAGE_KEY_VIS, JSON.stringify(arr));
         localStorage.setItem(STORAGE_KEY_DELETED, JSON.stringify(delArr));
         localStorage.setItem('scloud_renames_v1', JSON.stringify({ files: renamedFiles, folders: renamedFolders }));
+        localStorage.setItem('scloud_custom_folders_v1', JSON.stringify(Array.from(customFolders)));
         if (!currentUser) return;
         if (visSyncStatus) visSyncStatus.textContent = 'กำลังบันทึก...';
         try {
@@ -1389,6 +1419,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               deletedPublicIds: delArr,
               renamedFiles,
               renamedFolders,
+              customFolders: Array.from(customFolders),
               catalogFiles: remoteCatalogFiles,
               autoProfiles: typeof getCurrentGitProfiles === 'function' ? getCurrentGitProfiles() : [],
             },
@@ -1854,6 +1885,120 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         showToast(list.length === 1 ? 'ลบ "' + list[0].name + '" ออกจากคลังแล้ว' : 'ลบ ' + list.length + ' ไฟล์ออกจากคลังแล้ว');
       }
 
+      async function deleteHubFolder(folder) {
+        if (!folder) return;
+        const fList = Array.isArray(folder.files) ? folder.files : [];
+        const msg = fList.length > 0
+          ? 'ต้องการลบโฟลเดอร์ "' + folder.name + '" พร้อมไฟล์ข้างในทั้งหมด ' + fList.length + ' รายการ ออกจากคลัง sahai_cloud ใช่หรือไม่?'
+          : 'ต้องการลบโฟลเดอร์ว่าง "' + folder.name + '" ออกจากคลัง sahai_cloud ใช่หรือไม่?';
+        const confirmed = await showConfirmModal({
+          title: 'ลบโฟลเดอร์ "' + folder.name + '"',
+          message: msg,
+          confirmText: 'ลบเลย',
+          cancelText: 'ยกเลิก',
+          danger: true,
+          icon: 'delete_forever',
+        });
+        if (!confirmed) return;
+
+        const targetFull = normalizeFolderPath(folder.fullPath);
+        const targetPrefix = targetFull + '/';
+        Array.from(customFolders).forEach((p) => {
+          const norm = normalizeFolderPath(p);
+          if (norm === targetFull || norm.startsWith(targetPrefix)) {
+            customFolders.delete(p);
+          }
+        });
+
+        if (fList.length > 0) {
+          const ids = fList.map((f) => f.publicId);
+          ids.forEach((id) => {
+            deletedPublicIds.add(id);
+            hiddenPublicIds.delete(id);
+            selectedIds.delete(id);
+          });
+          removeFromLocalCache(ids);
+          files = files.filter((f) => !deletedPublicIds.has(f.publicId));
+          if (selectedFile && deletedPublicIds.has(selectedFile.publicId)) {
+            selectedFile = null;
+          }
+        }
+
+        if (selectedFolderPath === targetFull) selectedFolderPath = '';
+        selectedFolderPaths.delete(targetFull);
+        if (selectedIds.size === 0 && selectedFolderPaths.size === 0) multiSelectActive = false;
+        renderFileGrid();
+        await saveRemoteVisibility();
+        showToast('ลบโฟลเดอร์ "' + folder.name + '" เรียบร้อยแล้ว');
+      }
+
+      const bgContextMenu = document.getElementById('bgContextMenu');
+      const bgCtxNewFolderBtn = document.getElementById('bgCtxNewFolderBtn');
+      const bgCtxUploadBtn = document.getElementById('bgCtxUploadBtn');
+      const bgCtxRefreshBtn = document.getElementById('bgCtxRefreshBtn');
+      const createFolderTopBtn = document.getElementById('createFolderTopBtn');
+
+      function closeBgContextMenu() {
+        if (!bgContextMenu) return;
+        bgContextMenu.classList.add('hidden');
+      }
+
+      function openBgContextMenu(e) {
+        if (!bgContextMenu) return;
+        e.preventDefault();
+        e.stopPropagation();
+        closeFileContextMenu();
+        bgContextMenu.classList.remove('hidden');
+        const menuW = bgContextMenu.offsetWidth || 210;
+        const menuH = bgContextMenu.offsetHeight || 140;
+        const left = Math.min(e.clientX, window.innerWidth - menuW - 8);
+        const top = Math.min(e.clientY, window.innerHeight - menuH - 8);
+        bgContextMenu.style.left = Math.max(8, left) + 'px';
+        bgContextMenu.style.top = Math.max(8, top) + 'px';
+      }
+
+      function createNewFolderInCurrentDir() {
+        const curFolder = normalizeFolderPath(currentFolderPath);
+        const existingNames = new Set(lastChildFolders.map((f) => f.name.toLowerCase()));
+        const prefix = curFolder ? curFolder + '/' : '';
+        customFolders.forEach((rawFp) => {
+          const cf = normalizeFolderPath(rawFp);
+          if (!cf || cf === curFolder) return;
+          if (!curFolder) {
+            const first = cf.split('/')[0];
+            if (first) existingNames.add(first.toLowerCase());
+          } else if (cf.startsWith(prefix)) {
+            const first = cf.slice(prefix.length).split('/')[0];
+            if (first) existingNames.add(first.toLowerCase());
+          }
+        });
+
+        let baseName = 'โฟลเดอร์ใหม่';
+        let newName = baseName;
+        let idx = 2;
+        while (existingNames.has(newName.toLowerCase())) {
+          newName = baseName + ' (' + idx + ')';
+          idx++;
+        }
+
+        const newFull = combineFolderPath(curFolder, newName);
+        customFolders.add(newFull);
+        if (searchInput && searchInput.value.trim()) {
+          searchInput.value = '';
+        }
+        selectedFolderPath = newFull;
+        selectedFolderPaths.clear();
+        selectedIds.clear();
+        multiSelectActive = false;
+        renderFileGrid();
+        saveRemoteVisibility();
+
+        const createdFolder = lastChildFolders.find((f) => f.fullPath === newFull);
+        if (createdFolder) {
+          renameHubFolder(createdFolder);
+        }
+      }
+
       function closeFileContextMenu() {
         if (!fileContextMenu) return;
         fileContextMenu.classList.add('hidden');
@@ -1875,6 +2020,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function openFolderContextMenu(e, folder) {
         e.preventDefault();
         e.stopPropagation();
+        closeBgContextMenu();
         ctxTargetFile = null;
         ctxTargetFolder = folder;
         ctxTargetIndex = -1;
@@ -1915,6 +2061,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function openFileContextMenu(e, file, idx) {
         e.preventDefault();
         e.stopPropagation();
+        closeBgContextMenu();
         ctxTargetFile = file;
         ctxTargetFolder = null;
         ctxTargetIndex = idx;
@@ -2017,7 +2164,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       async function downloadFolderAsZip(folderName, folderFiles, folderFullPath) {
-        if (!folderFiles || !folderFiles.length) return;
+        if (!folderFiles || !folderFiles.length) {
+          showToast('โฟลเดอร์ "' + folderName + '" ยังไม่มีไฟล์ให้ดาวน์โหลด');
+          return;
+        }
         if (typeof window.JSZip === 'undefined') {
           showToast('โหลดตัวบีบอัด ZIP ไม่สำเร็จ กรุณารีเฟรชหน้า');
           return;
@@ -2317,6 +2467,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               }
             }
           });
+          customFolders.forEach((rawFp) => {
+            const cf = normalizeFolderPath(rawFp);
+            if (!cf || cf === curFolder) return;
+            if (!curFolder) {
+              const childName = cf.split('/')[0];
+              if (childName && !childFoldersMap.has(childName)) {
+                childFoldersMap.set(childName, { name: childName, fullPath: childName, files: [], totalBytes: 0 });
+              }
+            } else if (cf.startsWith(prefix)) {
+              const rest = cf.slice(prefix.length);
+              const childName = rest.split('/')[0];
+              if (childName && !childFoldersMap.has(childName)) {
+                const fullPath = curFolder + '/' + childName;
+                childFoldersMap.set(childName, { name: childName, fullPath, files: [], totalBytes: 0 });
+              }
+            }
+          });
         }
 
         const childFolders = Array.from(childFoldersMap.values()).sort((a, b) => a.name.localeCompare(b.name, 'th'));
@@ -2330,12 +2497,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           fileListEl.classList.add('hidden');
           emptyState.classList.remove('hidden');
           emptyState.classList.add('flex');
-          emptyTitle.textContent = displayFiles.length === 0
-            ? 'ยังไม่มีไฟล์ในคลัง'
-            : (curFolder ? 'โฟลเดอร์นี้ไม่มีไฟล์ในหมวดที่เลือก' : 'ไม่พบไฟล์ที่ตรงกับเงื่อนไข');
-          emptyDesc.textContent = displayFiles.length === 0
-            ? 'ลากไฟล์หรือทั้งโฟลเดอร์มาวางบนหน้านี้ได้เลย หรือกดปุ่ม "อัปโหลดไฟล์" ด้านบน'
-            : 'ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่ "ทั้งหมด"';
+          emptyTitle.textContent = curFolder
+            ? 'โฟลเดอร์นี้ยังว่างอยู่'
+            : (displayFiles.length === 0 ? 'ยังไม่มีไฟล์ในคลัง' : 'ไม่พบไฟล์ที่ตรงกับเงื่อนไข');
+          emptyDesc.textContent = curFolder
+            ? 'ลากไฟล์มาวางในโฟลเดอร์นี้ หรือคลิกขวาที่ว่างเพื่อสร้างโฟลเดอร์ย่อยได้เลย'
+            : (displayFiles.length === 0
+              ? 'ลากไฟล์หรือทั้งโฟลเดอร์มาวางบนหน้านี้ได้เลย หรือคลิกขวาที่ว่างเพื่อสร้างโฟลเดอร์ใหม่'
+              : 'ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่ "ทั้งหมด"');
           updateInspector(null);
           updateMultiSelectBar();
           return;
@@ -2392,7 +2561,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           });
           card.querySelector('.folder-del-btn').addEventListener('click', (e) => {
             e.stopPropagation();
-            deleteHubFiles(folder.files, folder.name);
+            deleteHubFolder(folder);
           });
           card.addEventListener('contextmenu', (e) => {
             openFolderContextMenu(e, folder);
@@ -3294,7 +3463,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       msDeleteBtn.addEventListener('click', () => {
-        deleteHubFiles(getSelectedFilesList());
+        const selectedFiles = getSelectedFilesList();
+        const selectedEmptyFolders = lastChildFolders.filter((f) =>
+          (selectedFolderPaths.has(f.fullPath) || selectedFolderPath === f.fullPath) && f.files.length === 0
+        );
+        if (selectedFiles.length === 0 && selectedEmptyFolders.length === 1) {
+          deleteHubFolder(selectedEmptyFolders[0]);
+          return;
+        }
+        if (selectedEmptyFolders.length > 0 && selectedFiles.length === 0) {
+          showConfirmModal({
+            title: 'ยืนยันการลบโฟลเดอร์',
+            message: 'ต้องการลบโฟลเดอร์ว่างที่เลือกทั้ง ' + selectedEmptyFolders.length + ' รายการออกจากคลังใช่หรือไม่?',
+            confirmText: 'ลบเลย',
+            cancelText: 'ยกเลิก',
+            danger: true,
+            icon: 'delete_forever',
+          }).then(async (ok) => {
+            if (!ok) return;
+            selectedEmptyFolders.forEach((folder) => {
+              const targetFull = normalizeFolderPath(folder.fullPath);
+              const targetPrefix = targetFull + '/';
+              Array.from(customFolders).forEach((p) => {
+                const norm = normalizeFolderPath(p);
+                if (norm === targetFull || norm.startsWith(targetPrefix)) customFolders.delete(p);
+              });
+              selectedFolderPaths.delete(targetFull);
+              if (selectedFolderPath === targetFull) selectedFolderPath = '';
+            });
+            multiSelectActive = false;
+            renderFileGrid();
+            await saveRemoteVisibility();
+            showToast('ลบ ' + selectedEmptyFolders.length + ' โฟลเดอร์ออกจากคลังแล้ว');
+          });
+          return;
+        }
+        deleteHubFiles(selectedFiles);
       });
 
       function startInlineRename(cardEl, currentName, isFile, onCommit) {
@@ -3367,7 +3571,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       async function commitRenameHubFolder(folder, rawInput) {
-        if (!folder || !folder.files || !folder.files.length) return;
+        if (!folder) return;
         const cleanNew = String(rawInput || '').trim().replace(/[\\/]/g, '');
         if (!cleanNew || cleanNew === folder.name) return;
 
@@ -3377,8 +3581,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const newFull = combineFolderPath(parentParts.join('/'), cleanNew);
         const oldPrefix = oldFull + '/';
 
+        const nextCustom = new Set();
+        customFolders.forEach((rawFp) => {
+          const norm = normalizeFolderPath(rawFp);
+          if (norm === oldFull) nextCustom.add(newFull);
+          else if (norm.startsWith(oldPrefix)) nextCustom.add(newFull + '/' + norm.slice(oldPrefix.length));
+          else if (norm) nextCustom.add(norm);
+        });
+        if (!folder.files || folder.files.length === 0) {
+          nextCustom.add(newFull);
+        }
+        customFolders = nextCustom;
+
         const cacheMap = new Map(getLocalCache().map((it) => [it.publicId, it]));
-        folder.files.forEach((f) => {
+        (folder.files || []).forEach((f) => {
           const curPath = normalizeFolderPath(f.folderPath);
           const updatedPath = curPath === oldFull
             ? newFull
@@ -3511,9 +3727,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const folder = ctxTargetFolder;
         const target = ctxTargetFile;
         const isGroup = target && (multiSelectActive || selectedIds.size >= 2) && selectedIds.has(target.publicId);
-        const list = folder ? folder.files : (isGroup ? getSelectedFilesList() : (target ? [target] : []));
+        const list = isGroup ? getSelectedFilesList() : (target ? [target] : []);
         closeFileContextMenu();
-        deleteHubFiles(list, folder ? folder.name : '');
+        if (folder) {
+          deleteHubFolder(folder);
+          return;
+        }
+        deleteHubFiles(list, '');
       });
 
       // Rubber-band / Marquee Drag-Select (like Windows Explorer & Google Drive)
@@ -3535,6 +3755,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
 
       if (mainWorkspaceEl) {
+        mainWorkspaceEl.addEventListener('contextmenu', (e) => {
+          if (e.target.closest('.file-row, .folder-row, button, a, input, textarea, select, #folderBreadcrumbBar, #multiSelectBar, footer')) return;
+          openBgContextMenu(e);
+        });
+
         mainWorkspaceEl.addEventListener('mousedown', (e) => {
           if (e.button !== 0) return;
           if (e.target.closest('.file-row, .folder-row, button, a, input, textarea, select, #folderBreadcrumbBar, #multiSelectBar, footer')) return;
@@ -3616,17 +3841,53 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      if (createFolderTopBtn) {
+        createFolderTopBtn.addEventListener('click', () => {
+          closeBgContextMenu();
+          closeFileContextMenu();
+          createNewFolderInCurrentDir();
+        });
+      }
+      if (bgCtxNewFolderBtn) {
+        bgCtxNewFolderBtn.addEventListener('click', () => {
+          closeBgContextMenu();
+          createNewFolderInCurrentDir();
+        });
+      }
+      if (bgCtxUploadBtn) {
+        bgCtxUploadBtn.addEventListener('click', () => {
+          closeBgContextMenu();
+          openUploadModal();
+        });
+      }
+      if (bgCtxRefreshBtn) {
+        bgCtxRefreshBtn.addEventListener('click', () => {
+          closeBgContextMenu();
+          syncFiles();
+        });
+      }
+
       document.addEventListener('click', (e) => {
         if (!fileContextMenu.classList.contains('hidden') && !fileContextMenu.contains(e.target)) {
           closeFileContextMenu();
         }
+        if (bgContextMenu && !bgContextMenu.classList.contains('hidden') && !bgContextMenu.contains(e.target)) {
+          closeBgContextMenu();
+        }
       });
-      window.addEventListener('scroll', closeFileContextMenu, true);
-      window.addEventListener('resize', closeFileContextMenu);
+      window.addEventListener('scroll', () => {
+        closeFileContextMenu();
+        closeBgContextMenu();
+      }, true);
+      window.addEventListener('resize', () => {
+        closeFileContextMenu();
+        closeBgContextMenu();
+      });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !fileContextMenu.classList.contains('hidden')) {
+        if (e.key === 'Escape' && (!fileContextMenu.classList.contains('hidden') || (bgContextMenu && !bgContextMenu.classList.contains('hidden')))) {
           closeFileContextMenu();
+          closeBgContextMenu();
           return;
         }
         const tag = (document.activeElement?.tagName || '').toLowerCase();
@@ -3655,6 +3916,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             renameHubFile(selectedFile);
           }
         } else if (e.key === 'Delete' && isManagingView()) {
+          if (selectedFolderPath && !multiSelectActive && selectedIds.size === 0) {
+            const folder = lastChildFolders.find((f) => f.fullPath === selectedFolderPath);
+            if (folder) {
+              e.preventDefault();
+              deleteHubFolder(folder);
+              return;
+            }
+          }
           const list = (multiSelectActive || selectedIds.size >= 2) ? getSelectedFilesList() : (selectedFile ? [selectedFile] : []);
           if (list.length > 0) {
             e.preventDefault();
