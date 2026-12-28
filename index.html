@@ -2694,6 +2694,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      function warmDragBlobUrl(file) {
+        if (!file || file._dragBlobUrl || file._warmingBlob) return;
+        const mime = file.mimeType || PREVIEW_MIME_MAP[getExtension(file.name)] || 'application/octet-stream';
+        if (typeof file.content === 'string') {
+          file._dragBlobUrl = URL.createObjectURL(new Blob([file.content], { type: 'text/plain;charset=utf-8' }));
+          return;
+        }
+        if (file.isGDrive && file.id && (file.isNote || file.isTxt || getExtension(file.name) === '.txt')) {
+          file._warmingBlob = true;
+          gdriveGet({ action: 'readText', id: file.id })
+            .then((res) => {
+              file.content = res.content || '';
+              file._dragBlobUrl = URL.createObjectURL(new Blob([file.content], { type: 'text/plain;charset=utf-8' }));
+            })
+            .catch(() => {})
+            .finally(() => { file._warmingBlob = false; });
+          return;
+        }
+        if (!file.isGDrive && !file.isMultipart && file.size > 0 && file.size <= 15 * 1024 * 1024) {
+          file._warmingBlob = true;
+          fetchFileAsBlob(file, mime)
+            .then((blob) => {
+              file._dragBlobUrl = URL.createObjectURL(blob);
+            })
+            .catch(() => {})
+            .finally(() => { file._warmingBlob = false; });
+        }
+      }
+
       function createNewFolderInCurrentDir() {
         const curFolder = normalizeFolderPath(currentFolderPath);
         const existingNames = new Set(lastChildFolders.map((f) => f.name.toLowerCase()));
@@ -3527,6 +3556,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             openFileContextMenu(e, file, idx);
           });
           article.draggable = true;
+          article.addEventListener('mouseenter', () => warmDragBlobUrl(file));
+          article.addEventListener('mousedown', () => warmDragBlobUrl(file));
           article.addEventListener('dragstart', (e) => {
             if (e.target.closest('input, textarea, button')) {
               e.preventDefault();
@@ -3543,11 +3574,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               if (internalDragPayload.fileIds.length === 1 && internalDragPayload.folderPaths.length === 0) {
                 const safeName = String(file.name || 'file').replace(/[:\\/]/g, '_');
                 const mime = file.mimeType || PREVIEW_MIME_MAP[getExtension(file.name)] || 'application/octet-stream';
-                let dragOutUrl = file.downloadUrl || '';
-                if (!dragOutUrl && (file.isNote || typeof file.content === 'string')) {
-                  dragOutUrl = URL.createObjectURL(new Blob([file.content || ''], { type: 'text/plain;charset=utf-8' }));
-                  setTimeout(() => URL.revokeObjectURL(dragOutUrl), 60000);
+                let dragOutUrl = file._dragBlobUrl || '';
+                if (!dragOutUrl && typeof file.content === 'string') {
+                  dragOutUrl = URL.createObjectURL(new Blob([file.content], { type: 'text/plain;charset=utf-8' }));
+                  file._dragBlobUrl = dragOutUrl;
                 }
+                if (!dragOutUrl) dragOutUrl = file.downloadUrl || '';
                 if (dragOutUrl) {
                   try {
                     e.dataTransfer.setData('DownloadURL', mime + ':' + safeName + ':' + dragOutUrl);
