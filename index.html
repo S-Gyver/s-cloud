@@ -233,11 +233,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Unified Single-Row Pill Bar -->
         <div id="multiSelectBar" class="flex px-2.5 py-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high/90 border border-light-outline-variant dark:border-white/10 shadow-sm items-center justify-between gap-2">
-          <!-- Left: Brand + Selection Count -->
+          <!-- Left: Brand + Drive Switcher + Selection Count -->
           <div class="flex items-center gap-1.5 min-w-0">
-            <div class="flex items-center gap-2 pl-1 pr-2 shrink-0">
+            <div class="flex items-center gap-2 pl-1 pr-1 shrink-0">
               <img src="./logo.png" alt="sahai_cloud" class="w-8 h-8 rounded-xl object-cover shadow-md ring-1 ring-white/20 shrink-0 bg-white">
               <h1 class="font-headline text-title-md font-bold text-light-on-surface dark:text-sky-300 whitespace-nowrap" data-design-text-token="title-md">sahai_cloud</h1>
+            </div>
+
+            <!-- Drive Switcher Pill: Cloud vs Google Drive -->
+            <div class="inline-flex items-center p-0.5 rounded-full bg-light-surface-container-low dark:bg-[#0b1120]/90 border border-light-outline-variant dark:border-white/10 shrink-0">
+              <button id="driveCloudinaryBtn" type="button" title="คลัง Cloudinary (ค่าเริ่มต้น)" class="h-7 px-2.5 rounded-full inline-flex items-center gap-1 font-label text-label-sm transition-all bg-sky-500/20 text-sky-300 border border-sky-400/40">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">cloud</span>
+                <span class="hidden md:inline">Cloud</span>
+              </button>
+              <button id="driveGDriveBtn" type="button" title="สลับไปไดรฟ์ Google Drive (ลากไฟล์เข้า-ออกได้จริง)" class="h-7 px-2.5 rounded-full inline-flex items-center gap-1.5 font-label text-label-sm transition-all text-light-on-surface-variant dark:text-slate-300 hover:text-white border border-transparent">
+                <svg viewBox="0 0 87.3 78" class="w-3.5 h-3.5 shrink-0" aria-hidden="true">
+                  <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+                  <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
+                  <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+                  <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+                  <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+                  <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+                </svg>
+                <span class="hidden md:inline">Google Drive</span>
+                <span id="gdriveDot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+              </button>
+              <button id="gdriveConfigBtn" type="button" title="ตั้งค่าลิงก์เชื่อมต่อ Google Drive" aria-label="ตั้งค่า Google Drive" class="w-6 h-6 rounded-full inline-flex items-center justify-center text-light-on-surface-variant dark:text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">settings</span>
+              </button>
             </div>
 
             <button id="msClearBtn" type="button" disabled title="ยกเลิกการเลือก (Esc)" aria-label="ยกเลิกการเลือก" class="w-7 h-7 inline-flex items-center justify-center rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-white/10 transition-all opacity-35 pointer-events-none shrink-0">
@@ -886,6 +909,70 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </button>
   </div>
 
+  <!-- Google Drive Bridge Setup Modal -->
+  <dialog id="gdriveSetupModal" aria-labelledby="gdriveSetupTitle" class="w-[calc(100vw-2rem)] max-w-lg rounded-xl bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-xs">
+    <div class="flex flex-col">
+      <header class="flex items-center justify-between gap-gutter-sm px-gutter-xl py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-2.5">
+          <svg viewBox="0 0 87.3 78" class="w-6 h-6 shrink-0" aria-hidden="true">
+            <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+            <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
+            <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+            <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+            <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+            <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+          </svg>
+          <div>
+            <h2 id="gdriveSetupTitle" class="font-headline text-title-md">เชื่อมต่อ Google Drive เป็นไดรฟ์ในเว็บ</h2>
+            <p class="font-body text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">เก็บไฟล์ฟรี 15 GB ลากเข้าโฟลเดอร์ สร้างโน้ต แก้ไขได้เหมือนในเครื่อง</p>
+          </div>
+        </div>
+        <button id="gdriveCloseXBtn" type="button" aria-label="ปิด" class="w-8 h-8 inline-flex items-center justify-center rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-white/10">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-gutter-xl flex flex-col gap-4">
+        <div class="p-3.5 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-white/10 flex flex-col gap-2 text-body-sm">
+          <div class="font-label font-semibold text-sky-400">ขั้นตอนเชื่อมต่อ (ทำครั้งเดียว ไม่ถึง 1 นาที):</div>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs text-light-on-surface-variant dark:text-slate-300 leading-relaxed">
+            <li>กดปุ่ม <strong>คัดลอกโค้ด Apps Script</strong> ด้านล่าง แล้วเปิด <a href="https://script.new" target="_blank" rel="noopener" class="text-sky-400 underline">script.new</a> วางทับโค้ดเดิมทั้งหมด</li>
+            <li>กดปุ่ม <strong>Deploy (ทำให้ใช้งานได้) → New deployment</strong> เลือกประเภท <strong>Web app</strong></li>
+            <li>ตั้งค่า <strong>Execute as: Me</strong> และ <strong>Who has access: Anyone</strong> แล้วกด Deploy</li>
+            <li>คัดลอก <strong>Web app URL</strong> (ลงท้ายด้วย <code>/exec</code>) มาวางช่องด้านล่างแล้วกดเชื่อมต่อ</li>
+          </ol>
+          <div class="flex items-center gap-2 pt-1">
+            <button id="gdriveCopyScriptBtn" type="button" class="h-8 px-3 rounded-md bg-sky-500/20 text-sky-300 border border-sky-400/40 hover:bg-sky-500/30 inline-flex items-center gap-1.5 font-label text-xs transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+              <span>คัดลอกโค้ด Apps Script</span>
+            </button>
+            <a href="https://script.new" target="_blank" rel="noopener" class="h-8 px-3 rounded-md bg-white/5 text-slate-200 border border-white/15 hover:bg-white/10 inline-flex items-center gap-1.5 font-label text-xs transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+              <span>เปิด script.new</span>
+            </a>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm">Google Apps Script Web App URL</span>
+          <input id="gdriveUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3 py-2 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-xs text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-sky-400">
+        </label>
+        <div id="gdriveStatusMsg" class="hidden text-xs font-body px-3 py-2 rounded-lg border"></div>
+      </div>
+
+      <footer class="flex items-center justify-between gap-2 px-gutter-xl py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+        <button id="gdriveDisconnectBtn" type="button" class="hidden h-9 px-3 rounded-md text-xs font-label text-rose-400 hover:bg-rose-500/10 transition-colors">ตัดการเชื่อมต่อ</button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button id="gdriveCancelBtn" type="button" class="h-9 px-4 rounded-md bg-white/5 border border-white/15 font-label text-label-sm hover:bg-white/10">ปิด</button>
+          <button id="gdriveSaveConnectBtn" type="button" class="h-9 px-4 rounded-md bg-sky-500 text-slate-950 font-label font-semibold text-label-sm hover:bg-sky-400 inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">link</span>
+            <span>ทดสอบ & เชื่อมต่อ</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
   <!-- Notepad (.txt) Editor Modal -->
   <dialog id="notepadModal" aria-labelledby="notepadTitleInput" class="w-[94vw] max-w-3xl h-[82vh] rounded-xl bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-xs overflow-hidden">
     <div class="w-full h-full flex flex-col">
@@ -1418,6 +1505,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               customFolders = new Set(val.customFolders.map((p) => normalizeFolderPath(p)).filter(Boolean));
               localStorage.setItem('scloud_custom_folders_v1', JSON.stringify(Array.from(customFolders)));
             }
+            if (typeof val.gdriveBridgeUrl === 'string' && val.gdriveBridgeUrl.trim() && !gdriveBridgeUrl) {
+              gdriveBridgeUrl = val.gdriveBridgeUrl.trim();
+              localStorage.setItem('scloud_gdrive_url_v1', gdriveBridgeUrl);
+              updateDriveSwitcherUI();
+            }
             localStorage.setItem('scloud_renames_v1', JSON.stringify({ files: renamedFiles, folders: renamedFolders }));
             if (Array.isArray(val.autoProfiles) && typeof applyRemoteGitProfiles === 'function') {
               applyRemoteGitProfiles(val.autoProfiles);
@@ -1459,6 +1551,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               renamedFiles,
               renamedFolders,
               customFolders: Array.from(customFolders),
+              gdriveBridgeUrl: gdriveBridgeUrl || '',
               catalogFiles: remoteCatalogFiles,
               autoProfiles: typeof getCurrentGitProfiles === 'function' ? getCurrentGitProfiles() : [],
             },
@@ -1914,10 +2007,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (list.length === 0) return;
         const title = customLabel ? ('ลบโฟลเดอร์ "' + customLabel + '"') : (list.length === 1 ? 'ยืนยันการลบไฟล์' : 'ยืนยันการลบหลายรายการ');
         const msg = customLabel
-          ? 'ต้องการลบโฟลเดอร์ "' + customLabel + '" พร้อมไฟล์ข้างในทั้งหมด ' + list.length + ' รายการ ออกจากคลัง sahai_cloud ใช่หรือไม่?'
+          ? 'ต้องการลบโฟลเดอร์ "' + customLabel + '" พร้อมไฟล์ข้างในทั้งหมด ' + list.length + ' รายการ ใช่หรือไม่?'
           : (list.length === 1
-            ? 'ต้องการลบ "' + list[0].name + '" ออกจากคลัง sahai_cloud ใช่หรือไม่?'
-            : 'ต้องการลบไฟล์ที่เลือกทั้ง ' + list.length + ' รายการออกจากคลัง sahai_cloud ใช่หรือไม่?');
+            ? 'ต้องการลบ "' + list[0].name + '" ' + (activeDrive === 'gdrive' ? 'ลงถังขยะ Google Drive' : 'ออกจากคลัง sahai_cloud') + ' ใช่หรือไม่?'
+            : 'ต้องการลบไฟล์ที่เลือกทั้ง ' + list.length + ' รายการ' + (activeDrive === 'gdrive' ? 'ลงถังขยะ Google Drive' : 'ออกจากคลัง sahai_cloud') + ' ใช่หรือไม่?');
         const confirmed = await showConfirmModal({
           title,
           message: msg,
@@ -1927,6 +2020,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           icon: 'delete_forever',
         });
         if (!confirmed) return;
+
+        if (activeDrive === 'gdrive') {
+          try {
+            showToast('กำลังลบไฟล์ใน Google Drive...');
+            await gdrivePost({ action: 'delete', fileIds: list.map((f) => f.id).filter(Boolean) });
+            selectedIds.clear();
+            selectedFile = null;
+            multiSelectActive = false;
+            await syncFiles();
+            showToast('ย้าย ' + list.length + ' รายการลงถังขยะ Google Drive แล้ว');
+          } catch (err) {
+            showToast('ลบใน Google Drive ไม่สำเร็จ: ' + err.message);
+          }
+          return;
+        }
 
         const ids = list.map((f) => f.publicId);
         ids.forEach((id) => {
@@ -1961,6 +2069,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
         if (!confirmed) return;
 
+        if (activeDrive === 'gdrive') {
+          const gFolderId = gdriveFolderIdMap.get(normalizeFolderPath(folder.fullPath));
+          try {
+            showToast('กำลังลบโฟลเดอร์ "' + folder.name + '" ใน Google Drive...');
+            if (gFolderId) {
+              await gdrivePost({ action: 'delete', folderIds: [gFolderId] });
+            } else if (fList.length > 0) {
+              await gdrivePost({ action: 'delete', fileIds: fList.map((f) => f.id).filter(Boolean) });
+            }
+            selectedFolderPath = '';
+            selectedFolderPaths.clear();
+            await syncFiles();
+            showToast('ย้ายโฟลเดอร์ "' + folder.name + '" ลงถังขยะ Google Drive แล้ว');
+          } catch (err) {
+            showToast('ลบโฟลเดอร์ใน Google Drive ไม่สำเร็จ: ' + err.message);
+          }
+          return;
+        }
+
         const targetFull = normalizeFolderPath(folder.fullPath);
         const targetPrefix = targetFull + '/';
         Array.from(customFolders).forEach((p) => {
@@ -1990,6 +2117,173 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         renderFileGrid();
         await saveRemoteVisibility();
         showToast('ลบโฟลเดอร์ "' + folder.name + '" เรียบร้อยแล้ว');
+      }
+
+      const STORAGE_KEY_GDRIVE = 'scloud_gdrive_url_v1';
+      let activeDrive = 'cloudinary'; // 'cloudinary' | 'gdrive'
+      let gdriveBridgeUrl = (localStorage.getItem(STORAGE_KEY_GDRIVE) || '').trim();
+      let gdriveFolderIdMap = new Map();
+      let gdriveRootName = 'sahai_cloud';
+
+      const driveCloudinaryBtn = document.getElementById('driveCloudinaryBtn');
+      const driveGDriveBtn = document.getElementById('driveGDriveBtn');
+      const gdriveConfigBtn = document.getElementById('gdriveConfigBtn');
+      const gdriveDot = document.getElementById('gdriveDot');
+      const gdriveSetupModal = document.getElementById('gdriveSetupModal');
+      const gdriveUrlInput = document.getElementById('gdriveUrlInput');
+      const gdriveStatusMsg = document.getElementById('gdriveStatusMsg');
+      const gdriveCopyScriptBtn = document.getElementById('gdriveCopyScriptBtn');
+      const gdriveSaveConnectBtn = document.getElementById('gdriveSaveConnectBtn');
+      const gdriveDisconnectBtn = document.getElementById('gdriveDisconnectBtn');
+      const gdriveCancelBtn = document.getElementById('gdriveCancelBtn');
+      const gdriveCloseXBtn = document.getElementById('gdriveCloseXBtn');
+
+      function updateDriveSwitcherUI() {
+        const isGDrive = activeDrive === 'gdrive';
+        const isConnected = Boolean(gdriveBridgeUrl);
+        if (gdriveDot) {
+          gdriveDot.className = 'w-1.5 h-1.5 rounded-full ' + (isConnected ? 'bg-emerald-400' : 'bg-slate-500');
+        }
+        if (driveCloudinaryBtn) {
+          driveCloudinaryBtn.className = 'h-7 px-2.5 rounded-full inline-flex items-center gap-1 font-label text-label-sm transition-all ' +
+            (!isGDrive
+              ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40'
+              : 'text-light-on-surface-variant dark:text-slate-300 hover:text-white border border-transparent');
+        }
+        if (driveGDriveBtn) {
+          driveGDriveBtn.className = 'h-7 px-2.5 rounded-full inline-flex items-center gap-1.5 font-label text-label-sm transition-all ' +
+            (isGDrive
+              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+              : 'text-light-on-surface-variant dark:text-slate-300 hover:text-white border border-transparent');
+        }
+      }
+
+      async function gdriveGet(params) {
+        if (!gdriveBridgeUrl) throw new Error('ยังไม่ได้เชื่อมต่อ Google Drive');
+        const qs = new URLSearchParams(params || {}).toString();
+        const url = gdriveBridgeUrl + (gdriveBridgeUrl.includes('?') ? '&' : '?') + qs + '&_t=' + Date.now();
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+        const json = await res.json();
+        if (!json || !json.ok) throw new Error((json && json.error) || 'Google Drive error');
+        return json;
+      }
+
+      async function gdrivePost(payload) {
+        if (!gdriveBridgeUrl) throw new Error('ยังไม่ได้เชื่อมต่อ Google Drive');
+        const res = await fetch(gdriveBridgeUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload || {}),
+        });
+        const json = await res.json();
+        if (!json || !json.ok) throw new Error((json && json.error) || 'Google Drive error');
+        return json;
+      }
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const str = String(reader.result || '');
+            const idx = str.indexOf(',');
+            resolve(idx >= 0 ? str.slice(idx + 1) : str);
+          };
+          reader.onerror = () => reject(new Error('อ่านไฟล์ไม่สำเร็จ'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function setActiveDrive(drive) {
+        if (drive === 'gdrive' && !gdriveBridgeUrl) {
+          openGDriveSetupModal();
+          return;
+        }
+        activeDrive = drive;
+        currentFolderPath = '';
+        selectedFile = null;
+        selectedIds.clear();
+        selectedFolderPaths.clear();
+        selectedFolderPath = '';
+        multiSelectActive = false;
+        updateDriveSwitcherUI();
+        syncFiles();
+      }
+
+      function openGDriveSetupModal() {
+        if (!gdriveSetupModal) return;
+        if (gdriveUrlInput) gdriveUrlInput.value = gdriveBridgeUrl || '';
+        if (gdriveStatusMsg) gdriveStatusMsg.classList.add('hidden');
+        if (gdriveDisconnectBtn) gdriveDisconnectBtn.classList.toggle('hidden', !gdriveBridgeUrl);
+        if (typeof gdriveSetupModal.showModal === 'function' && !gdriveSetupModal.open) {
+          gdriveSetupModal.showModal();
+        }
+      }
+
+      if (driveCloudinaryBtn) driveCloudinaryBtn.addEventListener('click', () => setActiveDrive('cloudinary'));
+      if (driveGDriveBtn) driveGDriveBtn.addEventListener('click', () => setActiveDrive('gdrive'));
+      if (gdriveConfigBtn) gdriveConfigBtn.addEventListener('click', openGDriveSetupModal);
+      if (gdriveCancelBtn) gdriveCancelBtn.addEventListener('click', () => gdriveSetupModal.close());
+      if (gdriveCloseXBtn) gdriveCloseXBtn.addEventListener('click', () => gdriveSetupModal.close());
+      if (gdriveDisconnectBtn) {
+        gdriveDisconnectBtn.addEventListener('click', async () => {
+          gdriveBridgeUrl = '';
+          localStorage.removeItem(STORAGE_KEY_GDRIVE);
+          if (activeDrive === 'gdrive') activeDrive = 'cloudinary';
+          updateDriveSwitcherUI();
+          gdriveSetupModal.close();
+          await saveRemoteVisibility();
+          syncFiles();
+          showToast('ตัดการเชื่อมต่อ Google Drive แล้ว');
+        });
+      }
+      if (gdriveCopyScriptBtn) {
+        gdriveCopyScriptBtn.addEventListener('click', async () => {
+          try {
+            const res = await fetch('./google-drive-bridge.gs?_t=' + Date.now());
+            const code = await res.text();
+            if (navigator.clipboard) await navigator.clipboard.writeText(code);
+            showToast('คัดลอกโค้ด Apps Script แล้ว — นำไปวางใน script.new ได้เลย!');
+          } catch {
+            showToast('เปิดไฟล์ google-drive-bridge.gs ในโปรเจกต์เพื่อคัดลอกโค้ดได้เลยครับ');
+          }
+        });
+      }
+      if (gdriveSaveConnectBtn) {
+        gdriveSaveConnectBtn.addEventListener('click', async () => {
+          const url = (gdriveUrlInput ? gdriveUrlInput.value : '').trim();
+          if (!url || !url.startsWith('https://script.google.com/')) {
+            if (gdriveStatusMsg) {
+              gdriveStatusMsg.textContent = 'กรุณาวาง Web app URL ที่ขึ้นต้นด้วย https://script.google.com/macros/s/...';
+              gdriveStatusMsg.className = 'text-xs font-body px-3 py-2 rounded-lg border border-rose-500/40 bg-rose-500/15 text-rose-300';
+            }
+            return;
+          }
+          gdriveSaveConnectBtn.disabled = true;
+          if (gdriveStatusMsg) {
+            gdriveStatusMsg.textContent = 'กำลังทดสอบเชื่อมต่อ Google Drive...';
+            gdriveStatusMsg.className = 'text-xs font-body px-3 py-2 rounded-lg border border-sky-500/40 bg-sky-500/15 text-sky-300';
+          }
+          try {
+            const prevUrl = gdriveBridgeUrl;
+            gdriveBridgeUrl = url;
+            const ping = await gdriveGet({ action: 'ping' });
+            gdriveRootName = ping.rootName || 'sahai_cloud';
+            localStorage.setItem(STORAGE_KEY_GDRIVE, gdriveBridgeUrl);
+            updateDriveSwitcherUI();
+            await saveRemoteVisibility();
+            gdriveSetupModal.close();
+            setActiveDrive('gdrive');
+            showToast('เชื่อมต่อ Google Drive โฟลเดอร์ "' + gdriveRootName + '" สำเร็จแล้ว!');
+          } catch (err) {
+            if (gdriveStatusMsg) {
+              gdriveStatusMsg.textContent = 'เชื่อมต่อไม่สำเร็จ: ' + err.message + ' (เช็กว่าตั้ง Who has access เป็น Anyone แล้วหรือยัง)';
+              gdriveStatusMsg.className = 'text-xs font-body px-3 py-2 rounded-lg border border-rose-500/40 bg-rose-500/15 text-rose-300';
+            }
+          } finally {
+            gdriveSaveConnectBtn.disabled = false;
+          }
+        });
       }
 
       const bgContextMenu = document.getElementById('bgContextMenu');
@@ -2047,6 +2341,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         activeNoteFile.size = new Blob([text]).size;
         activeNoteFile.updatedAt = new Date().toISOString();
 
+        if (activeDrive === 'gdrive' && activeNoteFile.id) {
+          try {
+            await gdrivePost({ action: 'updateText', id: activeNoteFile.id, name: activeNoteFile.name, content: text });
+            setNotepadDirty(false);
+            updateNotepadStats();
+            renderFileGrid();
+            updateInspector(activeNoteFile);
+            if (!silent) showToast('บันทึก "' + activeNoteFile.name + '" ลง Google Drive แล้ว');
+          } catch (err) {
+            showToast('บันทึกใน Google Drive ไม่สำเร็จ: ' + err.message);
+          }
+          return;
+        }
+
         const cache = getLocalCache();
         const exists = cache.some((it) => it.publicId === activeNoteFile.publicId);
         const nextCache = exists
@@ -2072,7 +2380,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (typeof notepadModal.showModal === 'function' && !notepadModal.open) {
           notepadModal.showModal();
         }
-        if (typeof file.content !== 'string' && file.downloadUrl) {
+        if (typeof file.content !== 'string' && file.isGDrive && file.id) {
+          try {
+            const res = await gdriveGet({ action: 'readText', id: file.id });
+            file.content = res.content || '';
+            if (activeNoteFile === file && notepadTextarea) {
+              notepadTextarea.value = file.content;
+              updateNotepadStats();
+            }
+          } catch (err) {
+            if (activeNoteFile === file && notepadTextarea) {
+              notepadTextarea.value = '';
+              showToast('โหลดข้อความจาก Google Drive ไม่สำเร็จ: ' + err.message);
+            }
+          }
+        } else if (typeof file.content !== 'string' && file.downloadUrl) {
           try {
             const blob = await fetchFileAsBlob(file, 'text/plain;charset=utf-8');
             const text = await blob.text();
@@ -2167,6 +2489,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           idx++;
         }
 
+        if (activeDrive === 'gdrive') {
+          showToast('กำลังสร้างไฟล์โน้ต "' + newName + '" ใน Google Drive...');
+          gdrivePost({ action: 'upload', name: newName, textContent: '', folderPath: curFolder })
+            .then(async (res) => {
+              await syncFiles();
+              const created = files.find((f) => f.id === res.id);
+              if (created) {
+                selectedFile = created;
+                renameHubFile(created);
+              }
+              showToast('สร้างไฟล์โน้ตใน Google Drive แล้ว — ตั้งชื่อแล้วดับเบิลคลิกพิมพ์ได้เลย');
+            })
+            .catch((err) => showToast('สร้างโน้ตใน Google Drive ไม่สำเร็จ: ' + err.message));
+          return;
+        }
+
         const noteItem = {
           cloudName: config.cloudName || DEFAULT_CONFIG.cloudName,
           publicId: 'note-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
@@ -2238,6 +2576,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const fPaths = (Array.isArray(payload.folderPaths) ? payload.folderPaths : [])
           .map((p) => normalizeFolderPath(p))
           .filter(Boolean);
+
+        if (activeDrive === 'gdrive') {
+          const gFileIds = files.filter((f) => fIdSet.has(f.publicId)).map((f) => f.id).filter(Boolean);
+          const gFolderIds = fPaths.map((fp) => gdriveFolderIdMap.get(fp)).filter(Boolean);
+          if (gFileIds.length === 0 && gFolderIds.length === 0) return;
+          const destLabel = dest ? ('โฟลเดอร์ "' + dest.split('/').pop() + '"') : 'หน้าหลัก Google Drive';
+          try {
+            showToast('กำลังย้ายไฟล์เข้า' + destLabel + '...');
+            await gdrivePost({ action: 'move', fileIds: gFileIds, folderIds: gFolderIds, destPath: dest });
+            selectedIds.clear();
+            selectedFolderPaths.clear();
+            selectedFolderPath = '';
+            multiSelectActive = false;
+            await syncFiles();
+            showToast('ย้าย ' + (gFileIds.length + gFolderIds.length) + ' รายการเข้า' + destLabel + ' เรียบร้อยแล้ว');
+          } catch (err) {
+            showToast('ย้ายไฟล์ใน Google Drive ไม่สำเร็จ: ' + err.message);
+          }
+          return;
+        }
 
         const cacheMap = new Map(getLocalCache().map((it) => [it.publicId, it]));
         let movedCount = 0;
@@ -2360,6 +2718,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         const newFull = combineFolderPath(curFolder, newName);
+
+        if (activeDrive === 'gdrive') {
+          showToast('กำลังสร้างโฟลเดอร์ใน Google Drive...');
+          gdrivePost({ action: 'createFolder', name: newName, parentPath: curFolder })
+            .then(async () => {
+              await syncFiles();
+              selectedFolderPath = newFull;
+              const createdFolder = lastChildFolders.find((f) => f.fullPath === newFull);
+              if (createdFolder) renameHubFolder(createdFolder);
+            })
+            .catch((err) => showToast('สร้างโฟลเดอร์ใน Google Drive ไม่สำเร็จ: ' + err.message));
+          return;
+        }
+
         customFolders.add(newFull);
         if (searchInput && searchInput.value.trim()) {
           searchInput.value = '';
@@ -2725,6 +3097,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const ext = getExtension(file.name);
         if (file.isNote || typeof file.content === 'string' || ext === '.txt') {
           openNotepadModal(file);
+          return;
+        }
+        if (file.isGDrive && file.viewUrl) {
+          currentPreviewFile = file;
+          currentPreviewBlobUrl = file.viewUrl;
+          previewModalTitle.textContent = file.name;
+          previewStage.innerHTML = '';
+          const iframe = document.createElement('iframe');
+          iframe.src = file.viewUrl;
+          iframe.title = file.name;
+          iframe.className = 'w-full h-full border-0 bg-white';
+          iframe.allow = 'autoplay';
+          previewStage.appendChild(iframe);
+          if (typeof previewModal.showModal === 'function' && !previewModal.open) {
+            previewModal.showModal();
+          }
           return;
         }
         const mime = PREVIEW_MIME_MAP[ext] || 'text/plain;charset=utf-8';
@@ -3164,6 +3552,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       async function syncFiles() {
         listWarning.classList.add('hidden');
+        if (activeDrive === 'gdrive') {
+          try {
+            showToast('กำลังโหลดรายการจาก Google Drive...');
+            const data = await gdriveGet({ action: 'list' });
+            gdriveRootName = data.rootName || 'sahai_cloud';
+            gdriveFolderIdMap = new Map();
+            const gCustom = new Set();
+            (data.folders || []).forEach((fld) => {
+              const fp = normalizeFolderPath(fld.fullPath);
+              if (fp) {
+                gdriveFolderIdMap.set(fp, fld.id);
+                gCustom.add(fp);
+              }
+            });
+            customFolders = gCustom;
+            files = (data.files || [])
+              .map((f) => Object.assign({}, f, {
+                folderPath: normalizeFolderPath(f.folderPath),
+                category: detectCategory(f.name),
+                isNote: Boolean(f.isTxt),
+              }))
+              .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+            renderFileGrid();
+          } catch (err) {
+            showToast('โหลด Google Drive ไม่สำเร็จ: ' + err.message);
+          }
+          return;
+        }
+
         await loadRemoteVisibility();
         if (!config.cloudName) {
           files = [];
@@ -3296,14 +3713,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       async function handleUploadFiles(fileListObj) {
+        const list = Array.from(fileListObj || []);
+        if (list.length === 0) return;
+
+        if (activeDrive === 'gdrive') {
+          uploadProgressWrap.classList.remove('hidden');
+          uploadProgressWrap.classList.add('flex');
+          let okG = 0;
+          for (let i = 0; i < list.length; i++) {
+            const f = list[i];
+            const relFolder = normalizeFolderPath(f._relFolder !== undefined ? f._relFolder : currentFolderPath);
+            uploadProgressBar.style.width = '25%';
+            uploadProgressPct.textContent = '25%';
+            uploadProgressLabel.textContent = 'กำลังอัปโหลดเข้า Google Drive (' + (i + 1) + '/' + list.length + '): ' + f.name;
+            try {
+              if (f.size > 35 * 1024 * 1024) {
+                throw new Error('ไฟล์เกิน 35 MB (ข้อจำกัด Apps Script)');
+              }
+              const b64 = await fileToBase64(f);
+              uploadProgressBar.style.width = '65%';
+              uploadProgressPct.textContent = '65%';
+              await gdrivePost({
+                action: 'upload',
+                name: f.name,
+                mimeType: f.type || 'application/octet-stream',
+                base64: b64,
+                folderPath: relFolder,
+              });
+              uploadProgressBar.style.width = '100%';
+              uploadProgressPct.textContent = '100%';
+              okG++;
+            } catch (err) {
+              showToast('อัปโหลด ' + f.name + ' ไม่สำเร็จ: ' + err.message);
+            }
+          }
+          fileInput.value = '';
+          setTimeout(() => {
+            uploadProgressWrap.classList.add('hidden');
+            uploadProgressWrap.classList.remove('flex');
+          }, 500);
+          closeUploadModal();
+          if (okG > 0) {
+            await syncFiles();
+            showToast('อัปโหลด ' + okG + ' ไฟล์เข้า Google Drive เรียบร้อยแล้ว');
+          }
+          return;
+        }
+
         if (!isConfigured()) {
           showToast('กรุณาตั้งค่า Cloudinary ก่อนอัปโหลด');
           closeUploadModal();
           openSettingsModal();
           return;
         }
-        const list = Array.from(fileListObj || []);
-        if (list.length === 0) return;
 
         const note = uploadNote.value.trim();
         const isPublicOnUpload = !uploadPublicToggle || uploadPublicToggle.checked;
@@ -3989,6 +4451,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!file) return;
         const newName = String(rawInput || '').trim().replace(/[\\/]/g, '');
         if (!newName || newName === file.name) return;
+        if (activeDrive === 'gdrive' && file.id) {
+          try {
+            await gdrivePost({ action: 'rename', id: file.id, isFolder: false, newName });
+            file.name = newName;
+            file.category = detectCategory(newName);
+            updateInspector(selectedFile);
+            renderFileGrid();
+            showToast('เปลี่ยนชื่อใน Google Drive เป็น "' + newName + '" แล้ว');
+          } catch (err) {
+            showToast('เปลี่ยนชื่อใน Google Drive ไม่สำเร็จ: ' + err.message);
+          }
+          return;
+        }
         renamedFiles[file.publicId] = newName;
         file.name = newName;
         file.category = detectCategory(newName);
@@ -4015,6 +4490,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const parentParts = oldFull.split('/');
         parentParts.pop();
         const newFull = combineFolderPath(parentParts.join('/'), cleanNew);
+
+        if (activeDrive === 'gdrive') {
+          const gFolderId = gdriveFolderIdMap.get(oldFull);
+          if (!gFolderId) return;
+          try {
+            await gdrivePost({ action: 'rename', id: gFolderId, isFolder: true, newName: cleanNew });
+            if (selectedFolderPath === oldFull) selectedFolderPath = newFull;
+            await syncFiles();
+            showToast('เปลี่ยนชื่อโฟลเดอร์ใน Google Drive เป็น "' + cleanNew + '" แล้ว');
+          } catch (err) {
+            showToast('เปลี่ยนชื่อโฟลเดอร์ใน Google Drive ไม่สำเร็จ: ' + err.message);
+          }
+          return;
+        }
         const oldPrefix = oldFull + '/';
 
         const nextCustom = new Set();
@@ -4893,6 +5382,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       updateConnectionUI();
+      updateDriveSwitcherUI();
       updateAuthUI();
       renderGitProfiles();
       tryImportProfileFromHash();
