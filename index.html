@@ -3361,8 +3361,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               ? { fileIds: Array.from(selectedIds), folderPaths: Array.from(selectedFolderPaths) }
               : { fileIds: [], folderPaths: [folder.fullPath] };
             if (e.dataTransfer) {
-              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.effectAllowed = 'copyMove';
               e.dataTransfer.setData('application/x-sahai-move', JSON.stringify(internalDragPayload));
+              // Support dragging a single file straight out of Chrome/Edge onto Windows Desktop!
+              if (internalDragPayload.fileIds.length === 1 && internalDragPayload.folderPaths.length === 0) {
+                const safeName = String(file.name || 'file').replace(/[:\\/]/g, '_');
+                const mime = file.mimeType || PREVIEW_MIME_MAP[getExtension(file.name)] || 'application/octet-stream';
+                let dragOutUrl = file.downloadUrl || '';
+                if (!dragOutUrl && (file.isNote || typeof file.content === 'string')) {
+                  dragOutUrl = URL.createObjectURL(new Blob([file.content || ''], { type: 'text/plain;charset=utf-8' }));
+                  setTimeout(() => URL.revokeObjectURL(dragOutUrl), 60000);
+                }
+                if (dragOutUrl) {
+                  try {
+                    e.dataTransfer.setData('DownloadURL', mime + ':' + safeName + ':' + dragOutUrl);
+                  } catch {}
+                }
+              }
             }
             card.classList.add('opacity-50');
           });
@@ -3537,8 +3552,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               ? { fileIds: Array.from(selectedIds), folderPaths: Array.from(selectedFolderPaths) }
               : { fileIds: [file.publicId], folderPaths: [] };
             if (e.dataTransfer) {
-              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.effectAllowed = 'copyMove';
               e.dataTransfer.setData('application/x-sahai-move', JSON.stringify(internalDragPayload));
+              // Support dragging a single file straight out of Chrome/Edge onto Windows Desktop!
+              if (internalDragPayload.fileIds.length === 1 && internalDragPayload.folderPaths.length === 0) {
+                const safeName = String(file.name || 'file').replace(/[:\\/]/g, '_');
+                const mime = file.mimeType || PREVIEW_MIME_MAP[getExtension(file.name)] || 'application/octet-stream';
+                let dragOutUrl = file.downloadUrl || '';
+                if (!dragOutUrl && (file.isNote || typeof file.content === 'string')) {
+                  dragOutUrl = URL.createObjectURL(new Blob([file.content || ''], { type: 'text/plain;charset=utf-8' }));
+                  setTimeout(() => URL.revokeObjectURL(dragOutUrl), 60000);
+                }
+                if (dragOutUrl) {
+                  try {
+                    e.dataTransfer.setData('DownloadURL', mime + ':' + safeName + ':' + dragOutUrl);
+                  } catch {}
+                }
+              }
             }
             article.classList.add('opacity-50');
           });
