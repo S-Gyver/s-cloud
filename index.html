@@ -2120,8 +2120,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       const STORAGE_KEY_GDRIVE = 'scloud_gdrive_url_v1';
+      const DEFAULT_GDRIVE_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbymYm_IwO9GwlV9bmjuEj0YFnOOA3IoExOJgBUarEiYBhKw71qeYuZfBYH5QRvJqrM53g/exec';
       let activeDrive = 'cloudinary'; // 'cloudinary' | 'gdrive'
-      let gdriveBridgeUrl = (localStorage.getItem(STORAGE_KEY_GDRIVE) || '').trim();
+      let gdriveBridgeUrl = (localStorage.getItem(STORAGE_KEY_GDRIVE) || DEFAULT_GDRIVE_BRIDGE_URL).trim();
       let gdriveFolderIdMap = new Map();
       let gdriveRootName = 'sahai_cloud';
 
